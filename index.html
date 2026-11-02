@@ -10,7 +10,7 @@
 <meta property="og:site_name" content="ALPASS">
 <meta property="og:title" content="ALPASS: quale serata vorresti piena?">
 <meta property="og:url" content="https://alpass.it/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://alpass.it/#alpass", "name": "ALPASS", "url": "https://alpass.it/", "logo": "https://alpass.it/favicon.png", "image": "https://alpass.it/favicon.png", "description": "Consulenza e marketing per ristoranti, pizzerie, bar e locali, guidata da uno chef: il locale su Google, recensioni, social, sito, costo dei piatti e organizzazione di cucina e sala. Prezzi scritti, controllo gratuito di 15 minuti.", "email": "info@alpass.it", "telephone": "+39 344 278 6104", "areaServed": {"@type": "Country", "name": "Italia"}, "knowsLanguage": ["it", "fr", "es", "en", "ar"], "founder": {"@type": "Person", "name": "Ilias Fdail", "jobTitle": "Chef e titolare"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://alpass.it/#alpass", "name": "ALPASS", "url": "https://alpass.it/", "logo": "https://alpass.it/favicon.png", "image": "https://alpass.it/favicon.png", "description": "Consulenza e marketing per ristoranti, pizzerie, bar e locali, guidata da uno chef: il locale su Google, recensioni, social, sito, costo dei piatti e organizzazione di cucina e sala. Prezzi scritti, controllo gratuito di 15 minuti.", "email": "info@alpass.it", "telephone": "+39 350 066 3789", "areaServed": {"@type": "Country", "name": "Italia"}, "knowsLanguage": ["it", "fr", "es", "en", "ar"], "founder": {"@type": "Person", "name": "Ilias Fdail", "jobTitle": "Chef e titolare"}}</script>
 <meta name="description" content="Ilias, chef: ti faccio trovare online e guardo i conti della tua cucina. Dimmi la serata che vorresti piena. Il controllo è gratis: 15 minuti.">
 <link rel="preload" href="fonts/Archivo-variable.woff" as="font" type="font/woff" crossorigin>
 <style>
@@ -381,8 +381,8 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
     <p id="go-p">Scrivimi su WhatsApp il nome del locale e la serata che vorresti piena. Ti rispondo io, Ilias, e fissiamo i quindici minuti. Le tre cose che ti dico restano tue, anche se poi non lavoriamo insieme.</p>
     <p id="go-sum" style="font-weight:700"></p>
     <div class="acts">
-      <a class="btn btn-fill" id="wa" href="https://wa.me/393442786104?text=Ciao%20Ilias%2C%20vorrei%20il%20controllo%20gratis%20del%20mio%20locale.%20La%20serata%20che%20vorrei%20piena%20%C3%A8%20il%20marted%C3%AC." rel="noopener">Scrivimi su WhatsApp</a>
-      <a class="btn btn-ghost" href="tel:+393442786104">Chiama il 344 27 86 104</a>
+      <a class="btn btn-fill" id="wa" href="https://wa.me/393500663789?text=Ciao%20Ilias%2C%20vorrei%20il%20controllo%20gratis%20del%20mio%20locale.%20La%20serata%20che%20vorrei%20piena%20%C3%A8%20il%20marted%C3%AC." rel="noopener">Scrivimi su WhatsApp</a>
+      <a class="btn btn-ghost" href="tel:+393500663789">Chiama il 350 066 3789</a>
       <a class="btn btn-ghost" href="mailto:info@alpass.it?subject=Controllo%20gratis%20del%20mio%20locale">info@alpass.it</a>
     </div>
     <p class="pilot"><b>Cinque posti riservati.</b> Per cinque locali, Farsi scegliere con lo chef a un prezzo riservato per tre mesi, senza costo di avvio. In cambio: foto vere, i numeri prima e dopo, e il permesso di raccontare il lavoro fatto. Chiedimelo durante il controllo.</p>
@@ -422,7 +422,7 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
 <footer>
   <div class="wrap">
     <a class="mark" href="#inizio">al pass<b>!</b></a>
-    <p>Ilias Fdail, chef. 344 27 86 104, anche WhatsApp. info@alpass.it. Online in tutta Italia, di persona nel tuo locale.</p>
+    <p>Ilias Fdail, chef. 350 066 3789, anche WhatsApp. info@alpass.it. Online in tutta Italia, di persona nel tuo locale.</p>
     <p><a href="tech.html">ALPASS Tech</a> · <a href="privacy.html">Privacy</a> · <a href="cookie.html">Cookie</a> · Fonti dei caratteri: Archivo, licenza SIL OFL</p>
   </div>
 </footer>
@@ -446,7 +446,7 @@ footer a{text-decoration:none;border-bottom:1px solid var(--line)}
     const qs=document.querySelectorAll('.qrow'); const ris=[]; let si=0,no=0;
     qs.forEach((r,i)=>{const on=r.querySelector('[aria-pressed="true"]'); if(!on)return; const v=on.dataset.v==='0'?'no':'sì'; v==='sì'?si++:no++; ris.push('- '+(brevi[i]||('Domanda '+(i+1)))+': '+v);});
     if(ris.length){ righe.push('','Le mie 6 domande ('+si+' sì, '+no+' no'+(ris.length<6?', '+ris.length+' risposte su 6':'')+'):'); righe.push(...ris); if(esito) righe.push('Risultato: '+esito); }
-    const url='https://wa.me/393442786104?text='+encodeURIComponent(righe.join('\n'));
+    const url='https://wa.me/393500663789?text='+encodeURIComponent(righe.join('\n'));
     wa.href=url; const wa2=document.getElementById('wa2'); if(wa2){wa2.href=url; wa2.hidden=!esito;}
     const sum=document.getElementById('go-sum'); if(sum){sum.textContent='Nel messaggio pronto ci sono già: '+(serata?'la serata che hai scelto ('+serata+')':'la serata, da scrivere')+(ris.length?' e le '+ris.length+' risposte alle 6 domande'+(esito?', con il risultato':'')+'.':'. Se rispondi alle 6 domande, ci vanno anche le risposte.');}
   }
