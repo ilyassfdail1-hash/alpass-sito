@@ -80,7 +80,7 @@ html.lenis,html.lenis body{height:auto}
 .hero{position:relative;height:100svh;min-height:560px;background:var(--blu);color:#fff;overflow:hidden}
 .hero .wm{position:absolute;left:50%;top:50%;width:min(88vw,1180px);transform:translate(-50%,-50%);color:#fff}
 .hero .wm svg{display:block;width:100%;height:auto;overflow:visible}
-.hero .scala{transform-origin:92.7% 24.3%;will-change:transform}
+.hero .scala{transform-origin:92.7% 24.3%}
 .hero .riga-su{position:absolute;left:var(--gutter);right:var(--gutter-r);top:calc(84px + env(safe-area-inset-top, 0px));font-family:var(--f-comanda);font-size:14px;letter-spacing:.08em;display:flex;justify-content:space-between;gap:16px}
 .hero .riga-giu{position:absolute;left:var(--gutter);right:var(--gutter-r);bottom:28px;display:flex;justify-content:space-between;align-items:end;gap:16px}
 .hero .riga-giu p{color:var(--arancio);margin:0;font-size:clamp(20px,2.4vw,30px);font-variation-settings:"wdth" 75;font-weight:700;max-width:22ch;line-height:1.1}
@@ -92,7 +92,7 @@ html.lenis,html.lenis body{height:auto}
 @media (max-width:760px){.hero .wm{width:94vw}.hero .riga-su span:last-child{display:none}}
 
 /* 2. LA PROMESSA, su rosso */
-.promessa{background:var(--rosso);color:#fff;padding:18vh 0 16vh}
+.promessa{background:var(--inchiostro);color:#fff;padding:18vh 0 16vh}
 .promessa h2{font-size:clamp(48px,9.6vw,150px)}
 .promessa h2 .w{display:inline-block;opacity:.18}
 .promessa p{font-size:clamp(19px,1.8vw,24px);max-width:40ch;margin:48px 0 0;line-height:1.35}
@@ -763,7 +763,7 @@ footer .logo{width:92px;color:#fff;display:block}
   G.registerPlugin(ST);
   let lenis=null;
   if(window.Lenis){
-    lenis=new Lenis({lerp:.09,smoothWheel:true});
+    lenis=new Lenis({lerp:.14,smoothWheel:true});
     lenis.on('scroll',ST.update);
     G.ticker.add(t=>lenis.raf(t*1000));G.ticker.lagSmoothing(0);
     document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
@@ -779,13 +779,13 @@ footer .logo{width:92px;color:#fff;display:block}
     scala.dataset.ox=b.left+b.width/2; scala.dataset.oy=b.top+b.height*0.62;}
   /* le due s: la seconda arriva di corsa e passa davanti alla prima; il punto esclamativo la segue */
   const SSD=170, pezzi=s=>document.querySelectorAll(s+' .ss-davanti,'+s+' .ss-taglio,'+s+' .esclam');
-  G.from(pezzi('.hero'),{x:SSD,duration:1.2,ease:'power3.inOut',delay:.6});
+  G.from(pezzi('.hero'),{x:SSD,duration:.9,ease:'power3.out',delay:.2});
   const lt=document.querySelector('.top .logo');
   if(lt) lt.addEventListener('pointerenter',()=>G.fromTo(pezzi('.top .logo'),{x:SSD},{x:0,duration:.8,ease:'power3.out',overwrite:true}));
-  G.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'+=130%',scrub:.6,pin:true,anticipatePin:1}})
+  G.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'+=70%',scrub:.3,pin:true,anticipatePin:1}})
     .to('.hero .riga-su,.hero .riga-giu',{opacity:0,y:-30,duration:.15},0)
-    .to('.hero .scala',{scale:60,x:()=>innerWidth/2-(+scala.dataset.ox||innerWidth/2),y:()=>innerHeight/2-(+scala.dataset.oy||innerHeight/2),ease:'power3.in',duration:1},0)
-    .to('.hero .allaga',{opacity:1,duration:.12},.88);
+    .to('.hero .scala',{scale:9,x:()=>innerWidth/2-(+scala.dataset.ox||innerWidth/2),y:()=>innerHeight/2-(+scala.dataset.oy||innerHeight/2),ease:'power3.in',duration:1},0)
+    .to('.hero .wm',{opacity:0,duration:.35,ease:'power1.in'},.65);
 
   /* 2. parole che si accendono */
   document.querySelectorAll('.parole').forEach(h=>{
