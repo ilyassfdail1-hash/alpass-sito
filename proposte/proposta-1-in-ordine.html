@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Anteprima 1 · In ordine · ALPASS</title>
+<style>
+@font-face{font-family:"Archivo";src:url("fonts/Archivo-variable.woff") format("woff");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+:root{--fondo:#F4F2EE;--ink:#1C1B19;--grigio:#5E6368;--grigio-ch:#B8B2A4;--filetto:#D8D3C8;--fiamma:#E8572A;--fiamma-t:#A33A14;--f:"Archivo",system-ui,sans-serif;--gx:20px;--maxw:1120px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--ink);font-family:var(--f);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul{margin:0}ul{padding:0;list-style:none}a{color:inherit}
+.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gx)}
+section{padding-block:clamp(56px,8vw,104px);border-top:1px solid var(--filetto)}
+.t-xl{font-weight:800;font-stretch:110%;font-size:clamp(38px,6.6vw,84px);line-height:.98;letter-spacing:-.025em;text-wrap:balance}
+.t-l{font-weight:800;font-stretch:106%;font-size:clamp(28px,4vw,50px);line-height:1.02;letter-spacing:-.02em;text-wrap:balance}
+.t-m{font-weight:700;font-stretch:104%;font-size:clamp(21px,2.4vw,28px);line-height:1.15}
+.lead{font-size:clamp(18px,1.5vw,21px);max-width:58ch;color:var(--grigio)}
+.btn{display:inline-flex;align-items:center;min-height:54px;padding:13px 24px;font-weight:700;text-decoration:none;border:3px solid currentColor}
+.fill{background:var(--fiamma);border-color:var(--fiamma);color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+/* testata scura, segno con il punto fiamma */
+.top{background:var(--ink);color:var(--fondo)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px}
+.mark{font-weight:900;font-stretch:118%;font-size:26px;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
+.mark b{color:var(--fiamma)}
+.top nav{display:flex;gap:20px;font-weight:600;font-size:16px}.top nav a{text-decoration:none}
+.top .cta{border:2px solid var(--fiamma);padding:8px 14px}
+@media (max-width:760px){.top nav a:not(.cta){display:none}}
+/* apertura: carta, un solo campo fiamma */
+.hero{padding-block:clamp(48px,7vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,56px);align-items:end}
+.hero .q{margin-top:18px;font-weight:600;font-size:clamp(20px,2vw,26px);line-height:1.3;max-width:34ch}
+.hero .q b{color:var(--fiamma-t)}
+.days{border-top:3px solid var(--ink)}
+.day{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--filetto);font-weight:800;font-stretch:80%;font-size:clamp(26px,3vw,40px);line-height:1}
+.day small{font-weight:600;font-stretch:100%;font-size:15px;color:var(--grigio)}
+.day.on{background:var(--fiamma);color:var(--ink);padding-inline:14px;border-bottom-color:var(--fiamma)}
+.day.on small{color:var(--ink)}
+@media (max-width:760px){.hero .wrap{grid-template-columns:1fr}}
+/* prezzi: tre scelte, bordo, numero in fiamma scura */
+.scelte{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:2px solid var(--ink);margin-top:36px}
+.sc{padding:clamp(20px,2.6vw,32px);display:grid;gap:12px;align-content:start}
+.sc + .sc{border-left:2px solid var(--ink)}
+.sc .pr{font-weight:900;font-stretch:90%;font-size:clamp(32px,3.6vw,46px);line-height:1;color:var(--fiamma-t);font-variant-numeric:tabular-nums}
+.sc .pr small{display:block;font-weight:600;font-stretch:100%;font-size:15px;color:var(--grigio);margin-top:6px}
+.sc ul{display:grid;gap:8px;color:var(--grigio);font-size:17px}
+.sc.cons{background:var(--ink);color:var(--fondo)}
+.sc.cons ul,.sc.cons .pr small{color:var(--grigio-ch)}.sc.cons .pr{color:var(--fiamma)}
+.sc .btn{justify-self:start;margin-top:6px}
+@media (max-width:860px){.scelte{grid-template-columns:1fr}.sc + .sc{border-left:0;border-top:2px solid var(--ink)}}
+/* passi */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px);margin-top:36px}
+.step{display:grid;gap:8px;border-top:3px solid var(--fiamma);padding-top:16px}
+.step time{font-weight:900;font-stretch:80%;font-size:clamp(34px,4vw,54px);line-height:1}
+.step p{color:var(--grigio)}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
+/* numeri */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);margin-top:32px}
+.num{padding:18px 16px 18px 0;display:grid;gap:4px}.num + .num{border-left:1px solid var(--filetto);padding-left:16px}
+.num b{font-weight:800;font-stretch:106%;font-size:22px}.num span{color:var(--grigio);font-size:16px}
+@media (max-width:760px){.nums{grid-template-columns:1fr 1fr}.num:nth-child(3){border-left:0;padding-left:0}}
+/* chi sono */
+.chi .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,56px)}
+.chi p{margin-top:14px;max-width:62ch}
+.firma{margin-top:18px;font-weight:700}
+@media (max-width:760px){.chi .wrap{grid-template-columns:1fr}}
+/* contatto: il campo fiamma, una volta sola */
+.contatto{background:var(--fiamma);color:var(--ink);border-top:0}
+.contatto .btn{border-color:var(--ink)}.contatto .fill{background:var(--ink);color:var(--fondo);border-color:var(--ink)}
+footer{padding:28px 0 40px;color:var(--grigio);font-size:15px}
+footer .wrap{display:grid;gap:8px}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="mark" href="#">al pass<b>!</b></a>
+  <nav><a href="#">Le 6 domande</a><a href="#">Come si parte</a><a href="#">Prezzi</a><a href="#">Chi sono</a><a href="#">Domande</a><a class="cta" href="#">Controllo gratis</a></nav>
+</div></header>
+
+<main>
+<div class="hero"><div class="wrap">
+  <div>
+    <h1 class="t-xl">Più tavoli pieni, conti che tornano.</h1>
+    <p class="q"><b>Quale serata vorresti piena?</b> Il venerdì si riempie da solo. Tocca il giorno che ti pesa: ti dico da dove partire. Gratis.</p>
+    <div class="acts"><a class="btn fill" href="#">Dimmi da dove parto</a><a class="btn" href="#">Prima le 6 domande</a></div>
+  </div>
+  <ul class="days">
+    <li class="day">Lunedì <small>chiuso o quasi</small></li>
+    <li class="day on">Martedì <small>la più vuota</small></li>
+    <li class="day">Mercoledì <small>si tira avanti</small></li>
+    <li class="day">Giovedì <small>quasi weekend</small></li>
+    <li class="day">Domenica sera <small>il pranzo sì, la sera no</small></li>
+  </ul>
+</div></div>
+
+<section><div class="wrap">
+  <h2 class="t-l">Cosa paghi e cosa ottieni. Prezzi scritti.</h2>
+  <p class="lead" style="margin-top:14px">Tre pacchetti, uno sopra l'altro. Lo chef nel tuo locale lo aggiungi se vuoi. All'inizio paghi 290 € una volta sola. Il primo mese te ne vai quando vuoi, con una email. Prezzi senza IVA.</p>
+  <div class="scelte">
+    <div class="sc"><h3 class="t-m">Ti trovano online</h3><p class="pr">da 190 €<small>al mese · pacchetto Farsi trovare</small></p>
+      <ul><li>Sistemiamo il tuo locale su Google e rispondiamo a tutte le recensioni.</li><li>Un sito semplice con il pulsante per prenotare.</li><li>Il menu si apre dal telefono, con gli allergeni.</li><li>Tu ci metti mezz'ora a settimana per dire sì.</li></ul></div>
+    <div class="sc"><h3 class="t-m">Lo chef nel tuo locale</h3><p class="pr">290 €<small>al mese · Chef di fiducia. Con un pacchetto: 190 € in più</small></p>
+      <ul><li>Vengo mezza giornata al mese da te e guardo come lavorate durante il servizio.</li><li>Calcoliamo quanto ti costa ogni piatto e se il prezzo è giusto.</li><li>Vediamo quanto spendi di luce e gas per ogni cliente.</li></ul></div>
+    <div class="sc cons"><h3 class="t-m">Tutte e due</h3><p class="pr">580 €<small>al mese · Farsi scegliere + chef, invece di 680 €</small></p>
+      <ul><li>Google, sito, Instagram e Facebook, più lo chef nel locale ogni mese.</li><li>Costa 100 € in meno che prenderli separati.</li><li>Posti limitati: lo chef è uno.</li></ul>
+      <a class="btn fill" href="#">Controllo gratis</a></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="t-l">Come si parte, in tre passi.</h2>
+  <p class="lead" style="margin-top:14px">Adesso non devi scegliere niente. Dimmi solo la serata. Il primo passo è gratis.</p>
+  <div class="steps">
+    <div class="step"><time>15 min</time><h3 class="t-m">Oggi: il controllo gratis</h3><p>Guardiamo insieme il tuo locale su Google, le recensioni e il menu. Ti dico le tre cose che i tuoi clienti stanno già scrivendo.</p></div>
+    <div class="step"><time>7 giorni</time><h3 class="t-m">La prima settimana, se partiamo</h3><p>Sistemiamo il tuo locale su Google. Rispondiamo alle prime recensioni. Mettiamo online il menu con gli allergeni.</p></div>
+    <div class="step"><time>30 min</time><h3 class="t-m">Poi, ogni settimana</h3><p>Ti mandiamo tutto pronto. Tu ci metti mezz'ora per dire sì o no. Ogni mese una pagina con i numeri, entro il 5.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2 class="t-l">Contiamo coperti e guadagni, non i like.</h2>
+  <p class="lead" style="margin-top:14px">Li misuriamo il primo giorno e poi ogni mese. Se un numero non si muove, te lo diciamo noi per primi.</p>
+  <div class="nums">
+    <div class="num"><b>Coperti</b><span>della serata che hai scelto, prima e dopo</span></div>
+    <div class="num"><b>Prenotazioni</b><span>e telefonate perse durante il servizio</span></div>
+    <div class="num"><b>Recensioni</b><span>il voto, quante sono, quante hanno una risposta</span></div>
+    <div class="num"><b>Costo dei piatti</b><span>piatto per piatto, dalle fatture vere</span></div>
+  </div>
+</div></section>
+
+<section class="chi"><div class="wrap">
+  <h2 class="t-l">Il tuo locale, visto da chi ha fatto questo mestiere per 17 anni.</h2>
+  <div><p class="lead">Cucina, sala, conti e come ti trovano online: un solo referente.</p>
+  <p>Sono Ilias Fdail, chef e titolare di ALPASS. Ho lavorato nelle cucine di grandi ristoranti e hotel, in Italia e in Francia, fino a diventare chef. So cosa costa ogni scelta, in cucina, in sala e nei conti. Lavoro online in tutta Italia e vengo nel tuo locale quando serve. Parlo italiano, francese, spagnolo, inglese e arabo.</p>
+  <p class="firma">ALPASS · Ilias Fdail, chef</p></div>
+</div></section>
+
+<section class="contatto"><div class="wrap">
+  <h2 class="t-l">Il controllo del tuo locale è gratis. Quindici minuti.</h2>
+  <p class="lead" style="margin-top:14px;color:inherit">Scrivimi su WhatsApp il nome del locale e la serata che vorresti piena. Ti rispondo io, Ilias.</p>
+  <div class="acts"><a class="btn fill" href="#">Scrivimi su WhatsApp</a><a class="btn" href="#">Chiama il 350 066 3789</a><a class="btn" href="#">info@alpass.it</a></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <p>Ilias Fdail, chef. 350 066 3789, anche WhatsApp. info@alpass.it. Online in tutta Italia, di persona nel tuo locale.</p>
+  <p>Usiamo l'intelligenza artificiale per il lavoro che si ripete, e lo diciamo. Le foto dei piatti sono sempre vere.</p>
+  <p>ALPASS Tech · Privacy · Cookie · Carattere: Archivo (licenza SIL OFL)</p>
+</div></footer>
+</body>
+</html>
