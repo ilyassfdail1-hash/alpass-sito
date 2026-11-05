@@ -25,7 +25,6 @@
 @font-face{font-family:"Bricolage Grotesque";src:url("fonts/bricolage.woff2") format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
 @font-face{font-family:"Courier Prime";src:url("fonts/courierprime-400.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Courier Prime";src:url("fonts/courierprime-700.woff2") format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"Doto";src:url("fonts/doto.woff2") format("woff2");font-weight:600 900;font-display:swap}
 </style>
 <style>
 /* al pass! v3 — "Il pass".
@@ -43,7 +42,7 @@
   --arancio:#F7931A;    /* arancio lampada: un tocco, solo su blu e su nero (4,1:1 su blu, 8,4:1 su nero) */
   --f-titolo:"Bricolage Grotesque","Arial Narrow",Arial,sans-serif;
   --f-comanda:"Courier Prime","Courier New",monospace;
-  --f-numero:"Doto","Courier New",monospace;
+  --f-numero:"Bricolage Grotesque","Arial Narrow",Arial,sans-serif;
   --gutter:max(16px, env(safe-area-inset-left, 0px));
   --gutter-r:max(16px, env(safe-area-inset-right, 0px));
   color-scheme:light;
@@ -59,7 +58,7 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 .lenis.lenis-stopped{overflow:hidden}
 .eur{margin-left:.18em}
-.num{font-family:var(--f-numero);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.num{font-family:var(--f-numero);font-weight:700;font-variation-settings:"opsz" 96,"wdth" 75;letter-spacing:-.01em;line-height:1;font-variant-numeric:tabular-nums lining-nums}
 .big{font-variation-settings:"opsz" 96,"wdth" 75;font-weight:800;letter-spacing:-.02em;line-height:.88;margin:0}
 
 /* testata */
@@ -82,7 +81,7 @@ html.lenis,html.lenis body{height:auto}
 .hero .riga-su{position:absolute;left:var(--gutter);right:var(--gutter-r);top:calc(84px + env(safe-area-inset-top, 0px));font-family:var(--f-comanda);font-size:14px;letter-spacing:.08em;display:flex;justify-content:space-between;gap:16px}
 .hero .riga-giu{position:absolute;left:var(--gutter);right:var(--gutter-r);bottom:28px;display:flex;justify-content:space-between;align-items:end;gap:16px}
 .hero .riga-giu p{color:var(--arancio);margin:0;font-size:clamp(20px,2.4vw,30px);font-variation-settings:"wdth" 75;font-weight:700;max-width:22ch;line-height:1.1}
-.spia{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--arancio);margin-right:8px;box-shadow:0 0 12px var(--arancio)}
+.spia{display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;margin-right:8px;opacity:.9}
 .scendi{font-family:var(--f-comanda);font-size:14px;display:flex;align-items:center;gap:10px}
 .scendi i{display:block;width:2px;height:44px;background:#fff;transform-origin:top;animation:goccia 1.6s ease-in-out infinite}
 @keyframes goccia{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
@@ -98,11 +97,10 @@ html.lenis,html.lenis body{height:auto}
 
 /* nastro che scorre */
 .nastro{background:var(--inchiostro);color:#fff;overflow:hidden;padding:18px 0;white-space:nowrap}
-.nastro .scorre{display:inline-flex;gap:0;will-change:transform;font-family:var(--f-numero);font-weight:900;font-size:clamp(28px,4vw,54px);line-height:1}
+.nastro .scorre{display:inline-flex;gap:0;will-change:transform;font-family:var(--f-titolo);font-weight:800;font-variation-settings:"opsz" 96,"wdth" 75;letter-spacing:-.01em;font-size:clamp(28px,4vw,54px);line-height:1;animation:nastro 45s linear infinite}
+@keyframes nastro{to{transform:translateX(-50%)}}
 .nastro span{padding-right:.6em}
-.nastro span.x{color:var(--arancio)}
-.nastro.blu{background:var(--blu)}
-.nastro.blu span.x{color:var(--arancio)}
+.nastro span.x{color:var(--rosso)}
 
 /* 3. UNA SERA (scena fissata) */
 .sera{background:var(--carta);position:relative}
@@ -121,7 +119,7 @@ html.lenis,html.lenis body{height:auto}
 .guida{height:14px;border-radius:7px;background:linear-gradient(180deg,#F2F3F5,#9AA1AB 60%,#7F8792);position:relative;z-index:2}
 .comande{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;height:88px;margin-top:-4px;overflow:hidden}
 .comanda-mini{background:var(--carta);border-top:6px solid var(--rosso);font-family:var(--f-comanda);font-size:11px;padding:8px 7px;transform:translateY(-110%);transition:transform .5s cubic-bezier(.2,1.4,.4,1);box-shadow:0 6px 12px -8px rgba(0,0,0,.4)}
-.comanda-mini b{display:block;font-family:var(--f-numero);font-size:16px;margin-bottom:4px}
+.comanda-mini b{display:block;font-family:var(--f-numero);font-weight:700;font-variation-settings:"wdth" 75;font-size:17px;margin-bottom:4px}
 .comanda-mini.on{transform:none}
 .pianta{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:22px}
 .tavolo{aspect-ratio:1;border:2px solid var(--acciaio);border-radius:50%;display:grid;place-items:center;font-family:var(--f-comanda);font-size:13px;color:var(--grigio);transition:background .35s,border-color .35s,color .35s,transform .35s}
@@ -193,7 +191,7 @@ html.fermo .racconto{min-height:0}
 .app-punti li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px dashed var(--acciaio);align-items:baseline}
 .app-punti .num{font-size:22px;color:var(--blu)}
 .app-punti b{font-size:19px;font-variation-settings:"wdth" 75}
-.per-clienti{display:inline-block;margin-top:22px;font-family:var(--f-comanda);font-size:13px;background:var(--arancio);color:var(--inchiostro);font-weight:700;border-radius:999px;padding:7px 12px}
+.per-clienti{display:inline-block;margin-top:22px;font-family:var(--f-comanda);font-size:13px;font-weight:700;background:var(--inchiostro);color:#fff;border-radius:999px;padding:7px 12px}
 .app .telefono{max-width:380px;margin:0 auto}
 .app-schermo{background:#fff;border-radius:30px;overflow:hidden;font-size:13px}
 .app-testa{background:var(--blu);color:#fff;padding:18px 18px 14px}
@@ -205,13 +203,13 @@ html.fermo .racconto{min-height:0}
 .app-conti span{font-size:11px}
 .pren{list-style:none;margin:0;padding:6px 12px 14px}
 .pren li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 4px;border-bottom:1px solid #eceef1}
-.pren .ora{font-family:var(--f-numero);font-weight:900;font-size:15px}
+.pren .ora{font-family:var(--f-numero);font-weight:700;font-variation-settings:"wdth" 75;font-variant-numeric:tabular-nums;font-size:16px}
 .pren b{display:block;font-size:14px}
 .pren .chi{color:#5f6470;font-size:12px}
 .stato{font:700 11px/1 var(--f-comanda);border-radius:999px;padding:6px 8px;white-space:nowrap}
-.stato.ok{background:#E3F4EA;color:#14653B}
+.stato.ok{background:#ECEEF1;color:var(--inchiostro)}
 .stato.nuova{background:#E6E9F6;color:var(--blu)}
-.stato.via{background:#FDE6E6;color:#B4231F}
+.stato.via{background:transparent;color:#8a8f99;text-decoration:line-through}
 .pren li.disdetta b{text-decoration:line-through;color:#8a8f99}
 @media (max-width:860px){.app-grid{grid-template-columns:1fr;gap:44px}.app-punti li{grid-template-columns:84px minmax(0,1fr)}}
 
@@ -222,9 +220,8 @@ html.fermo .racconto{min-height:0}
 .future .intro{font-size:19px;color:#C9CCD3;max-width:46ch;margin:20px 0 44px}
 .fut-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .fut-grid article{border:1px solid #343741;border-radius:14px;padding:22px 20px;display:flex;flex-direction:column;gap:10px;transition:border-color .25s,transform .25s}
-.fut-grid article:hover{border-color:var(--arancio);transform:translateY(-4px)}
-.fut-grid .tag{align-self:flex-start;font:700 11px/1 var(--f-comanda);letter-spacing:.08em;color:var(--inchiostro);background:var(--arancio);border-radius:999px;padding:6px 9px}
-.fut-grid .num{font-size:34px;color:var(--arancio);margin-top:10px}
+.fut-grid article:hover{border-color:#fff;transform:translateY(-4px)}
+.fut-grid .tag{align-self:flex-start;font:700 11px/1 var(--f-comanda);letter-spacing:.08em;color:#C9CCD3;border:1px solid #4A4E58;border-radius:999px;padding:6px 9px;margin-bottom:28px}
 .fut-grid h3{margin:0;font-size:26px;font-variation-settings:"wdth" 75}
 .fut-grid p{margin:0;color:#C9CCD3;font-size:15px}
 @media (max-width:980px){.fut-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -238,7 +235,7 @@ html.fermo .racconto{min-height:0}
 .foglio{background:#fff;border-radius:14px;padding:8px 22px}
 .dom{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 0;border-bottom:1px dashed var(--acciaio)}
 .dom:last-child{border-bottom:0}
-.dom .n{font-family:var(--f-numero);font-weight:900;font-size:24px;color:var(--blu);min-width:1.3em}
+.dom .n{font-family:var(--f-numero);font-weight:700;font-variation-settings:"wdth" 75;font-size:26px;color:var(--blu);min-width:1.3em}
 .dom q{quotes:none;font-weight:700;font-size:17px;line-height:1.3}
 .dom .cat{display:block;font-family:var(--f-comanda);font-size:12px;color:var(--grigio);margin-top:3px}
 .sino{display:flex;gap:6px}
@@ -311,7 +308,7 @@ html.fermo .racconto{min-height:0}
 .regole h2{font-size:clamp(40px,5.6vw,84px);max-width:16ch}
 .reg-lista{margin:46px 0 0;padding:0;list-style:none;border-top:1px solid #343741}
 .reg-lista li{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1.3fr);gap:24px;padding:24px 0;border-bottom:1px solid #343741;align-items:baseline}
-.reg-lista .num{font-size:28px;color:var(--arancio)}
+.reg-lista .num{font-size:28px;color:#8A8F99}
 .reg-lista b{font-size:clamp(22px,2.2vw,30px);font-variation-settings:"wdth" 75;line-height:1.05}
 .reg-lista span{color:#C9CCD3;font-size:17px}
 @media (max-width:760px){.reg-lista li{display:block}.reg-lista .num{display:block;font-size:22px;margin-bottom:6px}.reg-lista b{display:block;margin-bottom:6px}}
@@ -430,7 +427,7 @@ footer .logo{width:92px;color:#fff;display:block}
     </div>
   </section>
 
-  <div class="nastro" aria-hidden="true"><div class="scorre" data-dir="-1"></div></div>
+  <div class="nastro" aria-hidden="true"><div class="scorre"></div></div>
 
   <section class="sera" id="sera" aria-labelledby="t-sera">
     <div class="wrap scena">
@@ -535,15 +532,15 @@ footer .logo{width:92px;color:#fff;display:block}
       <h2 class="big" id="t-fut">E in cucina stiamo preparando altro.</h2>
       <p class="intro">Le prossime app nascono dai problemi che uno chef vede ogni giorno al pass.</p>
       <div class="fut-grid">
-        <article><span class="tag">IN PREPARAZIONE</span><span class="num">€/PIATTO</span><h3>Food cost</h3><p>Il costo di ogni piatto, aggiornato quando cambiano i prezzi dei fornitori.</p></article>
-        <article><span class="tag">IN PREPARAZIONE</span><span class="num">★ → ✓</span><h3>Recensioni</h3><p>Tutte in un posto, con la risposta già pronta da approvare.</p></article>
-        <article><span class="tag">IN PREPARAZIONE</span><span class="num">-3 KG</span><h3>Riordini</h3><p>Cosa manca prima del servizio e cosa stai buttando.</p></article>
-        <article><span class="tag">IN PREPARAZIONE</span><span class="num">14/14</span><h3>Allergeni</h3><p>Il menù sempre in ordine, piatto per piatto.</p></article>
+        <article><span class="tag">IN PREPARAZIONE</span><h3>Food cost</h3><p>Il costo di ogni piatto, aggiornato quando cambiano i prezzi dei fornitori.</p></article>
+        <article><span class="tag">IN PREPARAZIONE</span><h3>Recensioni</h3><p>Tutte in un posto, con la risposta già pronta da approvare.</p></article>
+        <article><span class="tag">IN PREPARAZIONE</span><h3>Riordini</h3><p>Cosa manca prima del servizio e cosa stai buttando.</p></article>
+        <article><span class="tag">IN PREPARAZIONE</span><h3>Allergeni</h3><p>Il menù sempre in ordine, piatto per piatto.</p></article>
       </div>
     </div>
   </section>
 
-  <div class="nastro blu" aria-hidden="true"><div class="scorre" data-dir="1"></div></div>
+  <div class="nastro" aria-hidden="true"><div class="scorre"></div></div>
 
   <section class="domande" id="domande" aria-labelledby="t-dom">
     <div class="wrap">
@@ -612,15 +609,15 @@ footer .logo{width:92px;color:#fff;display:block}
   <section class="fine" id="fine" aria-labelledby="t-fine">
     <div class="wrap">
       <h2 class="big" id="t-fine">Chiama al pass!</h2>
-      <p>Lasciaci il nome del tuo locale e la serata che vuoi piena. Ti risponde lo chef, per email, entro un giorno lavorativo.</p>
+      <p>Lasciaci il nome del tuo locale e la serata che vuoi piena. Ti risponde lo chef, per e-mail, entro un giorno lavorativo.</p>
       <form class="modulo" id="modulo" novalidate>
         <label><span>Il tuo nome</span><input name="nome" autocomplete="name" required></label>
         <label><span>Il tuo locale</span><input name="locale" autocomplete="organization" required></label>
-        <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+        <label><span>E-mail</span><input name="email" type="email" autocomplete="email" required></label>
         <label><span>Telefono <i>(se vuoi)</i></span><input name="telefono" type="tel" autocomplete="tel"></label>
         <label class="largo"><span>La serata che vuoi piena, o quello che ti serve</span><textarea name="messaggio" rows="3"></textarea></label>
         <label class="spunta largo"><input type="checkbox" name="privacy" required><span>Ho letto l'<a href="privacy.html">informativa privacy</a>: ricontattatemi per questa richiesta.</span></label>
-        <label class="spunta largo"><input type="checkbox" name="novita" value="si"><span>Facoltativo: mandatemi ogni tanto consigli e novità di al pass! per email. Posso dire basta quando voglio.</span></label>
+        <label class="spunta largo"><input type="checkbox" name="novita" value="si"><span>Facoltativo: mandatemi ogni tanto consigli e novità di al pass! per e-mail. Posso dire basta quando voglio.</span></label>
         <input class="trappola" name="sito_web" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="largo invio"><button class="campanello" type="submit"><svg viewBox="2560 268 312 183" aria-hidden="true"><g transform="scale(1,-1) translate(0,-447)"><path fill="currentColor" d="M2567,0 L2865,0 L2865,33 L2567,33 Z M2609,33 A107,107 0 0,0 2823,33 Z M2696,138 L2736,138 L2736,171 L2696,171 Z"/></g></svg><span>Manda la richiesta</span></button><span class="esito" id="esito" role="status"></span></div>
       </form>
@@ -724,7 +721,7 @@ footer .logo{width:92px;color:#fff;display:block}
     if(d.sito_web)return;
     const corpo=`Nome: ${d.nome}\nLocale: ${d.locale}\nEmail: ${d.email}\nTelefono: ${d.telefono||'-'}\nNovità per email: ${d.novita?'sì':'no'}\n\n${d.messaggio||''}`;
     const viaEmail=()=>{location.href='mailto:info@alpass.it?subject='+encodeURIComponent('Richiesta dal sito: '+d.locale)+'&body='+encodeURIComponent(corpo);
-      esito.textContent='Si è aperta la tua email con la richiesta già scritta: premi Invia.';};
+      esito.textContent='Si è aperta la tua e-mail con la richiesta già scritta: premi Invia.';};
     if(!MODULO_URL){viaEmail();return;}
     const btn=mod.querySelector('button[type=submit]');btn.disabled=true;esito.textContent='Invio in corso…';
     const dati=new URLSearchParams({nome:d.nome,locale:d.locale,email:d.email,telefono:d.telefono||'',messaggio:d.messaggio||'',novita:d.novita?'si':'no',pagina:location.href});
@@ -787,11 +784,6 @@ footer .logo{width:92px;color:#fff;display:block}
     G.to(h.querySelectorAll('.w'),{opacity:1,stagger:.08,ease:'none',scrollTrigger:{trigger:h,start:'top 80%',end:'bottom 40%',scrub:true}});
   });
 
-  /* nastri: scorrono con la pagina */
-  document.querySelectorAll('.nastro').forEach(n=>{
-    const s=n.querySelector('.scorre'),dir=+s.dataset.dir;
-    G.fromTo(s,{xPercent:dir<0?0:-30},{xPercent:dir<0?-30:0,ease:'none',scrollTrigger:{trigger:n,start:'top bottom',end:'bottom top',scrub:true}});
-  });
 
   /* 3. una sera: scena fissata */
   ST.create({trigger:'.sera',start:'top top',end:'+=260%',pin:true,scrub:true,anticipatePin:1,onUpdate:s=>sera(s.progress)});
