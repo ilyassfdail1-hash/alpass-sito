@@ -348,9 +348,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 footer .logo{width:92px;color:#fff;display:block}
 
 /* cursore (solo mouse) */
-.cursore{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--rosso);pointer-events:none;z-index:100;display:none;mix-blend-mode:normal;transition:width .2s,height .2s,margin .2s}
+.cursore{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--rosso);pointer-events:none;z-index:100;display:none;transition:width .2s,height .2s,margin .2s,background .2s}
 .cursore{opacity:0}.cursore.vivo{opacity:1}
-.cursore.grande{width:64px;height:64px;margin:-32px 0 0 -32px;opacity:.85}
+.cursore.grande{width:28px;height:28px;margin:-14px 0 0 -14px;background:transparent;border:2px solid var(--rosso)}
 @media (hover:hover) and (pointer:fine){html.mosso .cursore{display:block}}
 
 /* vista marchio */
