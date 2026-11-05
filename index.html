@@ -334,6 +334,10 @@ html.fermo .racconto{min-height:0}
 .modulo input:focus,.modulo textarea:focus{outline:none;border-color:var(--rosso)}
 .modulo [aria-invalid="true"]{border-color:#FFB4B4!important}
 .modulo .spunta{flex-direction:row;align-items:flex-start;gap:10px;font-size:13px}
+.modulo .obbligo{border-radius:10px;padding:10px 12px;margin:0 -12px;transition:background .2s}
+.modulo .obbligo.manca{background:var(--rosso);color:#fff;animation:scuoti .4s}
+.modulo .obbligo.manca a{color:#fff}
+@keyframes scuoti{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
 .modulo .spunta input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--rosso)}
 .trappola{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .invio{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:6px}
@@ -619,10 +623,10 @@ footer .logo{width:92px;color:#fff;display:block}
         <label><span>Il tuo nome</span><input name="nome" autocomplete="name" required></label>
         <label><span>Il tuo locale</span><input name="locale" autocomplete="organization" required></label>
         <label><span>E-mail</span><input name="email" type="email" autocomplete="email" required></label>
-        <label><span>Telefono <i>(se vuoi)</i></span><input name="telefono" type="tel" autocomplete="tel"></label>
+        <label><span>Telefono <i>(facoltativo)</i></span><input name="telefono" type="tel" autocomplete="tel"></label>
         <label class="largo"><span>La serata che vuoi piena, o quello che ti serve</span><textarea name="messaggio" rows="3"></textarea></label>
-        <label class="spunta largo"><input type="checkbox" name="privacy" required><span>Ho letto l'<a href="privacy.html">informativa privacy</a>: ricontattatemi per questa richiesta.</span></label>
-        <label class="spunta largo"><input type="checkbox" name="novita" value="si"><span>Facoltativo: mandatemi ogni tanto consigli e novità di al pass! per e-mail. Posso dire basta quando voglio.</span></label>
+        <label class="spunta largo obbligo"><input type="checkbox" name="privacy" required><span>Ho letto l'<a href="privacy.html">informativa privacy</a>: ricontattatemi per questa richiesta.</span></label>
+        <label class="spunta largo"><input type="checkbox" name="novita" value="si"><span>Facoltativo: mandatemi ogni tanto consigli e novità di al pass! per e-mail. Posso disiscrivermi quando voglio.</span></label>
         <input class="trappola" name="sito_web" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="largo invio"><button class="campanello" type="submit"><svg viewBox="2560 268 312 183" aria-hidden="true"><g transform="scale(1,-1) translate(0,-447)"><path fill="currentColor" d="M2567,0 L2865,0 L2865,33 L2567,33 Z M2609,33 A107,107 0 0,0 2823,33 Z M2696,138 L2736,138 L2736,171 L2696,171 Z"/></g></svg><span>Manda la richiesta</span></button><span class="esito" id="esito" role="status"></span></div>
       </form>
@@ -723,10 +727,14 @@ footer .logo{width:92px;color:#fff;display:block}
   document.getElementById('waRisultato').addEventListener('click',()=>{
     if(scontrinoTesto){const m=mod.elements.messaggio; if(!m.value.includes('6 domande')) m.value=(m.value?m.value+'\n':'')+scontrinoTesto.replace('Ciao Ilias, ','');}
   });
+  mod.elements.privacy.addEventListener('change',e=>{if(e.target.checked)mod.querySelector('.obbligo').classList.remove('manca');});
   mod.addEventListener('submit',e=>{
     e.preventDefault(); let ok=true;
     [...mod.elements].forEach(el=>{if(!el.name)return; const v=el.checkValidity(); el.setAttribute('aria-invalid',v?'false':'true'); if(!v)ok=false;});
-    if(!ok){esito.textContent='Manca qualcosa: controlla i campi segnati.';const f=mod.querySelector('[aria-invalid="true"]');f&&f.focus();return;}
+    const priv=mod.elements.privacy, box=mod.querySelector('.obbligo');
+    box.classList.remove('manca'); void box.offsetWidth;
+    if(!priv.checked) box.classList.add('manca');
+    if(!ok){esito.textContent=!priv.checked&&[...mod.querySelectorAll('[aria-invalid="true"]')].length===1?'Manca solo la spunta su «Ho letto l\'informativa privacy».':'Manca qualcosa: controlla i campi segnati.';const f=mod.querySelector('[aria-invalid="true"]');f&&f.focus();return;}
     const d=Object.fromEntries(new FormData(mod));
     if(d.sito_web)return;
     const corpo=`Nome: ${d.nome}\nLocale: ${d.locale}\nEmail: ${d.email}\nTelefono: ${d.telefono||'-'}\nNovità per email: ${d.novita?'sì':'no'}\n\n${d.messaggio||''}`;
