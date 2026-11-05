@@ -3,477 +3,828 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="icon" href="favicon.png">
-<title>ALPASS: quale serata vorresti piena?</title>
+<title>al pass! · Ti riempiamo la sala. Poi facciamo tornare i conti.</title>
+<meta name="description" content="Consulenza e marketing per ristoranti, guidata da uno chef: Google, recensioni, social, sito, prenotazioni e costo dei piatti. Prezzi scritti, controllo gratuito di 15 minuti.">
 <link rel="canonical" href="https://alpass.it/">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<meta name="theme-color" content="#2B3F95">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="ALPASS">
-<meta property="og:title" content="ALPASS: quale serata vorresti piena?">
+<meta property="og:site_name" content="al pass!">
+<meta property="og:title" content="al pass! · Ti riempiamo la sala. Poi facciamo tornare i conti.">
+<meta property="og:description" content="Consulenza e marketing per ristoranti, guidata da uno chef: Google, recensioni, social, sito, prenotazioni e costo dei piatti. Prezzi scritti, controllo gratuito di 15 minuti.">
 <meta property="og:url" content="https://alpass.it/">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://alpass.it/#alpass", "name": "ALPASS", "url": "https://alpass.it/", "logo": "https://alpass.it/favicon.png", "image": "https://alpass.it/favicon.png", "description": "Consulenza e marketing per ristoranti, pizzerie, bar e locali, guidata da uno chef: il locale su Google, recensioni, social, sito, costo dei piatti e organizzazione di cucina e sala. Prezzi scritti, controllo gratuito di 15 minuti.", "email": "info@alpass.it", "telephone": "+39 350 066 3789", "areaServed": {"@type": "Country", "name": "Italia"}, "knowsLanguage": ["it", "fr", "es", "en", "ar"], "founder": {"@type": "Person", "name": "Ilias Fdail", "jobTitle": "Chef e titolare"}}</script>
-<meta name="description" content="Ilias, chef: ti faccio trovare online e guardo i conti della tua cucina. Dimmi la serata che vorresti piena. Il controllo è gratis: 15 minuti.">
-<link rel="preload" href="fonts/Archivo-variable.woff" as="font" type="font/woff" crossorigin>
+<meta property="og:image" content="https://alpass.it/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://alpass.it/#alpass", "name": "al pass!", "alternateName": "ALPASS", "url": "https://alpass.it/", "logo": "https://alpass.it/favicon.png", "image": "https://alpass.it/og.png", "description": "Consulenza e marketing per ristoranti, guidata da uno chef: Google, recensioni, social, sito, prenotazioni e costo dei piatti. Prezzi scritti, controllo gratuito di 15 minuti.", "email": "info@alpass.it", "telephone": "+39 350 066 3789", "areaServed": {"@type": "Country", "name": "Italia"}, "knowsLanguage": ["it", "fr", "es", "en", "ar"], "founder": {"@type": "Person", "name": "Ilias Fdail", "jobTitle": "Chef e titolare"}}</script>
+
+<link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Archivo";src:url("fonts/Archivo-variable.woff") format("woff");font-weight:100 900;font-stretch:62% 125%;font-style:normal;font-display:swap}
-:root{
-  --ink:#1B1A17; --ink-2:#26241F; --flame:#E8572A; --flame-deep:#B8401A; --paper:#F3EEE4; --paper-2:#E9E3D6; --steel:#B8B2A4; --steel-2:#66605A;
-  --fg:var(--paper); --bg:var(--ink); --muted:var(--steel); --line:#3A3733;
-  --f:"Archivo",ui-sans-serif,system-ui,sans-serif;
-  --gx:max(20px,env(safe-area-inset-left,0px)); --maxw:1180px;
-  color-scheme:dark;
-}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:var(--ink);--fg:var(--paper)}}
-:root[data-theme="dark"]{--bg:var(--ink);--fg:var(--paper)}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-[id]{scroll-margin-top:84px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f);font-size:18px;line-height:1.5;font-stretch:100%;-webkit-font-smoothing:antialiased}
-h1,h2,h3,p,ul,ol,figure{margin:0}
-ul,ol{padding:0;list-style:none}
-a{color:inherit}
-button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-:focus-visible{outline:3px solid var(--paper);outline-offset:4px}
-.flame :focus-visible{outline-color:var(--ink)}
-.wrap{max-width:var(--maxw);margin-inline:auto;padding-inline:var(--gx) max(20px,env(safe-area-inset-right,0px))}
-.t-xl{font-weight:800;font-stretch:112%;font-size:clamp(40px,7.4vw,96px);line-height:.96;letter-spacing:-.025em;text-wrap:balance}
-.t-l{font-weight:800;font-stretch:108%;font-size:clamp(30px,4.6vw,58px);line-height:1;letter-spacing:-.02em;text-wrap:balance}
-.t-m{font-weight:700;font-stretch:104%;font-size:clamp(22px,2.6vw,30px);line-height:1.15;letter-spacing:-.01em}
-.lead{font-size:clamp(18px,1.6vw,22px);line-height:1.45;max-width:58ch;color:var(--muted)}
-.btn{display:inline-flex;align-items:center;gap:12px;min-height:56px;padding:14px 26px;font-weight:700;font-size:18px;text-decoration:none;border:3px solid currentColor;transition:background .15s,color .15s}
-.btn-fill{background:var(--flame);border-color:var(--flame);color:var(--ink)}
-.btn-fill:hover{background:var(--paper);border-color:var(--paper)}
-.btn-ghost:hover{background:var(--fg);color:var(--bg)}
-section{padding-block:clamp(72px,10vw,128px)}
-
-/* top */
-.top{position:sticky;top:0;z-index:10;background:var(--flame);color:var(--ink)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px}
-.mark{font-weight:900;font-stretch:118%;font-size:26px;letter-spacing:-.03em;text-decoration:none;white-space:nowrap}
-.mark b{color:var(--ink);font-weight:900}
-.top nav{display:flex;gap:22px;font-weight:600;font-size:16px}
-.top nav a{text-decoration:none;border-bottom:2px solid transparent}
-.top nav a:hover{border-color:var(--ink)}
-@media (max-width:760px){.top nav a:not(.cta){display:none}}
-
-/* hero: flame field */
-.hero{background:var(--flame);color:var(--ink);padding-block:clamp(40px,7vw,96px) clamp(48px,7vw,96px)}
-.hero .q{font-weight:600;font-stretch:100%;font-size:clamp(20px,2.2vw,28px);line-height:1.3;max-width:40ch}
-.days{display:grid;grid-template-columns:1fr;gap:0;margin-top:clamp(20px,3vw,36px);border-top:3px solid var(--ink)}
-.day{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;width:100%;text-align:left;padding:10px 0;border-bottom:3px solid var(--ink);font-weight:900;font-stretch:70%;font-size:clamp(46px,10.5vw,124px);line-height:.92;letter-spacing:-.01em;text-transform:none;transition:padding-left .2s,color .2s}
-.day small{font-weight:600;font-stretch:100%;font-size:clamp(14px,1.4vw,18px);letter-spacing:0;color:var(--ink);opacity:.75;flex:none}
-.day:hover{padding-left:12px}
-.day[aria-pressed="true"]{color:var(--paper);background:var(--ink);padding-left:16px;padding-right:12px}
-.day[aria-pressed="true"] small{color:var(--paper);opacity:1}
-.answer{margin-top:clamp(28px,4vw,48px);display:grid;gap:18px;max-width:62ch}
-.answer .big{font-weight:800;font-stretch:110%;font-size:clamp(28px,4vw,52px);line-height:1;letter-spacing:-.02em}
-.answer p{font-size:clamp(17px,1.6vw,21px);line-height:1.45}
-.answer .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
-.hero .btn-fill{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.hero .btn-fill:hover{background:var(--paper);border-color:var(--paper);color:var(--ink)}
-.hero .btn-ghost{color:var(--ink)}
-.hero .btn-ghost:hover{background:var(--ink);color:var(--paper)}
-
-/* the pass: fuori / dentro meter */
-.scarto .head{display:grid;gap:18px;max-width:70ch;margin-bottom:clamp(28px,4vw,48px)}
-.pass{display:grid;grid-template-columns:1fr 1fr;border:3px solid var(--fg)}
-.lamp{padding:clamp(20px,3vw,36px);display:grid;gap:10px;align-content:start;min-height:200px;position:relative;transition:background .3s,color .3s}
-.lamp + .lamp{border-left:3px solid var(--fg)}
-.lamp h3{font-weight:900;font-stretch:80%;font-size:clamp(40px,7vw,88px);line-height:.9;letter-spacing:-.01em}
-.lamp p{color:var(--muted)}
-.lamp.on{background:var(--flame);color:var(--ink)}
-.lamp.on p{color:var(--ink)}
-.lamp .n{position:absolute;right:clamp(16px,2.5vw,32px);top:clamp(16px,2.5vw,32px);font-weight:900;font-stretch:80%;font-size:clamp(36px,5vw,64px);line-height:1}
-.qs{margin-top:3px;border:3px solid var(--fg);border-top:0}
-.qrow{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:16px clamp(16px,2.5vw,32px);border-bottom:2px solid var(--line)}
-.qrow:last-child{border-bottom:0}
-.qrow p{font-size:clamp(17px,1.5vw,20px)}
-.qrow span{display:block;color:var(--muted);font-size:15px;margin-top:2px}
-.yn{display:flex;border:2px solid var(--fg)}
-.yn button{padding:10px 16px;font-weight:700;font-size:16px;min-width:56px;min-height:48px}
-.yn button + button{border-left:2px solid var(--fg)}
-.yn button[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
-.verdict{margin-top:clamp(28px,4vw,48px);display:grid;gap:14px;max-width:70ch;border-left:8px solid var(--flame);padding-left:clamp(16px,2.5vw,28px)}
-.verdict .t-m{font-stretch:108%}
-.verdict p{color:var(--muted)}
-.verdict b{color:var(--fg);font-weight:700}
-@media (max-width:640px){.pass{grid-template-columns:1fr}.lamp + .lamp{border-left:0;border-top:3px solid var(--fg)}}
-
-/* first step: timeline (it is a sequence) */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:3px solid var(--fg)}
-.step{padding:24px clamp(16px,2vw,28px) 28px 0;display:grid;gap:10px;align-content:start}
-.step + .step{padding-left:clamp(16px,2vw,28px);border-left:2px solid var(--line)}
-.step time{font-weight:900;font-stretch:80%;font-size:clamp(34px,4vw,56px);line-height:1;color:var(--flame)}
-.step h3{font-weight:700;font-stretch:104%;font-size:clamp(20px,2vw,26px);line-height:1.15}
-.step p{color:var(--muted)}
-@media (max-width:760px){.steps{grid-template-columns:1fr}.step + .step{padding-left:0;border-left:0;border-top:2px solid var(--line)}}
-
-.passo-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(24px,4vw,56px);align-items:start;margin-top:clamp(28px,4vw,48px)}
-.steps{grid-template-columns:1fr}
-.steps .step{padding:22px 0;border-left:0;border-bottom:2px solid var(--line)}
-.steps .step + .step{padding-left:0;border-left:0}
-.ticket{background:#FFFDF8;color:var(--ink);font-family:ui-monospace,"DejaVu Sans Mono",Menlo,monospace;font-size:15px;padding:28px 26px 34px;box-shadow:0 24px 60px -30px rgba(0,0,0,.8);position:relative;transform:rotate(-1.2deg);margin-top:12px}
-.ticket::after{content:"";position:absolute;left:0;right:0;bottom:-10px;height:10px;background:linear-gradient(-45deg,transparent 7px,#FFFDF8 0) 0 0/14px 10px repeat-x,linear-gradient(45deg,transparent 7px,#FFFDF8 0) 0 0/14px 10px repeat-x}
-.ticket .row{display:flex;justify-content:space-between;font-weight:700}
-.ticket hr{border:0;border-top:2px dashed var(--ink);margin:14px 0}
-.ticket ol{display:grid;gap:12px}
-.ticket li{display:grid;grid-template-columns:62px 1fr;gap:10px}
-.ticket li b{color:var(--flame-deep)}
-.ticket .foot{font-size:17px}
-.ticket small{display:block;color:var(--steel-2);font-size:12px;margin-top:8px}
-@media (max-width:860px){.passo-grid{grid-template-columns:1fr}.ticket{max-width:420px}}
-/* three choices */
-.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:3px solid var(--fg)}
-.choice{padding:clamp(20px,3vw,36px);display:grid;gap:14px;align-content:start}
-.choice + .choice{border-left:3px solid var(--fg)}
-.choice h3{font-weight:900;font-stretch:84%;font-size:clamp(34px,4.6vw,60px);line-height:.95}
-.choice .price{font-weight:800;font-stretch:104%;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.01em}
-.choice .price small{display:block;font-weight:500;font-size:15px;color:var(--muted);letter-spacing:0}
-.choice p{color:var(--muted)}
-.choice.best{background:var(--flame);color:var(--ink)}
-.choice.best p,.choice.best .price small{color:var(--ink)}
-.choice ul{display:grid;gap:8px;padding-top:12px;border-top:2px solid currentColor;font-size:16px}
-@media (max-width:860px){.choices{grid-template-columns:1fr}.choice + .choice{border-left:0;border-top:3px solid var(--fg)}}
-details.listino{margin-top:28px;border-top:2px solid var(--line)}
-details.listino summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:700;font-size:18px;display:flex;justify-content:space-between;gap:16px}
-details.listino summary::-webkit-details-marker{display:none}
-details.listino summary::after{content:"+";font-weight:900;font-size:26px;line-height:1;color:var(--flame)}
-details[open].listino summary::after{content:"–"}
-.tbl{width:100%;border-collapse:collapse;font-size:16px}
-.tbl th,.tbl td{text-align:left;vertical-align:top;padding:12px 12px 12px 0;border-bottom:1px solid var(--line)}
-.tbl th{font-weight:700;width:34%}
-.tbl td:last-child{font-weight:700;text-align:right;padding-right:0}
-@media (max-width:640px){.tbl,.tbl tbody,.tbl tr{display:block}.tbl tr{display:grid;grid-template-columns:1fr auto;gap:0 12px;padding:12px 0;border-bottom:1px solid var(--line)}.tbl th{grid-column:1;width:auto;border:0;padding:0}.tbl td{border:0;padding:0}.tbl td:first-of-type{grid-column:1/-1;grid-row:2}.tbl td:last-child{grid-column:2;grid-row:1}}
-.tbl td span{color:var(--muted);display:block;font-size:15px}
-.fine{color:var(--muted);font-size:15px;max-width:80ch;margin-top:16px}
-
-/* numbers we count */
-.count{background:var(--paper);color:var(--ink)}
-.count .lead{color:var(--steel-2)}
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--ink);margin-top:clamp(28px,4vw,48px)}
-.num{padding:22px clamp(14px,2vw,28px) 26px 0;display:grid;gap:6px}
-.num + .num{padding-left:clamp(14px,2vw,28px);border-left:2px solid var(--paper-2)}
-.num b{font-weight:900;font-stretch:80%;font-size:clamp(26px,2.6vw,40px);line-height:1}
-@media (max-width:1100px){.nums{grid-template-columns:1fr 1fr}.num:nth-child(3){padding-left:0;border-left:0}.num:nth-child(n+3){border-top:2px solid var(--paper-2)}}
-.num p{color:var(--steel-2);font-size:16px}
-@media (max-width:760px){.nums{grid-template-columns:1fr}.num + .num{padding-left:0;border-left:0;border-top:2px solid var(--paper-2)}.num b{font-size:30px}}
-.count .line{margin-top:clamp(28px,4vw,48px);font-weight:700;font-stretch:106%;font-size:clamp(22px,2.6vw,32px);line-height:1.2;max-width:28ch}
-
-/* chef */
-.chef .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,72px);align-items:start}
-.chef blockquote{margin:0;font-weight:800;font-stretch:108%;font-size:clamp(28px,3.6vw,48px);line-height:1.05;letter-spacing:-.02em}
-.chef blockquote b{display:block;color:var(--flame);margin-top:.4em}
-.chef .bio{display:grid;gap:14px;color:var(--muted)}
-.chef .bio b{color:var(--fg)}
-.road{display:grid;border-top:3px solid var(--fg);margin-top:8px}
-.road li{display:grid;grid-template-columns:120px 1fr;gap:16px;padding:12px 0;border-bottom:2px solid var(--line);font-size:16px}
-.road li span{font-weight:700}
-@media (max-width:860px){.chef .wrap{grid-template-columns:1fr}}
-
-/* controllo */
-.go{background:var(--flame);color:var(--ink)}
-.go .wrap{display:grid;gap:22px;max-width:var(--maxw)}
-.go .t-xl{max-width:14ch}
-.go p{font-size:clamp(18px,1.7vw,22px);max-width:56ch;line-height:1.4}
-.go .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
-.go .btn-fill{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.go .btn-fill:hover{background:var(--paper);border-color:var(--paper);color:var(--ink)}
-.go .btn-ghost{color:var(--ink)}
-.go .btn-ghost:hover{background:var(--ink);color:var(--paper)}
-.go .pilot{margin-top:18px;padding-top:18px;border-top:3px solid var(--ink);font-size:17px;max-width:70ch}
-.go .pilot b{font-weight:800}
-
-.obj{border-top:3px solid var(--fg)}
-.obj details{border-bottom:2px solid var(--line)}
-.obj summary{cursor:pointer;list-style:none;padding:18px 0;font-weight:800;font-stretch:104%;font-size:clamp(20px,2.2vw,28px);line-height:1.15;display:flex;justify-content:space-between;gap:16px}
-.obj summary::-webkit-details-marker{display:none}
-.obj summary::after{content:"+";font-weight:900;font-size:28px;line-height:1;color:var(--flame);flex:none}
-.obj details[open] summary::after{content:"–"}
-.obj details p{padding:0 0 20px;color:var(--muted);max-width:70ch}
-/* rules + footer */
-.rules .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:3px solid var(--fg)}
-.rule{padding:22px clamp(14px,2vw,28px) 26px 0;display:grid;gap:6px}
-.rule:not(:nth-child(3n+1)){padding-left:clamp(14px,2vw,28px);border-left:2px solid var(--line)}.rule:nth-child(n+4){border-top:2px solid var(--line)}
-.rule b{font-weight:800;font-stretch:104%;font-size:22px}
-.rule p{color:var(--muted);font-size:16px}
-@media (max-width:760px){.rules .grid{grid-template-columns:1fr}.rule:not(:nth-child(3n+1)){padding-left:0;border-left:0}.rule + .rule{border-top:2px solid var(--line)}}
-footer{border-top:3px solid var(--fg);padding-block:36px;color:var(--muted);font-size:15px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px 32px;align-items:baseline}
-footer .mark{color:var(--fg);font-size:22px}
-footer .mark b{color:var(--flame)}
-footer a{text-decoration:none;border-bottom:1px solid var(--line)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@font-face{font-family:"Bricolage Grotesque";src:url("fonts/bricolage.woff2") format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Courier Prime";src:url("fonts/courierprime-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Courier Prime";src:url("fonts/courierprime-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Doto";src:url("fonts/doto.woff2") format("woff2");font-weight:600 900;font-display:swap}
 </style>
+<style>
+/* al pass! v3 — "Il pass".
+   Colori della cucina in servizio: il blu del cerotto da cucina (il colore che nel cibo non c'è),
+   il rosso della stampante delle comande, la carta termica, l'acciaio. Niente crema, niente arancio. */
+:root{
+  --blu:#2B3F95;        /* blu cerotto, spento: campo principale (bianco sopra 9,3:1) */
+  --blu-notte:#0B1A6B;
+  --rosso:#E4252B;      /* rosso stampa: la comanda, l'urgenza (bianco sopra 4,6:1) */
+  --carta:#F4F5F7;      /* carta termica, fredda */
+  --inchiostro:#0E0F12;
+  --grigio:#565B66;     /* testo secondario su carta (6,6:1) */
+  --acciaio:#C9CED6;
+  --ticket:#E4252B;
+  --arancio:#F7931A;    /* arancio lampada: un tocco, solo su blu e su nero (4,1:1 su blu, 8,4:1 su nero) */
+  --f-titolo:"Bricolage Grotesque","Arial Narrow",Arial,sans-serif;
+  --f-comanda:"Courier Prime","Courier New",monospace;
+  --f-numero:"Doto","Courier New",monospace;
+  --gutter:max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r:max(16px, env(safe-area-inset-right, 0px));
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--carta);color:var(--inchiostro);font-family:var(--f-titolo);font-variation-settings:"opsz" 14;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--rosso);color:#fff}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rosso);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter-r)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+.num{font-family:var(--f-numero);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.big{font-variation-settings:"opsz" 96,"wdth" 75;font-weight:800;letter-spacing:-.02em;line-height:.88;margin:0}
+
+/* testata */
+.top{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top, 0px);transition:background .3s,color .3s;color:#fff}
+.top.solid{background:var(--inchiostro)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.top .logo{width:104px;display:block;color:#fff}
+.top nav{display:flex;align-items:center;gap:22px;font-family:var(--f-comanda);font-size:14px}
+.top nav a{text-decoration:none}
+.top nav a.sec:hover{text-decoration:underline;text-underline-offset:4px}
+.chiama{display:inline-flex;align-items:center;gap:10px;background:var(--rosso);color:#fff;border:0;border-radius:999px;padding:10px 16px;font:700 14px/1 var(--f-comanda);text-decoration:none;cursor:pointer;white-space:nowrap}
+.chiama svg{width:22px;height:13px}
+@media (max-width:760px){.top nav a.sec{display:none}.top .logo{width:88px}}
+
+/* 1. APERTURA: il marchio, si entra nella comanda */
+.hero{position:relative;height:100svh;min-height:560px;background:var(--blu);color:#fff;overflow:hidden}
+.hero .wm{position:absolute;left:50%;top:50%;width:min(88vw,1180px);transform:translate(-50%,-50%);color:#fff}
+.hero .wm svg{display:block;width:100%;height:auto;overflow:visible}
+.hero .scala{transform-origin:92.7% 24.3%;will-change:transform}
+.hero .riga-su{position:absolute;left:var(--gutter);right:var(--gutter-r);top:calc(84px + env(safe-area-inset-top, 0px));font-family:var(--f-comanda);font-size:14px;letter-spacing:.08em;display:flex;justify-content:space-between;gap:16px}
+.hero .riga-giu{position:absolute;left:var(--gutter);right:var(--gutter-r);bottom:28px;display:flex;justify-content:space-between;align-items:end;gap:16px}
+.hero .riga-giu p{color:var(--arancio);margin:0;font-size:clamp(20px,2.4vw,30px);font-variation-settings:"wdth" 75;font-weight:700;max-width:22ch;line-height:1.1}
+.spia{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--arancio);margin-right:8px;box-shadow:0 0 12px var(--arancio)}
+.scendi{font-family:var(--f-comanda);font-size:14px;display:flex;align-items:center;gap:10px}
+.scendi i{display:block;width:2px;height:44px;background:#fff;transform-origin:top;animation:goccia 1.6s ease-in-out infinite}
+@keyframes goccia{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.allaga{position:absolute;inset:0;background:var(--rosso);opacity:0;pointer-events:none}
+@media (max-width:760px){.hero .wm{width:94vw}.hero .riga-su span:last-child{display:none}}
+
+/* 2. LA PROMESSA, su rosso */
+.promessa{background:var(--rosso);color:#fff;padding:18vh 0 16vh}
+.promessa h2{font-size:clamp(48px,9.6vw,150px)}
+.promessa h2 .w{display:inline-block;opacity:.18}
+.promessa p{font-size:clamp(19px,1.8vw,24px);max-width:40ch;margin:48px 0 0;line-height:1.35}
+.promessa p b{font-weight:700}
+
+/* nastro che scorre */
+.nastro{background:var(--inchiostro);color:#fff;overflow:hidden;padding:18px 0;white-space:nowrap}
+.nastro .scorre{display:inline-flex;gap:0;will-change:transform;font-family:var(--f-numero);font-weight:900;font-size:clamp(28px,4vw,54px);line-height:1}
+.nastro span{padding-right:.6em}
+.nastro span.x{color:var(--arancio)}
+.nastro.blu{background:var(--blu)}
+.nastro.blu span.x{color:var(--arancio)}
+
+/* 3. UNA SERA (scena fissata) */
+.sera{background:var(--carta);position:relative}
+.sera .scena{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center;padding-top:96px;padding-bottom:40px}
+.sera h2{font-size:clamp(40px,5.6vw,84px)}
+.orologio{display:flex;align-items:baseline;gap:16px;margin:28px 0 14px}
+.orologio .num{font-size:clamp(64px,9vw,128px);color:var(--blu)}
+.orologio small{font-family:var(--f-comanda);font-size:14px;color:var(--grigio)}
+.racconto{position:relative;min-height:7.4em;font-size:clamp(19px,1.7vw,23px);line-height:1.35;max-width:30ch}
+.racconto p{margin:0;position:absolute;inset:0;opacity:0;transform:translateY(16px);transition:opacity .45s,transform .45s}
+.racconto p.on{opacity:1;transform:none}
+.passi{display:flex;gap:6px;margin-top:20px}
+.passi i{height:4px;flex:1;background:var(--acciaio);border-radius:2px;transition:background .3s}
+.passi i.on{background:var(--rosso)}
+.sala{position:relative;background:#fff;border-radius:14px;padding:22px;box-shadow:0 30px 60px -40px rgba(14,15,18,.5)}
+.guida{height:14px;border-radius:7px;background:linear-gradient(180deg,#F2F3F5,#9AA1AB 60%,#7F8792);position:relative;z-index:2}
+.comande{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;height:88px;margin-top:-4px;overflow:hidden}
+.comanda-mini{background:var(--carta);border-top:6px solid var(--rosso);font-family:var(--f-comanda);font-size:11px;padding:8px 7px;transform:translateY(-110%);transition:transform .5s cubic-bezier(.2,1.4,.4,1);box-shadow:0 6px 12px -8px rgba(0,0,0,.4)}
+.comanda-mini b{display:block;font-family:var(--f-numero);font-size:16px;margin-bottom:4px}
+.comanda-mini.on{transform:none}
+.pianta{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:22px}
+.tavolo{aspect-ratio:1;border:2px solid var(--acciaio);border-radius:50%;display:grid;place-items:center;font-family:var(--f-comanda);font-size:13px;color:var(--grigio);transition:background .35s,border-color .35s,color .35s,transform .35s}
+.tavolo.q{border-radius:10px}
+.tavolo.on{background:var(--blu);border-color:var(--blu);color:#fff;transform:scale(1.04)}
+.conta{display:flex;justify-content:space-between;align-items:baseline;margin-top:20px;font-family:var(--f-comanda);font-size:14px;color:var(--grigio)}
+.conta .num{font-size:40px;color:var(--inchiostro)}
+@media (max-width:860px){
+  .sera .scena{grid-template-columns:1fr;gap:18px;padding-top:84px}
+  .orologio{margin:14px 0 8px}
+  .racconto{min-height:6.2em}
+  .sala{padding:14px}
+  .comande{height:70px}.comanda-mini{font-size:9px;padding:6px 5px}.comanda-mini b{font-size:12px}
+  .pianta{gap:9px;margin-top:14px}
+  .conta .num{font-size:30px}
+}
+html.fermo .racconto p{position:static;opacity:1;transform:none;margin-bottom:10px}
+html.fermo .racconto{min-height:0}
+
+/* 4. PRIMA E DOPO */
+.pd{background:var(--inchiostro);color:#fff;padding:120px 0;overflow:hidden}
+.pd h2{font-size:clamp(48px,8vw,124px)}
+.pd .sotto{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin:22px 0 46px}
+.pd .sotto p{margin:0;max-width:44ch;font-size:19px;color:#C9CCD3}
+.etichetta{font-family:var(--f-comanda);font-size:13px;border:1px solid #6B707B;border-radius:999px;padding:6px 12px;color:#C9CCD3}
+.confronto{position:relative;max-width:440px;margin:0 auto;--pos:50%;touch-action:pan-y;user-select:none}
+.telefono{background:#1B1D22;border-radius:42px;padding:14px;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+.schermi{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:9/17;background:#fff}
+.schermo{position:absolute;inset:0;color:var(--inchiostro);font-size:14px;display:flex;flex-direction:column}
+.schermo.dopo{clip-path:inset(0 0 0 var(--pos))}
+.foto{height:38%;position:relative;overflow:hidden}
+.prima .foto{background:linear-gradient(160deg,#9b9d9f,#76787b);filter:blur(1.2px) saturate(.2)}
+.prima .foto::after{content:"foto del 2019";position:absolute;left:12px;bottom:10px;font-family:var(--f-comanda);font-size:11px;color:#eee}
+.dopo .foto{background:
+  radial-gradient(circle at 50% 58%,#F7F1E6 0 26%,transparent 26.5%),
+  radial-gradient(circle at 46% 54%,#C2410C 0 6%,transparent 6.5%),
+  radial-gradient(circle at 56% 60%,#5B8C3A 0 5%,transparent 5.5%),
+  radial-gradient(circle at 52% 52%,#E9C46A 0 9%,transparent 9.5%),
+  radial-gradient(circle at 50% 58%,#fff 0 30%,transparent 30.5%),
+  linear-gradient(160deg,#3A2A20,#1E1612)}
+.dopo .foto::after{content:"foto di questa settimana";position:absolute;left:12px;bottom:10px;font-family:var(--f-comanda);font-size:11px;color:#fff}
+.dati{padding:14px 16px;display:flex;flex-direction:column;gap:9px;flex:1}
+.dati h4{margin:0;font-size:22px;font-variation-settings:"wdth" 75;line-height:1}
+.dati .tipo{color:#5f6470;font-size:13px}
+.dati .riga{display:flex;gap:8px;align-items:center;font-size:13px}
+.pallino{width:9px;height:9px;border-radius:50%;flex:none}
+.bottoni{display:flex;gap:8px;flex-wrap:wrap}
+.bottoni span{border-radius:999px;padding:8px 12px;font-size:12px;font-weight:700}
+.prima .bottoni span{background:#eceef1;color:#9aa0aa}
+.dopo .bottoni span{background:var(--blu);color:#fff}
+.dopo .bottoni span+span{background:#E8EBFB;color:var(--blu)}
+.rec{border-top:1px solid #e6e8ec;padding-top:9px;font-size:13px}
+.rec q{display:block;quotes:none;margin:4px 0}
+.risposta{margin-top:6px;padding:8px 10px;border-radius:10px;background:#EEF1FD;font-size:12px}
+.manca{color:#B4231F;font-family:var(--f-comanda);font-size:12px}
+.maniglia{position:absolute;top:0;bottom:0;left:calc(14px + (100% - 28px) * var(--pos-n,0.5));width:0;pointer-events:none}
+.maniglia::before{content:"";position:absolute;top:14px;bottom:14px;left:-1px;width:2px;background:var(--rosso)}
+.maniglia b{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:var(--rosso);color:#fff;display:grid;place-items:center;font:700 13px/1 var(--f-comanda)}
+.confronto input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.lati{display:flex;justify-content:space-between;max-width:440px;margin:18px auto 0;font-family:var(--f-comanda);font-size:14px;color:#C9CCD3}
+
+
+/* L'APP DELLA SALA */
+.app{background:var(--carta);padding:120px 0;overflow:hidden}
+.app-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:64px;align-items:center}
+.app h2{font-size:clamp(48px,7.4vw,112px)}
+.app .intro{font-size:19px;max-width:42ch;margin:22px 0 30px}
+.app-punti{list-style:none;margin:0;padding:0;border-top:2px solid var(--inchiostro)}
+.app-punti li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px dashed var(--acciaio);align-items:baseline}
+.app-punti .num{font-size:22px;color:var(--blu)}
+.app-punti b{font-size:19px;font-variation-settings:"wdth" 75}
+.per-clienti{display:inline-block;margin-top:22px;font-family:var(--f-comanda);font-size:13px;background:var(--arancio);color:var(--inchiostro);font-weight:700;border-radius:999px;padding:7px 12px}
+.app .telefono{max-width:380px;margin:0 auto}
+.app-schermo{background:#fff;border-radius:30px;overflow:hidden;font-size:13px}
+.app-testa{background:var(--blu);color:#fff;padding:18px 18px 14px}
+.app-testa small{font-family:var(--f-comanda);font-size:12px;opacity:.85}
+.app-testa .big{font-size:30px;margin-top:4px}
+.app-conti{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.app-conti div{background:rgba(255,255,255,.14);border-radius:10px;padding:8px}
+.app-conti .num{font-size:22px;display:block}
+.app-conti span{font-size:11px}
+.pren{list-style:none;margin:0;padding:6px 12px 14px}
+.pren li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 4px;border-bottom:1px solid #eceef1}
+.pren .ora{font-family:var(--f-numero);font-weight:900;font-size:15px}
+.pren b{display:block;font-size:14px}
+.pren .chi{color:#5f6470;font-size:12px}
+.stato{font:700 11px/1 var(--f-comanda);border-radius:999px;padding:6px 8px;white-space:nowrap}
+.stato.ok{background:#E3F4EA;color:#14653B}
+.stato.nuova{background:#E6E9F6;color:var(--blu)}
+.stato.via{background:#FDE6E6;color:#B4231F}
+.pren li.disdetta b{text-decoration:line-through;color:#8a8f99}
+@media (max-width:860px){.app-grid{grid-template-columns:1fr;gap:44px}.app-punti li{grid-template-columns:84px minmax(0,1fr)}}
+
+
+/* APP IN PREPARAZIONE */
+.future{background:var(--inchiostro);color:#fff;padding:110px 0}
+.future h2{font-size:clamp(40px,6vw,92px);max-width:16ch}
+.future .intro{font-size:19px;color:#C9CCD3;max-width:46ch;margin:20px 0 44px}
+.fut-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.fut-grid article{border:1px solid #343741;border-radius:14px;padding:22px 20px;display:flex;flex-direction:column;gap:10px;transition:border-color .25s,transform .25s}
+.fut-grid article:hover{border-color:var(--arancio);transform:translateY(-4px)}
+.fut-grid .tag{align-self:flex-start;font:700 11px/1 var(--f-comanda);letter-spacing:.08em;color:var(--inchiostro);background:var(--arancio);border-radius:999px;padding:6px 9px}
+.fut-grid .num{font-size:34px;color:var(--arancio);margin-top:10px}
+.fut-grid h3{margin:0;font-size:26px;font-variation-settings:"wdth" 75}
+.fut-grid p{margin:0;color:#C9CCD3;font-size:15px}
+@media (max-width:980px){.fut-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.fut-grid{grid-template-columns:1fr}}
+
+/* 5. LE SEI DOMANDE */
+.domande{padding:120px 0;background:var(--carta)}
+.domande h2{font-size:clamp(44px,6.4vw,96px)}
+.domande .intro{font-size:19px;max-width:46ch;margin:18px 0 44px}
+.dom-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px;align-items:start}
+.foglio{background:#fff;border-radius:14px;padding:8px 22px}
+.dom{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 0;border-bottom:1px dashed var(--acciaio)}
+.dom:last-child{border-bottom:0}
+.dom .n{font-family:var(--f-numero);font-weight:900;font-size:24px;color:var(--blu);min-width:1.3em}
+.dom q{quotes:none;font-weight:700;font-size:17px;line-height:1.3}
+.dom .cat{display:block;font-family:var(--f-comanda);font-size:12px;color:var(--grigio);margin-top:3px}
+.sino{display:flex;gap:6px}
+.sino button{font:700 14px/1 var(--f-comanda);border:2px solid var(--inchiostro);background:transparent;color:var(--inchiostro);border-radius:999px;padding:9px 13px;cursor:pointer;min-width:48px;min-height:42px}
+.sino button:hover{background:#E8EBFB}
+.sino button[aria-pressed="true"]{background:var(--inchiostro);color:#fff}
+.sino button.no[aria-pressed="true"]{background:var(--rosso);border-color:var(--rosso)}
+.scontrino{position:sticky;top:96px;background:var(--blu);color:#fff;border-radius:14px;padding:26px}
+.scontrino h3{margin:0 0 16px;font-family:var(--f-comanda);font-size:14px;letter-spacing:.08em}
+.tot{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.tot div{border:2px solid rgba(255,255,255,.5);border-radius:10px;padding:14px}
+.tot .num{font-size:52px}
+.tot small{display:block;font-size:13px;margin-top:6px}
+.scontrino p{margin:0 0 18px;font-size:17px;line-height:1.35}
+.scontrino .piccolo{font-size:13px;opacity:.85;margin:16px 0 0}
+.campanello{display:inline-flex;align-items:center;gap:12px;background:var(--rosso);color:#fff;border:0;border-radius:999px;padding:14px 22px 14px 16px;font:700 16px/1.1 var(--f-titolo);cursor:pointer;text-decoration:none;box-shadow:0 5px 0 #8E1216;transition:transform .12s,box-shadow .12s}
+.campanello:active{transform:translateY(4px);box-shadow:0 1px 0 #8E1216}
+.campanello svg{width:30px;height:18px;flex:none}
+.campanello.suona svg{animation:ding .5s ease}
+@keyframes ding{20%{transform:rotate(-14deg)}45%{transform:rotate(12deg)}70%{transform:rotate(-6deg)}100%{transform:none}}
+@media (max-width:860px){.dom-grid{grid-template-columns:1fr}.scontrino{position:static}.dom{grid-template-columns:auto minmax(0,1fr)}.dom .sino{grid-column:2}}
+
+/* 6. LISTINO: le comande escono dalla stampante */
+.listino{padding:120px 0;background:#fff}
+.listino h2{font-size:clamp(48px,8vw,124px)}
+.listino .intro{font-size:19px;max-width:46ch;margin:18px 0 50px}
+.stampante{height:20px;border-radius:10px 10px 0 0;background:var(--inchiostro);position:relative}
+.stampante::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:3px;border-radius:2px;background:#3A3D45}
+.fila{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:0 14px;overflow:hidden}
+.voce{background:var(--carta);font-family:var(--f-comanda);padding:22px 18px 30px;display:flex;flex-direction:column;position:relative;--strappo:var(--carta)}
+.voce::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;background:
+  linear-gradient(135deg,var(--strappo) 33%,transparent 34%) 0 0/14px 10px,
+  linear-gradient(225deg,var(--strappo) 33%,transparent 34%) 0 0/14px 10px}
+.fila{padding-bottom:12px}
+.voce .testa{display:flex;justify-content:space-between;font-size:13px;color:var(--grigio);border-bottom:1px dashed var(--grigio);padding-bottom:10px;margin-bottom:14px}
+.voce h3{font-family:var(--f-titolo);font-variation-settings:"opsz" 48,"wdth" 75;font-weight:800;font-size:32px;line-height:1;margin:0 0 8px}
+.voce .per{font-size:14px;color:var(--grigio);margin:0 0 14px}
+.voce ul{list-style:none;margin:0 0 18px;padding:0;font-size:14px}
+.voce li{padding:4px 0 4px 18px;position:relative}
+.voce li::before{content:"+";position:absolute;left:0;font-weight:700;color:var(--rosso)}
+.voce .prezzo{margin-top:auto;border-top:2px solid var(--inchiostro);padding-top:12px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.voce .prezzo .num{font-size:46px}
+.voce .prezzo small{font-size:13px;color:var(--grigio)}
+.voce.fiducia{background:var(--blu);color:#fff;--strappo:var(--blu)}
+.voce.fiducia .testa,.voce.fiducia .per,.voce.fiducia .prezzo small{color:#DCE2FF}
+.voce.fiducia .testa{border-color:#DCE2FF}
+.voce.fiducia li::before{color:#fff}
+.voce.fiducia .prezzo{border-color:#fff}
+.sotto-listino{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:46px}
+.sotto-listino div{border-top:3px solid var(--inchiostro);padding-top:12px;font-size:15px}
+.sotto-listino b{display:block;font-size:21px;font-variation-settings:"wdth" 75;margin-bottom:4px}
+.sotto-listino .num{font-size:21px}
+@media (max-width:980px){.fila{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.fila{grid-template-columns:1fr;gap:26px}.sotto-listino{grid-template-columns:1fr}}
+
+/* 7. LO CHEF */
+.chef{background:var(--carta);padding:120px 0}
+.chef-grid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:64px;align-items:center}
+.foto-chef{display:block;width:100%;max-width:320px;aspect-ratio:2/3;object-fit:cover;object-position:50% 30%;border-radius:14px;background:#D9DDE3}
+.chef h2{font-size:clamp(52px,7.6vw,118px)}
+.chef h2 .w{display:inline-block;opacity:.15}
+.chef p{font-size:clamp(18px,1.6vw,21px);max-width:42ch;margin:28px 0 0;line-height:1.45}
+.firma{margin-top:22px;font-family:var(--f-comanda);font-size:14px;color:var(--grigio)}
+.lingue{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.lingue span{font:700 13px/1 var(--f-comanda);border:2px solid var(--inchiostro);padding:8px 10px;border-radius:999px}
+@media (max-width:860px){.chef-grid{grid-template-columns:1fr;gap:30px}.foto-chef{max-width:220px}}
+
+/* 8. REGOLE */
+.regole{background:var(--inchiostro);color:#fff;padding:110px 0}
+.regole h2{font-size:clamp(40px,5.6vw,84px);max-width:16ch}
+.reg-lista{margin:46px 0 0;padding:0;list-style:none;border-top:1px solid #343741}
+.reg-lista li{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1.3fr);gap:24px;padding:24px 0;border-bottom:1px solid #343741;align-items:baseline}
+.reg-lista .num{font-size:28px;color:var(--arancio)}
+.reg-lista b{font-size:clamp(22px,2.2vw,30px);font-variation-settings:"wdth" 75;line-height:1.05}
+.reg-lista span{color:#C9CCD3;font-size:17px}
+@media (max-width:760px){.reg-lista li{display:block}.reg-lista .num{display:block;font-size:22px;margin-bottom:6px}.reg-lista b{display:block;margin-bottom:6px}}
+
+/* 9. CHIUSURA */
+.fine{background:var(--blu);color:#fff;padding:22vh 0 14vh;position:relative;overflow:hidden}
+.fine h2{font-size:clamp(64px,13vw,220px)}
+.fine p{font-size:clamp(19px,1.8vw,24px);max-width:36ch;margin:30px 0 36px;line-height:1.35}
+.fine .campanello{font-size:20px;padding:18px 28px 18px 20px}
+.fine .campanello svg{width:40px;height:24px}
+.contatti{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-top:30px;font-family:var(--f-comanda);font-size:15px}
+.copia{border:2px solid #fff;background:transparent;border-radius:999px;padding:8px 12px;font:700 13px/1 var(--f-comanda);cursor:pointer;color:#fff}
+
+.modulo{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;max-width:760px;margin-top:10px}
+.modulo label{display:flex;flex-direction:column;gap:6px;font-family:var(--f-comanda);font-size:14px}
+.modulo label i{font-style:normal;opacity:.75}
+.modulo .largo{grid-column:1/-1}
+.modulo input:not([type=checkbox]),.modulo textarea{font:500 17px/1.3 var(--f-titolo);color:var(--inchiostro);background:#fff;border:2px solid transparent;border-radius:10px;padding:13px 14px;width:100%}
+.modulo input:focus,.modulo textarea:focus{outline:none;border-color:var(--rosso)}
+.modulo [aria-invalid="true"]{border-color:#FFB4B4!important}
+.modulo .spunta{flex-direction:row;align-items:flex-start;gap:10px;font-size:13px}
+.modulo .spunta input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--rosso)}
+.trappola{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.invio{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:6px}
+.esito{font-family:var(--f-comanda);font-size:14px}
+@media (max-width:640px){.modulo{grid-template-columns:1fr}}
+footer{background:var(--inchiostro);color:#C9CCD3;font-family:var(--f-comanda);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center;padding-block:22px}
+footer .logo{width:92px;color:#fff;display:block}
+
+/* cursore (solo mouse) */
+.cursore{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--rosso);pointer-events:none;z-index:100;display:none;mix-blend-mode:normal;transition:width .2s,height .2s,margin .2s}
+.cursore{opacity:0}.cursore.vivo{opacity:1}
+.cursore.grande{width:64px;height:64px;margin:-32px 0 0 -32px;opacity:.85}
+@media (hover:hover) and (pointer:fine){html.mosso .cursore{display:block}}
+
+/* vista marchio */
+#marchio-vista{padding-top:70px;background:var(--carta)}
+.mb{padding:90px 0;border-bottom:1px solid var(--acciaio)}
+.mb h2{font-size:clamp(40px,6vw,92px);max-width:18ch}
+.mb .intro{font-size:19px;max-width:56ch;margin:22px 0 36px}
+.tav-logo{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px;margin-bottom:18px}
+.tbox{border-radius:14px;padding:40px;display:grid;place-items:center;min-height:230px}
+.tbox svg{width:100%;max-width:560px;height:auto}
+.tbox.m svg{max-width:110px}
+.tbox.b{background:var(--blu);color:#fff}
+.tbox.c{background:#fff;color:var(--inchiostro)}
+.tbox.n{background:var(--inchiostro);color:#fff}
+.tbox.r{background:var(--rosso);color:#fff;--ticket:#fff}
+.colori{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.colore{border-radius:12px;overflow:hidden;background:#fff;font-family:var(--f-comanda);font-size:13px}
+.colore i{display:block;height:110px}
+.colore div{padding:12px}
+.colore b{display:block;font-family:var(--f-titolo);font-size:18px}
+.tipi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.tipo{background:#fff;border-radius:12px;padding:24px}
+.tipo .es{font-size:46px;line-height:1;margin:8px 0 12px}
+.tipo small{color:var(--grigio);font-size:14px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.duo>div{background:#fff;border-radius:12px;padding:24px}
+.duo h3{margin:0 0 12px;font-size:22px;font-variation-settings:"wdth" 75}
+.duo ul{margin:0;padding-left:20px}
+.duo p{margin:0 0 10px;font-family:var(--f-comanda);font-size:15px}
+.prompt{background:var(--inchiostro);color:#E9EBF0;font-family:var(--f-comanda);font-size:14px;padding:18px;border-radius:12px;white-space:pre-wrap}
+.prompts{display:grid;gap:14px}
+.spot{display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;align-items:start}
+.spot video{width:270px;max-width:100%;border-radius:14px;background:#000}
+@media (max-width:760px){.spot{grid-template-columns:1fr}}
+.prompts h3{margin:12px 0 0;font-size:21px;font-variation-settings:"wdth" 75}
+@media (max-width:860px){.tav-logo,.tipi,.duo{grid-template-columns:1fr}.colori{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
 </head>
 <body>
-<header class="top flame">
+<div class="cursore" aria-hidden="true"></div>
+
+<header class="top" id="testata">
   <div class="wrap">
-    <a class="mark" href="#inizio">al pass<b>!</b></a>
-    <nav aria-label="Pagina">
-      <a href="#scarto">Le 6 domande</a>
-      <a href="#passo">Come si parte</a>
-      <a href="#prezzi">Prezzi</a>
-      <a href="#chef">Chi sono</a>
-      <a href="#obiezioni">Domande</a>
-      <a class="cta" href="#controllo">Controllo gratis</a>
+    <a class="logo" href="#apertura" aria-label="al pass!, torna all'inizio"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="al pass!" viewBox="-20 -250 2950 987"><g transform="scale(1,-1) translate(0,-447)"><g fill="currentColor"><path transform="translate(0,0)" d="M147 -13Q113 -13 83 3Q54 19 36 49Q18 80 18 124Q18 164 33 191Q47 219 71 237Q94 255 122 267Q150 279 177 289Q204 299 223 308Q242 318 253 332Q263 347 263 370Q263 392 254 409Q244 425 220 425Q201 425 191 414Q181 404 178 384Q174 364 177 336L35 344Q31 387 40 423Q49 459 73 486Q96 513 135 527Q173 542 228 542Q297 542 338 517Q379 493 397 445Q415 397 415 326V179Q415 152 417 120Q419 87 422 56Q426 24 430 0H298Q289 33 285 60Q281 86 278 118H259Q253 74 239 45Q225 16 202 2Q179 -13 147 -13ZM209 112Q222 112 231 116Q240 121 246 128Q252 136 256 145Q260 154 262 163V280L295 272Q283 261 268 253Q253 245 237 238Q222 231 208 224Q194 217 183 208Q172 200 165 189Q159 178 159 162Q159 139 174 125Q189 112 209 112Z"/>
+<path transform="translate(447,0)" d="M44 0V697H197V0Z"/>
+<path transform="translate(777,0)" d="M44 -147V254V528H158L161 381H183Q189 422 201 459Q214 495 237 518Q261 542 298 542Q342 542 379 509Q416 476 438 412Q461 349 461 258Q461 168 439 108Q417 47 381 17Q346 -14 305 -14Q275 -14 251 3Q227 20 210 53Q193 85 181 131H158Q167 102 176 67Q185 31 191 -2Q198 -34 198 -55V-147ZM250 109Q263 109 275 125Q287 140 295 174Q303 208 303 261Q303 314 295 348Q287 381 275 397Q262 413 248 413Q231 413 221 396Q212 379 207 355Q201 331 200 307Q198 284 198 269V255Q198 247 199 231Q200 214 203 193Q206 172 211 153Q217 134 226 122Q236 109 250 109Z"/>
+<path transform="translate(1254,0)" d="M147 -13Q113 -13 83 3Q54 19 36 49Q18 80 18 124Q18 164 33 191Q47 219 71 237Q94 255 122 267Q150 279 177 289Q204 299 223 308Q242 318 253 332Q263 347 263 370Q263 392 254 409Q244 425 220 425Q201 425 191 414Q181 404 178 384Q174 364 177 336L35 344Q31 387 40 423Q49 459 73 486Q96 513 135 527Q173 542 228 542Q297 542 338 517Q379 493 397 445Q415 397 415 326V179Q415 152 417 120Q419 87 422 56Q426 24 430 0H298Q289 33 285 60Q281 86 278 118H259Q253 74 239 45Q225 16 202 2Q179 -13 147 -13ZM209 112Q222 112 231 116Q240 121 246 128Q252 136 256 145Q260 154 262 163V280L295 272Q283 261 268 253Q253 245 237 238Q222 231 208 224Q194 217 183 208Q172 200 165 189Q159 178 159 162Q159 139 174 125Q189 112 209 112Z"/>
+<path transform="translate(1701,0)" d="M215 -14Q154 -14 114 3Q74 19 52 46Q31 73 25 106Q19 139 28 171L165 182Q163 163 166 143Q170 123 182 109Q195 95 218 95Q242 95 253 108Q264 120 264 139Q264 160 252 175Q239 190 219 201Q198 212 172 223Q147 234 121 248Q95 262 72 282Q49 302 36 329Q22 357 22 394Q22 437 42 470Q62 503 104 522Q145 542 207 542Q274 542 317 520Q360 498 379 461Q398 424 394 379L264 363Q265 378 261 394Q256 409 244 421Q232 432 209 432Q186 432 177 421Q168 409 168 395Q168 381 177 370Q186 359 205 348Q223 338 251 325Q284 310 313 294Q343 278 365 259Q387 239 400 212Q412 185 412 148Q412 106 393 69Q374 32 331 9Q288 -14 215 -14Z"/>
+<path transform="translate(2119,0)" d="M215 -14Q154 -14 114 3Q74 19 52 46Q31 73 25 106Q19 139 28 171L165 182Q163 163 166 143Q170 123 182 109Q195 95 218 95Q242 95 253 108Q264 120 264 139Q264 160 252 175Q239 190 219 201Q198 212 172 223Q147 234 121 248Q95 262 72 282Q49 302 36 329Q22 357 22 394Q22 437 42 470Q62 503 104 522Q145 542 207 542Q274 542 317 520Q360 498 379 461Q398 424 394 379L264 363Q265 378 261 394Q256 409 244 421Q232 432 209 432Q186 432 177 421Q168 409 168 395Q168 381 177 370Q186 359 205 348Q223 338 251 325Q284 310 313 294Q343 278 365 259Q387 239 400 212Q412 185 412 148Q412 106 393 69Q374 32 331 9Q288 -14 215 -14Z"/></g><path class="tk" style="fill:var(--ticket,#E4252B)" fill-rule="evenodd" d="M2613,697 L2819,697 L2819,260 L2793,218 L2768,260 L2742,218 L2716,260 L2690,218 L2664,260 L2639,218 L2613,260 Z M2692,633 a24,24 0 1,0 48,0 a24,24 0 1,0 -48,0 Z"/><path class="bell" fill="currentColor" d="M2567,0 L2865,0 L2865,33 L2567,33 Z M2609,33 A107,107 0 0,0 2823,33 Z M2696,138 L2736,138 L2736,171 L2696,171 Z"/></g></svg></a>
+    <nav aria-label="Sezioni">
+      <a class="sec" href="#prima-dopo">Prima e dopo</a>
+      <a class="sec" href="#listino">Prezzi</a>
+      <a class="sec" href="#chef">Lo chef</a>
+      <a class="chiama" href="#fine"><svg viewBox="2560 268 312 183" aria-hidden="true"><g transform="scale(1,-1) translate(0,-447)"><path fill="currentColor" d="M2567,0 L2865,0 L2865,33 L2567,33 Z M2609,33 A107,107 0 0,0 2823,33 Z M2696,138 L2736,138 L2736,171 L2696,171 Z"/></g></svg>Scrivici</a>
     </nav>
   </div>
 </header>
 
-<main id="inizio">
-<section class="hero flame" aria-labelledby="h1">
-  <div class="wrap">
-    <p class="slogan" style="margin:0 0 14px;font-weight:800;font-stretch:112%;font-size:clamp(15px,1.4vw,19px);letter-spacing:.01em;text-transform:uppercase;color:#1B1A17">Più tavoli pieni, conti che tornano.</p>
-    <h1 id="h1" class="t-xl">Quale serata vorresti piena?</h1>
-    <p class="q" style="margin-top:18px">Il venerdì si riempie da solo. Tocca il giorno che ti pesa: ti dico da dove partire. Gratis.</p>
-    <div class="days" role="group" aria-label="Scegli la serata">
-      <button class="day" aria-pressed="false" data-d="lunedì" data-k="il lunedì" data-g="del lunedì">Lunedì <small>chiuso o quasi</small></button>
-      <button class="day" aria-pressed="true" data-d="martedì" data-k="il martedì" data-g="del martedì">Martedì <small>la più vuota</small></button>
-      <button class="day" aria-pressed="false" data-d="mercoledì" data-k="il mercoledì" data-g="del mercoledì">Mercoledì <small>si tira avanti</small></button>
-      <button class="day" aria-pressed="false" data-d="giovedì" data-k="il giovedì" data-g="del giovedì">Giovedì <small>quasi weekend</small></button>
-      <button class="day" aria-pressed="false" data-d="domenica sera" data-k="la domenica sera" data-g="della domenica sera">Domenica sera <small>il pranzo sì, la sera no</small></button>
+<main id="sito-vista">
+  <section class="hero" id="apertura" aria-label="al pass!">
+    <div class="riga-su"><span>CONSULENZA E MARKETING PER RISTORANTI</span><span><i class="spia"></i>SERVIZIO APERTO</span></div>
+    <div class="wm"><div class="scala"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="al pass!" viewBox="-20 -250 2950 987"><g transform="scale(1,-1) translate(0,-447)"><g fill="currentColor"><path transform="translate(0,0)" d="M147 -13Q113 -13 83 3Q54 19 36 49Q18 80 18 124Q18 164 33 191Q47 219 71 237Q94 255 122 267Q150 279 177 289Q204 299 223 308Q242 318 253 332Q263 347 263 370Q263 392 254 409Q244 425 220 425Q201 425 191 414Q181 404 178 384Q174 364 177 336L35 344Q31 387 40 423Q49 459 73 486Q96 513 135 527Q173 542 228 542Q297 542 338 517Q379 493 397 445Q415 397 415 326V179Q415 152 417 120Q419 87 422 56Q426 24 430 0H298Q289 33 285 60Q281 86 278 118H259Q253 74 239 45Q225 16 202 2Q179 -13 147 -13ZM209 112Q222 112 231 116Q240 121 246 128Q252 136 256 145Q260 154 262 163V280L295 272Q283 261 268 253Q253 245 237 238Q222 231 208 224Q194 217 183 208Q172 200 165 189Q159 178 159 162Q159 139 174 125Q189 112 209 112Z"/>
+<path transform="translate(447,0)" d="M44 0V697H197V0Z"/>
+<path transform="translate(777,0)" d="M44 -147V254V528H158L161 381H183Q189 422 201 459Q214 495 237 518Q261 542 298 542Q342 542 379 509Q416 476 438 412Q461 349 461 258Q461 168 439 108Q417 47 381 17Q346 -14 305 -14Q275 -14 251 3Q227 20 210 53Q193 85 181 131H158Q167 102 176 67Q185 31 191 -2Q198 -34 198 -55V-147ZM250 109Q263 109 275 125Q287 140 295 174Q303 208 303 261Q303 314 295 348Q287 381 275 397Q262 413 248 413Q231 413 221 396Q212 379 207 355Q201 331 200 307Q198 284 198 269V255Q198 247 199 231Q200 214 203 193Q206 172 211 153Q217 134 226 122Q236 109 250 109Z"/>
+<path transform="translate(1254,0)" d="M147 -13Q113 -13 83 3Q54 19 36 49Q18 80 18 124Q18 164 33 191Q47 219 71 237Q94 255 122 267Q150 279 177 289Q204 299 223 308Q242 318 253 332Q263 347 263 370Q263 392 254 409Q244 425 220 425Q201 425 191 414Q181 404 178 384Q174 364 177 336L35 344Q31 387 40 423Q49 459 73 486Q96 513 135 527Q173 542 228 542Q297 542 338 517Q379 493 397 445Q415 397 415 326V179Q415 152 417 120Q419 87 422 56Q426 24 430 0H298Q289 33 285 60Q281 86 278 118H259Q253 74 239 45Q225 16 202 2Q179 -13 147 -13ZM209 112Q222 112 231 116Q240 121 246 128Q252 136 256 145Q260 154 262 163V280L295 272Q283 261 268 253Q253 245 237 238Q222 231 208 224Q194 217 183 208Q172 200 165 189Q159 178 159 162Q159 139 174 125Q189 112 209 112Z"/>
+<path transform="translate(1701,0)" d="M215 -14Q154 -14 114 3Q74 19 52 46Q31 73 25 106Q19 139 28 171L165 182Q163 163 166 143Q170 123 182 109Q195 95 218 95Q242 95 253 108Q264 120 264 139Q264 160 252 175Q239 190 219 201Q198 212 172 223Q147 234 121 248Q95 262 72 282Q49 302 36 329Q22 357 22 394Q22 437 42 470Q62 503 104 522Q145 542 207 542Q274 542 317 520Q360 498 379 461Q398 424 394 379L264 363Q265 378 261 394Q256 409 244 421Q232 432 209 432Q186 432 177 421Q168 409 168 395Q168 381 177 370Q186 359 205 348Q223 338 251 325Q284 310 313 294Q343 278 365 259Q387 239 400 212Q412 185 412 148Q412 106 393 69Q374 32 331 9Q288 -14 215 -14Z"/>
+<path transform="translate(2119,0)" d="M215 -14Q154 -14 114 3Q74 19 52 46Q31 73 25 106Q19 139 28 171L165 182Q163 163 166 143Q170 123 182 109Q195 95 218 95Q242 95 253 108Q264 120 264 139Q264 160 252 175Q239 190 219 201Q198 212 172 223Q147 234 121 248Q95 262 72 282Q49 302 36 329Q22 357 22 394Q22 437 42 470Q62 503 104 522Q145 542 207 542Q274 542 317 520Q360 498 379 461Q398 424 394 379L264 363Q265 378 261 394Q256 409 244 421Q232 432 209 432Q186 432 177 421Q168 409 168 395Q168 381 177 370Q186 359 205 348Q223 338 251 325Q284 310 313 294Q343 278 365 259Q387 239 400 212Q412 185 412 148Q412 106 393 69Q374 32 331 9Q288 -14 215 -14Z"/></g><path class="tk" style="fill:var(--ticket,#E4252B)" fill-rule="evenodd" d="M2613,697 L2819,697 L2819,260 L2793,218 L2768,260 L2742,218 L2716,260 L2690,218 L2664,260 L2639,218 L2613,260 Z M2692,633 a24,24 0 1,0 48,0 a24,24 0 1,0 -48,0 Z"/><path class="bell" fill="currentColor" d="M2567,0 L2865,0 L2865,33 L2567,33 Z M2609,33 A107,107 0 0,0 2823,33 Z M2696,138 L2736,138 L2736,171 L2696,171 Z"/></g></svg></div></div>
+    <div class="riga-giu">
+      <p>Più tavoli pieni. Conti che tornano.</p>
+      <span class="scendi"><i></i>Scorri: si entra in cucina</span>
     </div>
-    <div class="answer" aria-live="polite">
-      <p class="big" id="ans-t">Il martedì, allora.</p>
-      <p id="ans-p">La cucina non c'entra. Il martedì la gente sceglie dal telefono: guarda le recensioni e Google. E lì il tuo locale non si vede. Prima si sistema online. Poi si tiene con quello che fai in cucina e in sala.</p>
-      <div class="acts">
-        <a class="btn btn-fill" id="ans-cta" href="#controllo">Dimmi da dove parto</a>
-        <a class="btn btn-ghost" href="#scarto">Prima le 6 domande</a>
+    <div class="allaga"></div>
+  </section>
+
+  <section class="promessa" aria-labelledby="t-promessa">
+    <div class="wrap">
+      <h2 class="big parole" id="t-promessa">Ti riempiamo la sala. Poi facciamo tornare i conti.</h2>
+      <p>Fuori ti trovano, ti scelgono e prenotano. Dentro sai quanto ti rende ogni piatto. <b>Ci pensa uno chef</b>, che il sabato sera l'ha passato al pass per diciassette anni.</p>
+    </div>
+  </section>
+
+  <div class="nastro" aria-hidden="true"><div class="scorre" data-dir="-1"></div></div>
+
+  <section class="sera" id="sera" aria-labelledby="t-sera">
+    <div class="wrap scena">
+      <div>
+        <h2 class="big" id="t-sera">Venerdì. Come lo vorresti.</h2>
+        <div class="orologio"><span class="num" id="ora">18:40</span><small id="ora-nota">prima del servizio</small></div>
+        <div class="racconto" aria-live="polite">
+          <p data-i="0" class="on">Una coppia cerca dove mangiare stasera. Trova te: foto nuove, orari giusti, ogni recensione con una risposta.</p>
+          <p data-i="1">Prenotano su WhatsApp mentre tu impiatti. Rispondiamo noi, con le tue parole.</p>
+          <p data-i="2">Il tavolo 7 chiede il piatto del giorno. L'ha visto ieri sera in una storia.</p>
+          <p data-i="3">Sala piena. Il pass non smette di suonare.</p>
+          <p data-i="4">Chiudi la cassa. Il piatto che vendi di più adesso ti fa guadagnare: il prezzo l'abbiamo rifatto insieme.</p>
+        </div>
+        <div class="passi" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="sala" aria-hidden="true">
+        <div class="guida"></div>
+        <div class="comande">
+          <div class="comanda-mini"><b>18:40</b>ti trovano</div>
+          <div class="comanda-mini"><b>19:15</b>prenotano</div>
+          <div class="comanda-mini"><b>20:30</b>tav. 7</div>
+          <div class="comanda-mini"><b>21:20</b>sala piena</div>
+          <div class="comanda-mini"><b>23:40</b>cassa</div>
+        </div>
+        <div class="pianta" id="pianta"></div>
+        <div class="conta"><span>tavoli occupati</span><span><span class="num" id="occ">0</span> / 15</span></div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="scarto" id="scarto" aria-labelledby="h2">
-  <div class="wrap">
-    <div class="head">
-      <h2 id="h2" class="t-l">Il tuo locale vale più di quello che Google dice di te?</h2>
-      <p class="lead">Fuori è quello che la gente vede dal telefono: Google, recensioni, foto. Dentro è quello che succede nel locale: cucina, sala, conti. Rispondi sì o no a sei domande. Vedi subito dove manca qualcosa.</p>
+  <section class="pd" id="prima-dopo" aria-labelledby="t-pd">
+    <div class="wrap">
+      <h2 class="big" id="t-pd">Prima e dopo.</h2>
+      <div class="sotto">
+        <p>Stesso locale, stessa cucina. Trascina la linea rossa e guarda cosa vede chi ti cerca dal telefono.</p>
+        <span class="etichetta">Esempio dimostrativo</span>
+      </div>
+      <div class="confronto" id="confronto">
+        <div class="telefono">
+          <div class="schermi">
+            <div class="schermo prima" aria-hidden="true">
+              <div class="foto"></div>
+              <div class="dati">
+                <h4>Il tuo locale</h4>
+                <span class="tipo">Ristorante</span>
+                <span class="riga"><i class="pallino" style="background:#c7cad1"></i>Orari non disponibili</span>
+                <div class="bottoni"><span>Chiama</span><span>Menu non presente</span></div>
+                <div class="rec"><b>Recensione</b><q>"Abbiamo aspettato un'ora il secondo. Peccato."</q><span class="manca">nessuna risposta da 7 mesi</span></div>
+              </div>
+            </div>
+            <div class="schermo dopo" aria-hidden="true">
+              <div class="foto"></div>
+              <div class="dati">
+                <h4>Il tuo locale</h4>
+                <span class="tipo">Ristorante · cucina di stagione</span>
+                <span class="riga"><i class="pallino" style="background:#1E9E5A"></i>Aperto · chiude alle 23:30</span>
+                <div class="bottoni"><span>Prenota su WhatsApp</span><span>Menu e allergeni</span></div>
+                <div class="rec"><b>Recensione</b><q>"Abbiamo aspettato un'ora il secondo. Peccato."</q>
+                  <div class="risposta"><b>Risposta dello chef</b> · Ha ragione, sabato in sala eravamo in pochi. Abbiamo aggiunto una persona. Torni a trovarci: il dolce lo offriamo noi.</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="maniglia"><b>&lsaquo;&nbsp;&rsaquo;</b></div>
+        <input type="range" min="0" max="100" value="50" id="cursoreConfronto" aria-label="Sposta per confrontare prima e dopo">
+      </div>
+      <div class="lati"><span>&larr; prima</span><span>dopo &rarr;</span></div>
     </div>
-    <div class="pass" aria-hidden="true">
-      <div class="lamp" id="lamp-f"><span class="n" id="n-f">0</span><h3>Fuori</h3><p>cose che mancano a chi ti cerca dal telefono</p></div>
-      <div class="lamp" id="lamp-d"><span class="n" id="n-d">0</span><h3>Dentro</h3><p>cose che mancano a chi è già seduto</p></div>
-    </div>
-    <div class="qs" id="qs">
-      <div class="qrow" data-side="f"><p>Le recensioni degli ultimi tre mesi hanno tutte una risposta?<span>Chi legge una critica senza risposta sceglie un altro posto.</span></p><div class="yn" role="group" aria-label="Risposta"><button aria-pressed="false" data-v="1">Sì</button><button aria-pressed="false" data-v="0">No</button></div></div>
-      <div class="qrow" data-side="f"><p>Le foto del tuo locale su Google sono di quest'anno?<span>Le foto vecchie mostrano un locale che non c'è più.</span></p><div class="yn" role="group" aria-label="Risposta"><button aria-pressed="false" data-v="1">Sì</button><button aria-pressed="false" data-v="0">No</button></div></div>
-      <div class="qrow" data-side="f"><p>Si può prenotare con un messaggio, anche mentre sei in servizio?<span>Il telefono che squilla a vuoto è un tavolo perso.</span></p><div class="yn" role="group" aria-label="Risposta"><button aria-pressed="false" data-v="1">Sì</button><button aria-pressed="false" data-v="0">No</button></div></div>
-      <div class="qrow" data-side="d"><p>Sai quanto guadagni sui cinque piatti che vendi di più?<span>Se non sai quanto ti costa ogni piatto, i prezzi li decide il fornitore.</span></p><div class="yn" role="group" aria-label="Risposta"><button aria-pressed="false" data-v="1">Sì</button><button aria-pressed="false" data-v="0">No</button></div></div>
-      <div class="qrow" data-side="d"><p>Nel menu ci sono gli allergeni di ogni piatto, firmati da te?<span>È obbligatorio. E i clienti li guardano prima di prenotare.</span></p><div class="yn" role="group" aria-label="Risposta"><button aria-pressed="false" data-v="1">Sì</button><button aria-pressed="false" data-v="0">No</button></div></div>
-      <div class="qrow" data-side="d"><p>Il sabato sera un piatto arriva al tavolo in meno di venti minuti?<span>"Si aspetta tanto" è una delle critiche più scritte su Google.</span></p><div class="yn" role="group" aria-label="Risposta"><button aria-pressed="false" data-v="1">Sì</button><button aria-pressed="false" data-v="0">No</button></div></div>
-    </div>
-    <div class="verdict" id="verdict" aria-live="polite">
-      <p class="t-m" id="v-t">Rispondi alle sei domande.</p>
-      <p id="v-p">Il risultato esce qui. Le risposte restano sul tuo telefono. Se poi mi scrivi su WhatsApp, il messaggio pronto le contiene già: le vedo solo se lo invii tu.</p>
-      <p style="margin-top:20px"><a class="btn btn-fill" id="wa2" hidden href="#controllo" rel="noopener">Mandami il risultato su WhatsApp</a></p>
-    </div>
-  </div>
-</section>
+  </section>
 
-<section id="passo" aria-labelledby="h3">
-  <div class="wrap">
-    <h2 id="h3" class="t-l" style="max-width:20ch">Come si parte, in tre passi.</h2>
-    <p class="lead" style="margin-top:16px">Adesso non devi scegliere niente. Dimmi solo la serata. Il primo passo è gratis. Gli altri due hanno il prezzo scritto qui sotto.</p>
-    <div class="passo-grid">
-      <ol class="steps">
-        <li class="step"><time>15 min</time><h3>Oggi: il controllo gratis</h3><p>Guardiamo insieme il tuo locale su Google, le recensioni e il menu. Al telefono o da te. Ti dico le tre cose che i tuoi clienti stanno già scrivendo. È gratis, anche se poi non lavoriamo insieme.</p></li>
-        <li class="step"><time>7 giorni</time><h3>La prima settimana, se partiamo</h3><p>Sistemiamo il tuo locale su Google. Rispondiamo alle prime recensioni. Mettiamo online il menu con gli allergeni. Se hai preso anche lo chef, vengo mezza giornata da te. Si paga come scritto nei prezzi: gratis sono solo i quindici minuti.</p></li>
-        <li class="step"><time>30 min</time><h3>Poi, ogni settimana</h3><p>Ti mandiamo tutto pronto. Tu ci metti mezz'ora per dire sì o no. Il resto lo facciamo noi. Ogni mese ti do una pagina: cosa hanno scritto i clienti, cosa abbiamo cambiato, cosa è successo dopo.</p></li>
-      </ol>
-      <div class="ticket" role="img" aria-label="Comanda con i tre passi per la serata scelta">
-        <div class="row"><span>COMANDA</span><span id="tk-day">MARTEDÌ</span></div>
-        <hr>
-        <ol>
-          <li><b>15 min</b><span>controllo gratis: Google, recensioni, menu</span></li>
-          <li><b>7 giorni</b><span>Google, recensioni e menu sistemati (a pagamento)</span></li>
-          <li><b>30 min</b><span>ogni settimana, per dire sì; il resto lo facciamo noi</span></li>
-        </ol>
-        <hr>
-        <div class="row foot"><span>AL PASS</span><span>PRONTO</span></div>
-        <small>Prima si parte. Il pacchetto lo scegli dopo.</small>
+  <section class="app" id="app" aria-labelledby="t-app">
+    <div class="wrap app-grid">
+      <div>
+        <h2 class="big" id="t-app">La sala, nel telefono.</h2>
+        <p class="intro">Chi entra nel giro dei nostri clienti riceve l'app per prenotazioni e sala, configurata da noi sul tuo locale. Non devi più impazzire con i tavoli.</p>
+        <ul class="app-punti">
+          <li><span class="num">4 PERS</span><b>Per quante persone</b></li>
+          <li><span class="num">21:00</span><b>A che ora arrivano</b></li>
+          <li><span class="num">TAV 7</span><b>A quale tavolo li metti</b></li>
+          <li><span class="num">✕</span><b>Chi ha disdetto, appena lo fa</b></li>
+        </ul>
+        <span class="per-clienti">Per i clienti al pass!</span>
+      </div>
+      <div class="telefono" aria-hidden="true">
+        <div class="app-schermo">
+          <div class="app-testa"><small>VENERDÌ · SERVIZIO DELLA SERA</small><div class="big">Prenotazioni</div>
+            <div class="app-conti"><div><span class="num">14</span><span>tavoli</span></div><div><span class="num">41</span><span>coperti</span></div><div><span class="num">1</span><span>disdetta</span></div></div></div>
+          <ul class="pren">
+            <li><span class="ora">20:00</span><div><b>Rossi</b><span class="chi">4 persone · tav. 7</span></div><span class="stato ok">confermata</span></li>
+            <li class="disdetta"><span class="ora">20:15</span><div><b>Bianchi</b><span class="chi">2 persone · tav. 3</span></div><span class="stato via">disdetta</span></li>
+            <li><span class="ora">20:30</span><div><b>Colombo</b><span class="chi">6 persone · tav. 11</span></div><span class="stato ok">confermata</span></li>
+            <li><span class="ora">21:00</span><div><b>Ferri</b><span class="chi">3 persone · tav. 3</span></div><span class="stato nuova">nuova</span></li>
+            <li><span class="ora">21:30</span><div><b>Gallo</b><span class="chi">2 persone · da assegnare</span></div><span class="stato nuova">nuova</span></li>
+          </ul>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="prezzi" aria-labelledby="h4">
-  <div class="wrap">
-    <h2 id="h4" class="t-l" style="max-width:20ch">Cosa paghi e cosa ottieni. Prezzi scritti.</h2>
-    <p class="lead" style="margin-top:16px">Niente preventivi a sorpresa. Ci sono tre pacchetti, uno sopra l'altro: ognuno contiene quello di prima. Lo chef nel tuo locale lo aggiungi se vuoi. All'inizio paghi 290 € una volta sola, per mettere tutto in piedi. Si parte con almeno tre mesi; dopo, basta avvisare 30 giorni prima. Prezzi senza IVA.</p>
-    <div class="choices" style="margin-top:clamp(28px,4vw,48px)">
-      <div class="choice"><h3>Ti trovano online</h3><p class="price">da 190 € al mese<small>pacchetto Farsi trovare</small></p><p>Per chi ha un buon locale, ma su Google quasi non si vede.</p>
-        <ul><li>Sistemiamo il tuo locale su Google e rispondiamo a tutte le recensioni.</li><li>Ti facciamo un sito semplice con il pulsante per prenotare.</li><li>Il menu si apre dal telefono, con gli allergeni.</li><li>Tu ci metti mezz'ora a settimana per dire sì.</li><li>Ti serve perché oggi la gente sceglie dove mangiare dal telefono.</li></ul></div>
-      <div class="choice"><h3>Lo chef nel tuo locale</h3><p class="price">290 € al mese<small>Chef di fiducia. Con un pacchetto: 190 € in più</small></p><p>Per chi lavora tanto, ma a fine mese i conti non tornano.</p>
-        <ul><li>Vengo mezza giornata al mese da te e guardo come lavorate durante il servizio.</li><li>Calcoliamo quanto ti costa ogni piatto e se il prezzo è giusto.</li><li>Vediamo quanto spendi di luce e gas per ogni cliente.</li><li>Mi chiami quando serve: rispondo entro un giorno lavorativo.</li><li>Ti serve perché anche un locale pieno perde soldi, se i piatti costano troppo.</li></ul></div>
-      <div class="choice best"><h3>Tutte e due</h3><p class="price">580 € al mese<small>Farsi scegliere + chef, invece di 680 €</small></p><p>Per chi vuole più gente al tavolo e i conti in ordine. Quello che i clienti scrivono online, lo sistemiamo in cucina e in sala.</p>
-        <ul><li>Google, sito, Instagram e Facebook, più lo chef nel locale ogni mese.</li><li>Costa 100 € in meno che prenderli separati.</li><li>Risponde, l'assistente che prende le prenotazioni sui messaggi anche di notte: 59 € al mese in più.</li></ul></div>
+  <section class="future" aria-labelledby="t-fut">
+    <div class="wrap">
+      <h2 class="big" id="t-fut">E in cucina stiamo preparando altro.</h2>
+      <p class="intro">Le prossime app nascono dai problemi che uno chef vede ogni giorno al pass.</p>
+      <div class="fut-grid">
+        <article><span class="tag">IN PREPARAZIONE</span><span class="num">€/PIATTO</span><h3>Food cost</h3><p>Il costo di ogni piatto, aggiornato quando cambiano i prezzi dei fornitori.</p></article>
+        <article><span class="tag">IN PREPARAZIONE</span><span class="num">★ → ✓</span><h3>Recensioni</h3><p>Tutte in un posto, con la risposta già pronta da approvare.</p></article>
+        <article><span class="tag">IN PREPARAZIONE</span><span class="num">-3 KG</span><h3>Riordini</h3><p>Cosa manca prima del servizio, e cosa stai buttando.</p></article>
+        <article><span class="tag">IN PREPARAZIONE</span><span class="num">14/14</span><h3>Allergeni</h3><p>Il menu sempre in ordine, piatto per piatto.</p></article>
+      </div>
     </div>
-    <details class="listino">
-      <summary>Tutto il listino, voce per voce</summary>
-      <table class="tbl">
-        <tr><th>Farsi trovare</th><td><span><b>Per chi:</b> su Google non ti vedono.<br><b>Noi:</b> sistemiamo il tuo locale su Google (orari, foto, menu, 4 novità al mese). Rispondiamo a tutte le recensioni, a quelle negative entro 48 ore lavorative. Ti facciamo un sito semplice con il pulsante per prenotare. Il menu si apre col telefono da un codice sul tavolo, fino a 3 lingue. Ogni mese, entro il 5, una pagina con i numeri.<br><b>Tu:</b> mezz'ora a settimana per dire sì.</span></td><td>190 €/mese</td></tr>
-        <tr><th>Farsi scegliere</th><td><span><b>Per chi:</b> vuoi che la gente abbia voglia di venire.<br><b>Noi:</b> tutto Farsi trovare, più Instagram e Facebook. Ogni mese 8 post (foto con testo) e 4 video brevi. 2 storie a settimana (le foto che restano 24 ore). Rispondiamo ai messaggi entro un giorno lavorativo. Una volta al mese un messaggio WhatsApp o una email ai tuoi clienti, solo a chi ha detto sì.<br><b>Tu:</b> mezz'ora a settimana per dire sì.</span></td><td>390 €/mese</td></tr>
-        <tr><th>Farsi prenotare</th><td><span><b>Per chi:</b> vuoi più prenotazioni nelle serate vuote.<br><b>Noi:</b> tutto Farsi scegliere, con 8 video brevi al mese e storie 3 volte a settimana. Pubblicità a pagamento su Google oppure su Instagram e Facebook (tutte e due: 100 € al mese in più). Contiamo chiamate, prenotazioni e visite al sito. Ogni 3 mesi, mezza giornata di foto e video nel locale. Una videochiamata al mese.<br><b>Tu:</b> mezz'ora a settimana, più i soldi della pubblicità, che paghi a parte. Non promettiamo coperti: li contiamo e ti diciamo i numeri. Minimo 3 mesi, perché la pubblicità ha bisogno di tempo.</span></td><td>790 €/mese, minimo 3 mesi</td></tr>
-        <tr><th>Chef di fiducia</th><td><span><b>Per chi:</b> lavori tanto, ma i conti non tornano.<br><b>Io:</b> mezza giornata al mese nel tuo locale, a guardare come lavorate. Ogni mese controlliamo quanto ti costa ogni piatto e se i prezzi sono giusti. Vediamo quanto spendi di luce e gas per ogni cliente. Mi chiami quando serve: rispondo entro un giorno lavorativo. Da solo 290 €. Con Farsi scegliere o Farsi prenotare costa 190 € in più al mese.</span></td><td>290 €/mese</td></tr>
-        <tr><th>Farsi scegliere + chef</th><td><span>Online e in cucina, insieme. Presi separati costano 680 €.</span></td><td>580 €/mese</td></tr>
-        <tr><th>Farsi prenotare + chef</th><td><span>Online, pubblicità e cucina, insieme. Minimo 3 mesi. Presi separati costano 1.080 €.</span></td><td>980 €/mese</td></tr>
-        <tr><th>Avvio</th><td><span>Si paga una volta, all'inizio, con qualsiasi pacchetto. Mettiamo in piedi Google, profili, sito e menu. Si paga anche se te ne vai nel primo mese. Senza pacchetto costa 490 €.</span></td><td>290 €</td></tr>
-        <tr><th>Mezza giornata nel locale</th><td><span>4 ore di Ilias da te, sul lavoro che serve.</span></td><td>200 €</td></tr>
-        <tr><th>Giornata nel locale</th><td><span>8 ore da te. Se sei a più di 30 km: 0,45 € al km.</span></td><td>350 €</td></tr>
-        <tr><th>Controllo di cucina e sala</th><td><span>Guardo un servizio intero. Entro 48 ore ti scrivo le 5 cose da sistemare. Se poi lavoriamo insieme, lo togliamo dal primo lavoro.</span></td><td>90 €</td></tr>
-        <tr><th>Costo dei piatti e prezzi</th><td><span>Calcoliamo quanto ti costa ogni piatto. Ti diciamo a che prezzo venderlo. Pronto in 10 giorni lavorativi.</span></td><td>290 €</td></tr>
-        <tr><th>Foto e video</th><td><span>Mezza giornata nel locale. Almeno 20 foto e 3 video brevi, pronti in 7 giorni. Solo cibo vero.</span></td><td>200 €</td></tr>
-        <tr><th>Sito con prenotazioni</th><td><span>Se non prendi un pacchetto. Un sito semplice dove si prenota. Poi 20 € al mese per tenerlo online.</span></td><td>590 €</td></tr>
-        <tr><th>Nuovo menu completo</th><td><span>Le ricette, quanto costa ogni piatto, il menu impaginato.</span></td><td>850 €</td></tr>
-        <tr><th>Logo rinfrescato</th><td><span>Il tuo logo ridisegnato pulito, con i colori giusti, pronto per social e stampa. Con un pacchetto più lo chef: 415 €.</span></td><td>490 €</td></tr>
-        <tr><th>Immagine nuova del locale</th><td><span>Logo nuovo, colori, menu impaginato, grafiche per i social e un libretto con le regole per usarli. Con un pacchetto più lo chef: 1.095 €.</span></td><td>1.290 €</td></tr>
-        <tr><th>ALPASS Risponde</th><td><span>Un assistente automatico che risponde ai messaggi e prende le prenotazioni. Dice sempre che è un assistente e conosce i tuoi allergeni. Si attiva dopo l'apertura della partita IVA. Avvio 290 €.</span></td><td>89 €/mese, 59 con un abbonamento</td></tr>
-        <tr><th>Pubblicità a pagamento</th><td><span>Se non prendi un pacchetto. 150 € al mese per un canale: Google, oppure Instagram e Facebook. Minimo 3 mesi. I soldi della pubblicità li paghi tu, direttamente a Google o a Facebook.</span></td><td>da 150 €/mese</td></tr>
-      </table>
-      <h3 style="margin:32px 0 8px">Quando serve una mano in più</h3>
-      <p class="fine" style="margin-bottom:12px">Ilias viene nel tuo locale, a giornata o a progetto, anche senza un pacchetto. Prezzi scritti prima, senza IVA.</p>
-      <table class="tbl">
-        <tr><th>Formazione del personale</th><td><span>Mezza giornata con la tua squadra, in cucina e in sala: le regole HACCP messe in pratica, come tenere basso il costo dei piatti mentre si cucina, come si accoglie e si serve un tavolo. Si lavora sulle cose vere del tuo locale, non su un corso generico.</span></td><td>200 €</td></tr>
-        <tr><th>Organizzazione di un evento</th><td><span>Cena a tema, festa privata, serata con menu fisso: pensiamo il menu, i tempi di cucina e sala e chi fa cosa. Se vuoi, cerchiamo noi il materiale che serve (tavoli, attrezzature, stoviglie): il noleggio si paga a parte, con i prezzi scritti prima.</span></td><td>su preventivo</td></tr>
-        <tr><th>Apertura di un nuovo locale</th><td><span>Dal menu alla cucina, dai fornitori ai prezzi, fino al primo servizio. Con il lancio online: da 2.790 €.</span></td><td>da 2.500 €</td></tr>
-        <tr><th>Gestire il locale</th><td><span>Una giornata intera con te, dall'apertura alla chiusura: i turni, gli ordini e i fornitori, come è organizzata la cucina, cosa si butta e cosa si potrebbe vendere. Alla fine hai una pagina con le cose da cambiare, in ordine, e quanto ti costano oggi.</span></td><td>350 € al giorno</td></tr>
-        <tr><th>Cercare personale</th><td><span>Ti aiuto a capire che persona ti serve davvero e a scrivere l'annuncio, cosa chiedere al colloquio e come fare la prova in cucina. Se serve, parliamo insieme con le agenzie di selezione del settore: il contratto con loro lo fai tu, io ti consiglio.</span></td><td>200 €</td></tr>
-      </table>
-      <p class="fine">La garanzia del primo mese. Contiamo 15 giorni lavorativi da quando ci dai accessi, menu firmato e foto. Entro quel tempo devono essere pronti: il tuo locale sistemato su Google, il sito online e, se hai Instagram nel pacchetto, i primi post. Se non lo sono, il primo mese non lo paghi. Se te ne vai, il sito resta tuo a 20 € al mese, oppure te lo diamo in file.</p>
-      <p class="fine">Non sono mai compresi: i soldi della pubblicità, stampa e insegne, i certificati HACCP, i pareri legali. Lavoro in più online: 35 € l'ora, con le ore scritte prima. Lavori singoli sopra 500 €: metà alla firma, metà alla consegna.</p>
-    </details>
-  </div>
-</section>
+  </section>
 
-<section class="count" aria-labelledby="h5">
-  <div class="wrap">
-    <h2 id="h5" class="t-l" style="max-width:18ch">Contiamo coperti e guadagni, non i like.</h2>
-    <p class="lead" style="margin-top:16px">Li misuriamo il primo giorno e poi ogni mese. Se un numero non si muove, te lo diciamo noi per primi.</p>
-    <div class="nums">
-      <div class="num"><b>Coperti</b><p>della serata che hai scelto, prima e dopo</p></div>
-      <div class="num"><b>Prenotazioni</b><p>e telefonate perse durante il servizio</p></div>
-      <div class="num"><b>Recensioni</b><p>il voto, quante sono, quante hanno una risposta</p></div>
-      <div class="num"><b>Costo dei piatti</b><p>piatto per piatto, dalle fatture vere</p></div>
-    </div>
-    <p class="line">La differenza tra come sembri online e come sei davvero la misuriamo il primo giorno. Quando non c'è più, il lavoro è fatto.</p>
-  </div>
-</section>
+  <div class="nastro blu" aria-hidden="true"><div class="scorre" data-dir="1"></div></div>
 
-<section class="chef" id="chef" aria-labelledby="h6">
-  <div class="wrap">
-    <blockquote id="h6">Il tuo locale, visto da chi ha fatto questo mestiere per 17 anni. <b>Cucina, sala, conti e come ti trovano online: un solo referente.</b></blockquote>
-    <div class="bio">
-      <p><b>Sono Ilias Fdail, chef e titolare di ALPASS.</b> Ho lavorato nelle cucine di grandi ristoranti e hotel, in Italia e in Francia, fino a diventare chef. So cosa costa ogni scelta, in cucina, in sala e nei conti. Per questo guardo il tuo locale come lo guarda un cliente, e lo sistemo come lo sistema un professionista. Lavoro online in tutta Italia e vengo nel tuo locale quando serve. Parlo italiano, francese, spagnolo, inglese e arabo.</p>
-      <ol class="road">
-        <li><span>14 anni</span>Il primo lavoro, bar e aperitivi.</li>
-        <li><span>Scuola</span>Diploma alberghiero.</li>
-        <li><span>Grandi cucine</span>Ristoranti e hotel importanti, fino a diventare chef.</li>
-        <li><span>Italia e Francia</span>Cucine in tutta Italia e in Francia, poi chef privato a casa dei clienti.</li>
-        <li><span>Oggi</span>ALPASS. Stesso mestiere, al servizio del tuo locale.</li>
-      </ol>
+  <section class="domande" id="domande" aria-labelledby="t-dom">
+    <div class="wrap">
+      <h2 class="big" id="t-dom">Sei domande. Il conto lo fai tu.</h2>
+      <p class="intro">Rispondi sì o no. Lo scontrino ti dice da dove partire. Le risposte restano sul tuo telefono.</p>
+      <div class="dom-grid">
+        <div class="foglio" id="righe"></div>
+        <aside class="scontrino" aria-live="polite">
+          <h3>SCONTRINO N° 06</h3>
+          <div class="tot">
+            <div><span class="num" id="tFuori">0/3</span><small>cose da sistemare fuori</small></div>
+            <div><span class="num" id="tDentro">0/3</span><small>cose da sistemare dentro</small></div>
+          </div>
+          <p id="lettura">Rispondi alle sei domande.</p>
+          <a class="campanello" id="waRisultato" href="#fine"><svg viewBox="2560 268 312 183" aria-hidden="true"><g transform="scale(1,-1) translate(0,-447)"><path fill="currentColor" d="M2567,0 L2865,0 L2865,33 L2567,33 Z M2609,33 A107,107 0 0,0 2823,33 Z M2696,138 L2736,138 L2736,171 L2696,171 Z"/></g></svg><span>Manda lo scontrino allo chef</span></a>
+          <p class="piccolo">Le risposte le vediamo solo se ce le mandi tu.</p>
+        </aside>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="go flame" id="controllo" aria-labelledby="h7">
-  <div class="wrap">
-    <h2 id="h7" class="t-xl">Il controllo del tuo locale è gratis. Quindici minuti.</h2>
-    <p id="go-p">Scrivimi su WhatsApp il nome del locale e la serata che vorresti piena. Ti rispondo io, Ilias, e fissiamo i quindici minuti. Le tre cose che ti dico restano tue, anche se poi non lavoriamo insieme.</p>
-    <p id="go-sum" style="font-weight:700"></p>
-    <div class="acts">
-      <a class="btn btn-fill" id="wa" href="https://wa.me/393500663789?text=Ciao%20Ilias%2C%20vorrei%20il%20controllo%20gratis%20del%20mio%20locale.%20La%20serata%20che%20vorrei%20piena%20%C3%A8%20il%20marted%C3%AC." rel="noopener">Scrivimi su WhatsApp</a>
-      <a class="btn btn-ghost" href="tel:+393500663789">Chiama il 350 066 3789</a>
-      <a class="btn btn-ghost" href="mailto:info@alpass.it?subject=Controllo%20gratis%20del%20mio%20locale">info@alpass.it</a>
+  <section class="listino" id="listino" aria-labelledby="t-list">
+    <div class="wrap">
+      <h2 class="big" id="t-list">Il listino.</h2>
+      <p class="intro">Prezzi al mese, senza IVA. Si parte con tre mesi, poi decidi tu con trenta giorni di preavviso.</p>
+      <div class="stampante" aria-hidden="true"></div>
+      <div class="fila">
+        <article class="voce"><div class="testa"><span>COMANDA 1</span><span>fuori</span></div><h3>Farsi trovare</h3><p class="per">Il locale è buono, ma su Google quasi non esiste.</p><ul><li>Scheda Google rifatta, 4 novità al mese</li><li>Risposta a ogni recensione</li><li>Sito con pulsante per prenotare</li><li>Menu dal telefono, fino a 3 lingue</li><li>Entro il 5, i numeri del mese</li></ul><div class="prezzo"><span class="num">190€</span><small>al mese</small></div></article>
+        <article class="voce"><div class="testa"><span>COMANDA 2</span><span>fuori</span></div><h3>Farsi scegliere</h3><p class="per">Ti trovano. Adesso devono avere voglia di venire.</p><ul><li>Tutto Farsi trovare</li><li>8 post e 4 video al mese</li><li>2 storie a settimana</li><li>Messaggi: risposta entro un giorno lavorativo</li><li>Un messaggio al mese a chi ha detto sì</li></ul><div class="prezzo"><span class="num">390€</span><small>al mese</small></div></article>
+        <article class="voce"><div class="testa"><span>COMANDA 3</span><span>fuori</span></div><h3>Farsi prenotare</h3><p class="per">Il telefono che squilla, le prenotazioni contate.</p><ul><li>Tutto Farsi scegliere, con 8 video</li><li>Campagna continua su Google o Meta</li><li>Chiamate e prenotazioni contate</li><li>Foto e video dal vivo ogni 3 mesi</li><li>Budget pubblicitario a parte</li></ul><div class="prezzo"><span class="num">790€</span><small>al mese</small></div></article>
+        <article class="voce fiducia"><div class="testa"><span>+ CHEF</span><span>dentro</span></div><h3>Chef di fiducia</h3><p class="per">Lavori tanto e a fine mese non resta niente.</p><ul><li>Mezza giornata al mese nel tuo locale</li><li>Costo vero di ogni piatto e prezzo giusto</li><li>Luce e gas per ogni coperto</li><li>Lo chef al telefono entro un giorno lavorativo</li></ul><div class="prezzo"><span class="num">290€</span><small>al mese · con una comanda +190€</small></div></article>
+      </div>
+      <div class="sotto-listino">
+        <div><b>Avvio <span class="num">290€</span>, una volta.</b>Google, profili, sito e menu pronti in 15 giorni lavorativi. Se sforiamo, il primo mese non lo paghi.</div>
+        <div><b>Comanda 2 + chef: <span class="num">580€</span>.</b>Quello che scrivono online lo sistemiamo in cucina e in sala. Cento euro in meno che separati.</div>
+        <div><b>Il sito resta tuo.</b>Anche se un giorno smettiamo di lavorare insieme.</div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="obiezioni" aria-labelledby="h9">
-  <div class="wrap">
-    <h2 id="h9" class="t-l" style="max-width:20ch">Le cose che mi dicono più spesso.</h2>
-    <p class="lead" style="margin-top:16px">Le ho sentite tutte. Qualcuna l'ho detta anch'io. Ecco le risposte, corte.</p>
-    <div class="obj" style="margin-top:clamp(28px,4vw,48px)">
-      <details><summary>"Sono sempre pieno."</summary><p>Il sabato sì. Ma il martedì? E quanto ti resta a fine mese? Se sei pieno e i conti tornano, rispondi alle 6 domande in cinque minuti e non ti vendo niente.</p></details>
-      <details><summary>"Ho già pagato un'agenzia e ho buttato i soldi."</summary><p>Per questo i prezzi sono scritti. Si parte con almeno tre mesi, poi basta avvisare 30 giorni prima. E i numeri li contiamo dal primo giorno: coperti, prenotazioni, recensioni, costo dei piatti. Se non si muovono, te lo dico io per primo.</p></details>
-      <details><summary>"I social non servono a un ristorante."</summary><p>I like no. Ma le recensioni con una risposta, le foto di quest'anno su Google e la prenotazione con un messaggio sì. È lì che un cliente nuovo decide se venire. Il resto lo facciamo solo se serve.</p></details>
-      <details><summary>"Lavoro col passaparola."</summary><p>Oggi il passaparola passa dal telefono. Un amico ti consiglia, l'altro ti cerca su Google prima di prenotare. Se trova foto vecchie e una critica senza risposta, si ferma lì.</p></details>
-      <details><summary>"Non ho tempo."</summary><p>Ti chiedo mezz'ora a settimana, per dire sì o no. Il resto lo facciamo noi. Se mi serve più tempo, te lo scrivo prima e decidi tu.</p></details>
-      <details><summary>"Mi vendi un'app?"</summary><p>No. Ti porto uno chef nel locale e un lavoro online che si vede. L'assistente che risponde ai messaggi arriva a gennaio, con pochi locali. E dice sempre che è un assistente.</p></details>
+  <section class="chef" id="chef" aria-labelledby="t-chef">
+    <div class="wrap chef-grid">
+      <img class="foto-chef" src="ilias.jpg" alt="Ilias Fdail in giacca da chef, in cucina" width="720" height="1080" loading="lazy">
+      <div>
+        <h2 class="big parole" id="t-chef">Diciassette anni al pass.</h2>
+        <p>Ho cominciato a quattordici anni dietro un bancone. Sono diventato chef in ristoranti e hotel importanti, in Italia e in Francia. Oggi controllo quello che esce dal tuo locale: nel piatto e sul telefono dei tuoi clienti.</p>
+        <div class="firma">Ilias Fdail · chef e fondatore</div>
+        <div class="lingue" aria-label="Lingue"><span>Italiano</span><span>Français</span><span>Español</span><span>English</span><span>العربية</span></div>
+      </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="rules" aria-labelledby="h8">
-  <div class="wrap">
-    <h2 id="h8" class="t-l">Regole scritte, come in cucina.</h2>
-    <div class="grid" style="margin-top:clamp(28px,4vw,48px)">
-      <div class="rule"><b>Cibo vero</b><p>Mai piatti finti fatti con l'intelligenza artificiale. Le foto sono del tuo locale. I prezzi sono quelli del tuo menu.</p></div>
-      <div class="rule"><b>Intelligenza artificiale dichiarata</b><p>La usiamo per lavorare più veloci, e lo diciamo. Post, risposte e menu li approva uno chef prima che escano. L'assistente Risponde usa solo le informazioni che hai approvato tu e, se non sa, passa a te.</p></div>
-      <div class="rule"><b>Nessuna promessa di video virali</b><p>Nessuno può promettertelo. Noi promettiamo costanza, risposte veloci e prenotazioni facili.</p></div>
-      <div class="rule"><b>Tempi scritti</b><p>Rispondiamo alle recensioni negative entro 48 ore lavorative, alle altre entro 3 giorni lavorativi, ai messaggi entro un giorno lavorativo. Giorni e orari li scriviamo nel contratto.</p></div>
-      <div class="rule"><b>Solo con il tuo consenso</b><p>Niente messaggi ai tuoi clienti se non hanno detto sì. Niente dati del locale in programmi che non hai approvato.</p></div>
-      <div class="rule"><b>Segnaliamo, non certifichiamo</b><p>Igiene, allergeni e controlli: ti diciamo cosa sistemare. I certificati li fanno gli enti e i tecnici abilitati.</p></div>
+  <section class="regole" aria-labelledby="t-reg">
+    <div class="wrap">
+      <h2 class="big" id="t-reg">Le regole della nostra cucina.</h2>
+      <ul class="reg-lista">
+        <li><span class="num">01</span><b>Foto vere.</b><span>Del tuo locale e dei tuoi piatti. Mai cibo inventato.</span></li>
+        <li><span class="num">02</span><b>Tempi scritti.</b><span>Recensioni negative entro 48 ore lavorative, le altre entro 3 giorni, i messaggi entro un giorno lavorativo.</span></li>
+        <li><span class="num">03</span><b>Nessun video virale promesso.</b><span>Nessuno può prometterlo. Noi promettiamo costanza e prenotazioni facili.</span></li>
+        <li><span class="num">04</span><b>Solo con il consenso.</b><span>I tuoi clienti ricevono messaggi solo se hanno detto sì.</span></li>
+        <li><span class="num">05</span><b>Segnaliamo, non certifichiamo.</b><span>Igiene e allergeni: ti diciamo cosa sistemare. I certificati li fanno gli enti abilitati.</span></li>
+      </ul>
     </div>
-  </div>
-</section>
+  </section>
+
+  <section class="fine" id="fine" aria-labelledby="t-fine">
+    <div class="wrap">
+      <h2 class="big" id="t-fine">Chiama il pass.</h2>
+      <p>Lasciaci il nome del tuo locale e la serata che vuoi piena. Ti risponde lo chef, per email, entro un giorno lavorativo.</p>
+      <form class="modulo" id="modulo" novalidate>
+        <label><span>Il tuo nome</span><input name="nome" autocomplete="name" required></label>
+        <label><span>Il tuo locale</span><input name="locale" autocomplete="organization" required></label>
+        <label><span>Email</span><input name="email" type="email" autocomplete="email" required></label>
+        <label><span>Telefono <i>(se vuoi)</i></span><input name="telefono" type="tel" autocomplete="tel"></label>
+        <label class="largo"><span>La serata che vuoi piena, o quello che ti serve</span><textarea name="messaggio" rows="3"></textarea></label>
+        <label class="spunta largo"><input type="checkbox" name="privacy" required><span>Ho letto l'<a href="privacy.html">informativa privacy</a> e voglio essere ricontattato per questa richiesta.</span></label>
+        <label class="spunta largo"><input type="checkbox" name="novita" value="si"><span>Facoltativo: mandatemi ogni tanto consigli e novità di al pass! per email. Posso dire basta quando voglio.</span></label>
+        <input class="trappola" name="sito_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="largo invio"><button class="campanello" type="submit"><svg viewBox="2560 268 312 183" aria-hidden="true"><g transform="scale(1,-1) translate(0,-447)"><path fill="currentColor" d="M2567,0 L2865,0 L2865,33 L2567,33 Z M2609,33 A107,107 0 0,0 2823,33 Z M2696,138 L2736,138 L2736,171 L2696,171 Z"/></g></svg><span>Manda la richiesta</span></button><span class="esito" id="esito" role="status"></span></div>
+      </form>
+      <div class="contatti"><span>Preferisci WhatsApp o una telefonata? <a href="tel:+393500663789"><b id="tel">350 066 3789</b></a></span><button class="copia" type="button" data-copia="350 066 3789">Copia numero</button><a href="mailto:info@alpass.it">info@alpass.it</a></div>
+    </div>
+  </section>
 </main>
+
+
 
 <footer>
   <div class="wrap">
-    <a class="mark" href="#inizio">al pass<b>!</b></a>
-    <p>Ilias Fdail, chef. 350 066 3789, anche WhatsApp. info@alpass.it. Online in tutta Italia, di persona nel tuo locale.</p>
-    <p><a href="tech.html">ALPASS Tech</a> · <a href="privacy.html">Privacy</a> · <a href="cookie.html">Cookie</a> · Fonti dei caratteri: Archivo, licenza SIL OFL</p>
+    <span class="logo"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="al pass!" viewBox="-20 -250 2950 987"><g transform="scale(1,-1) translate(0,-447)"><g fill="currentColor"><path transform="translate(0,0)" d="M147 -13Q113 -13 83 3Q54 19 36 49Q18 80 18 124Q18 164 33 191Q47 219 71 237Q94 255 122 267Q150 279 177 289Q204 299 223 308Q242 318 253 332Q263 347 263 370Q263 392 254 409Q244 425 220 425Q201 425 191 414Q181 404 178 384Q174 364 177 336L35 344Q31 387 40 423Q49 459 73 486Q96 513 135 527Q173 542 228 542Q297 542 338 517Q379 493 397 445Q415 397 415 326V179Q415 152 417 120Q419 87 422 56Q426 24 430 0H298Q289 33 285 60Q281 86 278 118H259Q253 74 239 45Q225 16 202 2Q179 -13 147 -13ZM209 112Q222 112 231 116Q240 121 246 128Q252 136 256 145Q260 154 262 163V280L295 272Q283 261 268 253Q253 245 237 238Q222 231 208 224Q194 217 183 208Q172 200 165 189Q159 178 159 162Q159 139 174 125Q189 112 209 112Z"/>
+<path transform="translate(447,0)" d="M44 0V697H197V0Z"/>
+<path transform="translate(777,0)" d="M44 -147V254V528H158L161 381H183Q189 422 201 459Q214 495 237 518Q261 542 298 542Q342 542 379 509Q416 476 438 412Q461 349 461 258Q461 168 439 108Q417 47 381 17Q346 -14 305 -14Q275 -14 251 3Q227 20 210 53Q193 85 181 131H158Q167 102 176 67Q185 31 191 -2Q198 -34 198 -55V-147ZM250 109Q263 109 275 125Q287 140 295 174Q303 208 303 261Q303 314 295 348Q287 381 275 397Q262 413 248 413Q231 413 221 396Q212 379 207 355Q201 331 200 307Q198 284 198 269V255Q198 247 199 231Q200 214 203 193Q206 172 211 153Q217 134 226 122Q236 109 250 109Z"/>
+<path transform="translate(1254,0)" d="M147 -13Q113 -13 83 3Q54 19 36 49Q18 80 18 124Q18 164 33 191Q47 219 71 237Q94 255 122 267Q150 279 177 289Q204 299 223 308Q242 318 253 332Q263 347 263 370Q263 392 254 409Q244 425 220 425Q201 425 191 414Q181 404 178 384Q174 364 177 336L35 344Q31 387 40 423Q49 459 73 486Q96 513 135 527Q173 542 228 542Q297 542 338 517Q379 493 397 445Q415 397 415 326V179Q415 152 417 120Q419 87 422 56Q426 24 430 0H298Q289 33 285 60Q281 86 278 118H259Q253 74 239 45Q225 16 202 2Q179 -13 147 -13ZM209 112Q222 112 231 116Q240 121 246 128Q252 136 256 145Q260 154 262 163V280L295 272Q283 261 268 253Q253 245 237 238Q222 231 208 224Q194 217 183 208Q172 200 165 189Q159 178 159 162Q159 139 174 125Q189 112 209 112Z"/>
+<path transform="translate(1701,0)" d="M215 -14Q154 -14 114 3Q74 19 52 46Q31 73 25 106Q19 139 28 171L165 182Q163 163 166 143Q170 123 182 109Q195 95 218 95Q242 95 253 108Q264 120 264 139Q264 160 252 175Q239 190 219 201Q198 212 172 223Q147 234 121 248Q95 262 72 282Q49 302 36 329Q22 357 22 394Q22 437 42 470Q62 503 104 522Q145 542 207 542Q274 542 317 520Q360 498 379 461Q398 424 394 379L264 363Q265 378 261 394Q256 409 244 421Q232 432 209 432Q186 432 177 421Q168 409 168 395Q168 381 177 370Q186 359 205 348Q223 338 251 325Q284 310 313 294Q343 278 365 259Q387 239 400 212Q412 185 412 148Q412 106 393 69Q374 32 331 9Q288 -14 215 -14Z"/>
+<path transform="translate(2119,0)" d="M215 -14Q154 -14 114 3Q74 19 52 46Q31 73 25 106Q19 139 28 171L165 182Q163 163 166 143Q170 123 182 109Q195 95 218 95Q242 95 253 108Q264 120 264 139Q264 160 252 175Q239 190 219 201Q198 212 172 223Q147 234 121 248Q95 262 72 282Q49 302 36 329Q22 357 22 394Q22 437 42 470Q62 503 104 522Q145 542 207 542Q274 542 317 520Q360 498 379 461Q398 424 394 379L264 363Q265 378 261 394Q256 409 244 421Q232 432 209 432Q186 432 177 421Q168 409 168 395Q168 381 177 370Q186 359 205 348Q223 338 251 325Q284 310 313 294Q343 278 365 259Q387 239 400 212Q412 185 412 148Q412 106 393 69Q374 32 331 9Q288 -14 215 -14Z"/></g><path class="tk" style="fill:var(--ticket,#E4252B)" fill-rule="evenodd" d="M2613,697 L2819,697 L2819,260 L2793,218 L2768,260 L2742,218 L2716,260 L2690,218 L2664,260 L2639,218 L2613,260 Z M2692,633 a24,24 0 1,0 48,0 a24,24 0 1,0 -48,0 Z"/><path class="bell" fill="currentColor" d="M2567,0 L2865,0 L2865,33 L2567,33 Z M2609,33 A107,107 0 0,0 2823,33 Z M2696,138 L2736,138 L2736,171 L2696,171 Z"/></g></svg></span>
+    <span>350 066 3789 · info@alpass.it</span>
+    <span><a href="privacy.html">Privacy</a> · <a href="cookie.html">Cookie</a> · <a href="tech.html">ALPASS Tech</a></span>
   </div>
 </footer>
 
+<script src="js/gsap.min.js"></script>
+<script src="js/ScrollTrigger.min.js"></script>
+<script src="js/lenis.min.js"></script>
 <script>
 (function(){
-  const copy={
-    "lunedì":["Il lunedì, allora.","Il lunedì la gente decide dove andare in settimana. Se non ti trova su Google, non ti chiama. Si parte da Google e da chi risponde ai messaggi quando tu non puoi."],
-    "martedì":["Il martedì, allora.","La cucina non c'entra. Il martedì la gente sceglie dal telefono: guarda le recensioni e Google. E lì il tuo locale non si vede. Prima si sistema online. Poi si tiene con quello che fai in cucina e in sala."],
-    "mercoledì":["Il mercoledì, allora.","Il mercoledì serve un motivo per uscire. Per esempio un piatto della settimana che la gente aspetta. Va detto dove la gente guarda, e si deve poter prenotare con un messaggio."],
-    "giovedì":["Il giovedì, allora.","Il giovedì esce chi non vuole la coda del sabato. Bisogna dirglielo. Prenotazione facile, foto vere di questa settimana, un tavolo per chi arriva tardi."],
-    "domenica sera":["La domenica sera, allora.","La domenica sera decidono le famiglie, dal divano, col telefono in mano. Vince chi risponde subito e ha un menu che si legge bene dal telefono."]
-  };
-  const days=document.querySelectorAll('.day');
-  const t=document.getElementById('ans-t'),p=document.getElementById('ans-p'),wa=document.getElementById('wa');
-  const sel=document.querySelector('.day[aria-pressed="true"]');
-  let serata=sel?sel.dataset.k:'', esito='';
-  const brevi=['Le recensioni hanno tutte una risposta','Foto di quest\'anno su Google','Si prenota con un messaggio','So quanto guadagno sui 5 piatti più venduti','Allergeni nel menu, firmati','Il sabato un piatto arriva in meno di 20 minuti'];
-  function msg(){
-    const righe=['Ciao Ilias, vorrei il controllo gratis del mio locale.','Il mio locale: (scrivi qui nome e città)','La serata che vorrei piena: '+(serata||'(scrivila qui)')+'.'];
-    const qs=document.querySelectorAll('.qrow'); const ris=[]; let si=0,no=0;
-    qs.forEach((r,i)=>{const on=r.querySelector('[aria-pressed="true"]'); if(!on)return; const v=on.dataset.v==='0'?'no':'sì'; v==='sì'?si++:no++; ris.push('- '+(brevi[i]||('Domanda '+(i+1)))+': '+v);});
-    if(ris.length){ righe.push('','Le mie 6 domande ('+si+' sì, '+no+' no'+(ris.length<6?', '+ris.length+' risposte su 6':'')+'):'); righe.push(...ris); if(esito) righe.push('Risultato: '+esito); }
-    const url='https://wa.me/393500663789?text='+encodeURIComponent(righe.join('\n'));
-    wa.href=url; const wa2=document.getElementById('wa2'); if(wa2){wa2.href=url; wa2.hidden=!esito;}
-    const sum=document.getElementById('go-sum'); if(sum){sum.textContent='Nel messaggio pronto ci sono già: '+(serata?'la serata che hai scelto ('+serata+')':'la serata, da scrivere')+(ris.length?' e le '+ris.length+' risposte alle 6 domande'+(esito?', con il risultato':'')+'.':'. Se rispondi alle 6 domande, ci vanno anche le risposte.');}
-  }
-  function pick(b){
-    days.forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));
-    const d=b.dataset.d, k=b.dataset.k;
-    t.textContent=copy[d][0]; p.textContent=copy[d][1];
-    document.querySelectorAll('.num p')[0].textContent=b.dataset.g+', prima e dopo';document.getElementById('tk-day').textContent=d.toUpperCase();
-    serata=k; msg();
-  }
-  days.forEach(b=>b.addEventListener('click',()=>pick(b)));
+  const ridotto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const G = window.gsap, ST = window.ScrollTrigger;
+  const mosso = !!(G && ST) && !ridotto;
+  document.documentElement.classList.add(mosso ? 'mosso' : 'fermo');
 
-  const rows=document.querySelectorAll('.qrow');
-  const nf=document.getElementById('n-f'),nd=document.getElementById('n-d'),lf=document.getElementById('lamp-f'),ld=document.getElementById('lamp-d');
-  const vt=document.getElementById('v-t'),vp=document.getElementById('v-p');
-  function score(){
-    let f=0,d=0,n=0;
-    rows.forEach(r=>{const on=r.querySelector('[aria-pressed="true"]');if(!on)return;n++;if(on.dataset.v==='0'){r.dataset.side==='f'?f++:d++;}});
-    nf.textContent=f;nd.textContent=d;lf.classList.toggle('on',f>0&&f>=d);ld.classList.toggle('on',d>0&&d>=f);
-    if(n<6){esito='';msg();vt.textContent='Ancora '+(6-n)+(6-n===1?' domanda.':' domande.');vp.textContent='Il risultato esce qui. Le risposte restano sul tuo telefono. Se poi mi scrivi su WhatsApp, il messaggio pronto le contiene già: le vedo solo se lo invii tu.';return;}
-    if(f===0&&d===0){vt.textContent='Fuori e dentro dici la stessa cosa.';vp.innerHTML='Raro. Adesso il lavoro è <b>tenere</b>: rispondere alle recensioni ogni settimana e controllare ogni mese quanto ti costano i piatti. Se vuoi un parere in più, il controllo gratis c\'è sempre.';}
-    else if(f>d){vt.textContent='Vali più di quello che Google dice di te.';vp.innerHTML='Dentro lavori bene, ma da fuori non si vede: <b>sei sottovalutato</b>. È il caso migliore, perché il locale buono c\'è già. Si parte da Google e dalle recensioni. Poi si fa in modo che si possa prenotare con un messaggio.';}
-    else if(d>f){vt.textContent='Su Google sembri meglio di come va dentro.';vp.innerHTML='Fuori sei curato. Dentro ci sono cose che i clienti noteranno presto: <b>sei sopravvalutato</b>. Si parte da costo dei piatti, allergeni e tempi del sabato, con lo chef nel locale. Prima che le recensioni cambino.';}
-    else{vt.textContent='Metà fuori, metà dentro.';vp.innerHTML='Ci sono cose da sistemare da tutte e due le parti. Si parte da quella che ti fa perdere più serate. La scegliamo insieme nei <b>quindici minuti</b> del controllo.';}
+  /* nastri */
+  const parole = ['SALA PIENA','TELEFONO CHE SQUILLA','RECENSIONI CON RISPOSTA','PIATTI CHE RENDONO','PRENOTAZIONI CONTATE','CONTI CHE TORNANO'];
+  document.querySelectorAll('.nastro .scorre').forEach(el=>{
+    let h=''; for(let k=0;k<3;k++) parole.forEach(p=>h+=`<span>${p}</span><span class="x">✕</span>`);
+    el.innerHTML=h+h;
+  });
+
+  /* titoli che si accendono parola per parola */
+  document.querySelectorAll('.parole').forEach(h=>{
+    h.innerHTML=h.textContent.trim().split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' ');
+  });
+
+  /* sala: 15 tavoli */
+  const pianta=document.getElementById('pianta');
+  for(let i=1;i<=15;i++){const t=document.createElement('div');t.className='tavolo'+([2,5,9,13].includes(i)?' q':'');t.textContent=i;pianta.appendChild(t);}
+  const tavoli=[...pianta.children];
+  const ordineTavoli=[7,3,11,1,14,5,9,2,12,6,15,4,10,8,13];
+  const ore=[['18:40','prima del servizio'],['19:15','si apre'],['20:30','primo giro'],['21:20','secondo giro'],['23:40','chiusura']];
+  const storie=[...document.querySelectorAll('.racconto p')], passi=[...document.querySelectorAll('.passi i')], comande=[...document.querySelectorAll('.comanda-mini')];
+  const ora=document.getElementById('ora'), oraNota=document.getElementById('ora-nota'), occ=document.getElementById('occ');
+  let ultimo=-1;
+  function sera(p){
+    const i=Math.min(4,Math.floor(p*5));
+    if(i!==ultimo){ultimo=i;ora.textContent=ore[i][0];oraNota.textContent=ore[i][1];
+      storie.forEach((s,k)=>s.classList.toggle('on',k===i));passi.forEach((s,k)=>s.classList.toggle('on',k<=i));comande.forEach((s,k)=>s.classList.toggle('on',k<=i));}
+    const n=Math.round(Math.min(1,p/0.78)*15);
+    tavoli.forEach(t=>t.classList.remove('on'));ordineTavoli.slice(0,n).forEach(k=>tavoli[k-1].classList.add('on'));
+    occ.textContent=n;
   }
-  rows.forEach(r=>r.querySelectorAll('.yn button').forEach(b=>b.addEventListener('click',()=>{r.querySelectorAll('.yn button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');score();if(document.querySelectorAll('.qrow [aria-pressed="true"]').length===6){esito=vt.textContent;msg();}})));
-  msg();
+  if(!mosso){sera(1);}else{sera(0);}
+
+  /* prima e dopo */
+  const conf=document.getElementById('confronto'), rng=document.getElementById('cursoreConfronto');
+  function pos(v){conf.style.setProperty('--pos',v+'%');conf.style.setProperty('--pos-n',v/100);}
+  rng.addEventListener('input',()=>pos(rng.value));pos(50);
+
+  /* sei domande */
+  const D=[["f","Le recensioni degli ultimi tre mesi hanno tutte una risposta?"],["f","Le foto del locale su Google sono di quest'anno?"],["f","Si può prenotare con un messaggio, anche in pieno servizio?"],["d","Sai quanto ti rendono i cinque piatti che vendi di più?"],["d","Gli allergeni di ogni piatto sono nel menu, firmati da te?"],["d","Il sabato un piatto arriva al tavolo in meno di venti minuti?"]];
+  const risp={}; let scontrinoTesto=''; const righe=document.getElementById('righe');
+  D.forEach((d,i)=>{const r=document.createElement('div');r.className='dom';
+    r.innerHTML=`<span class="n">${i+1}</span><div><q>${d[1]}</q><span class="cat">${d[0]==='f'?'FUORI':'DENTRO'}</span></div><div class="sino" role="group" aria-label="Risposta alla domanda ${i+1}"><button type="button" class="si" id="q${i}s" aria-pressed="false">SÌ</button><button type="button" class="no" id="q${i}n" aria-pressed="false">NO</button></div>`;
+    righe.appendChild(r);
+    r.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{r.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');risp[i]=b.classList.contains('no')?0:1;conta();}));
+  });
+  function conta(){let f=0,d=0,n=0;D.forEach((q,i)=>{if(i in risp){n++;if(!risp[i])q[0]==='f'?f++:d++;}});
+    document.getElementById('tFuori').textContent=f+'/3';document.getElementById('tDentro').textContent=d+'/3';
+    const l=document.getElementById('lettura');
+    if(n<6)l.textContent=`${n} risposte su 6.`;
+    else if(!f&&!d)l.textContent='Il locale è in ordine. Adesso si sceglie la serata da riempire.';
+    else if(f>=d)l.textContent='Si parte da fuori: Google, recensioni, prenotazioni. È lì che oggi perdi tavoli.';
+    else l.textContent='Si parte da dentro: costo dei piatti, allergeni, tempi. Poi lo si racconta fuori.';
+    let t='Ciao Ilias, ho fatto le 6 domande. ';const r=D.map((q,i)=>i in risp?`${i+1}:${risp[i]?'sì':'no'}`:null).filter(Boolean).join(' ');
+    if(r)t+=`Risposte: ${r}. `;t+='Il mio locale è ';
+    scontrinoTesto=t.replace(' Il mio locale è ','');}
+
+
+  /* modulo: se c'è l'indirizzo del foglio Google lo salva lì, altrimenti apre l'email già scritta */
+  const MODULO_URL='';
+  const mod=document.getElementById('modulo'), esito=document.getElementById('esito');
+  document.getElementById('waRisultato').addEventListener('click',()=>{
+    if(scontrinoTesto){const m=mod.elements.messaggio; if(!m.value.includes('6 domande')) m.value=(m.value?m.value+'\n':'')+scontrinoTesto.replace('Ciao Ilias, ','');}
+  });
+  mod.addEventListener('submit',e=>{
+    e.preventDefault(); let ok=true;
+    [...mod.elements].forEach(el=>{if(!el.name)return; const v=el.checkValidity(); el.setAttribute('aria-invalid',v?'false':'true'); if(!v)ok=false;});
+    if(!ok){esito.textContent='Manca qualcosa: controlla i campi segnati.';const f=mod.querySelector('[aria-invalid="true"]');f&&f.focus();return;}
+    const d=Object.fromEntries(new FormData(mod));
+    if(d.sito_web)return;
+    const corpo=`Nome: ${d.nome}\nLocale: ${d.locale}\nEmail: ${d.email}\nTelefono: ${d.telefono||'-'}\nNovità per email: ${d.novita?'sì':'no'}\n\n${d.messaggio||''}`;
+    const viaEmail=()=>{location.href='mailto:info@alpass.it?subject='+encodeURIComponent('Richiesta dal sito: '+d.locale)+'&body='+encodeURIComponent(corpo);
+      esito.textContent='Si è aperta la tua email con la richiesta già scritta: premi Invia.';};
+    if(!MODULO_URL){viaEmail();return;}
+    const btn=mod.querySelector('button[type=submit]');btn.disabled=true;esito.textContent='Invio in corso…';
+    const dati=new URLSearchParams({nome:d.nome,locale:d.locale,email:d.email,telefono:d.telefono||'',messaggio:d.messaggio||'',novita:d.novita?'si':'no',pagina:location.href});
+    fetch(MODULO_URL,{method:'POST',mode:'no-cors',body:dati}).then(()=>{mod.reset();esito.textContent='Ricevuto. Ti risponde lo chef entro un giorno lavorativo.';})
+      .catch(()=>{viaEmail();}).finally(()=>{btn.disabled=false;});
+  });
+
+  /* campanello: ding solo dopo un tocco */
+  let ctx;
+  document.querySelectorAll('.campanello,.chiama').forEach(b=>b.addEventListener('click',()=>{
+    b.classList.remove('suona');void b.offsetWidth;b.classList.add('suona');
+    try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();const t=ctx.currentTime;
+      [1320,2640].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;g.gain.setValueAtTime(i?.05:.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+1.1);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+1.2);});}catch(e){}
+  }));
+
+  /* copia numero */
+  document.querySelectorAll('[data-copia]').forEach(b=>b.addEventListener('click',()=>{
+    const ok=()=>b.textContent='Copiato';
+    if(navigator.clipboard)navigator.clipboard.writeText(b.dataset.copia).then(ok,()=>{});
+  }));
+
+  /* testata scura dopo l'apertura */
+  const testata=document.getElementById('testata');
+  function testa(){testata.classList.toggle('solid',scrollY>innerHeight*0.9||location.hash==='#marchio');}
+  addEventListener('scroll',testa,{passive:true});
+
+  /* viste */
+  const sito=document.getElementById('sito-vista'), marchio={hidden:true};
+  function vista(){const m=false;sito.hidden=m;marchio.hidden=!m;
+    if(m)scrollTo(0,0);testa();if(mosso)requestAnimationFrame(()=>ST.refresh());}
+  addEventListener('hashchange',vista);vista();
+
+  if(!mosso){document.querySelectorAll('.parole .w,.promessa .w').forEach(w=>w.style.opacity=1);return;}
+
+  /* ---------- movimento ---------- */
+  G.registerPlugin(ST);
+  let lenis=null;
+  if(window.Lenis){
+    lenis=new Lenis({lerp:.09,smoothWheel:true});
+    lenis.on('scroll',ST.update);
+    G.ticker.add(t=>lenis.raf(t*1000));G.ticker.lagSmoothing(0);
+    document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+      const id=a.getAttribute('href');if(id==='#marchio')return;
+      if(location.hash==='#marchio'){return;}
+      const el=document.querySelector(id);if(!el)return;e.preventDefault();lenis.scrollTo(el,{offset:0,duration:1.4});}));
+  }
+
+  /* 1. si vola dentro la comanda rossa: il punto di zoom è il centro della comanda */
+  const scala=document.querySelector('.hero .scala'), tk=scala.querySelector('.tk');
+  if(tk){const a=scala.getBoundingClientRect(),b=tk.getBoundingClientRect();
+    scala.style.transformOrigin=((b.left+b.width/2-a.left)/a.width*100)+'% '+((b.top+b.height*0.62-a.top)/a.height*100)+'%';
+    scala.dataset.ox=b.left+b.width/2; scala.dataset.oy=b.top+b.height*0.62;}
+  G.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'+=130%',scrub:.6,pin:true,anticipatePin:1}})
+    .to('.hero .riga-su,.hero .riga-giu',{opacity:0,y:-30,duration:.15},0)
+    .to('.hero .scala',{scale:60,x:()=>innerWidth/2-(+scala.dataset.ox||innerWidth/2),y:()=>innerHeight/2-(+scala.dataset.oy||innerHeight/2),ease:'power3.in',duration:1},0)
+    .to('.hero .allaga',{opacity:1,duration:.12},.88);
+
+  /* 2. parole che si accendono */
+  document.querySelectorAll('.parole').forEach(h=>{
+    G.to(h.querySelectorAll('.w'),{opacity:1,stagger:.08,ease:'none',scrollTrigger:{trigger:h,start:'top 80%',end:'bottom 40%',scrub:true}});
+  });
+
+  /* nastri: scorrono con la pagina */
+  document.querySelectorAll('.nastro').forEach(n=>{
+    const s=n.querySelector('.scorre'),dir=+s.dataset.dir;
+    G.fromTo(s,{xPercent:dir<0?0:-30},{xPercent:dir<0?-30:0,ease:'none',scrollTrigger:{trigger:n,start:'top bottom',end:'bottom top',scrub:true}});
+  });
+
+  /* 3. una sera: scena fissata */
+  ST.create({trigger:'.sera',start:'top top',end:'+=260%',pin:true,scrub:true,anticipatePin:1,onUpdate:s=>sera(s.progress)});
+
+  /* 4. prima/dopo: la linea si sposta da sola quando arriva */
+  const o={v:8};
+  G.to(o,{v:50,duration:1.6,ease:'power3.inOut',onUpdate:()=>{pos(o.v);rng.value=o.v;},scrollTrigger:{trigger:'#confronto',start:'top 70%',once:true}});
+  G.from('.telefono',{y:120,rotate:-4,ease:'none',scrollTrigger:{trigger:'.pd',start:'top bottom',end:'center center',scrub:true}});
+
+  /* l'app: le prenotazioni arrivano una alla volta */
+  G.from('.pren li',{x:60,opacity:0,stagger:.15,duration:.6,ease:'power2.out',scrollTrigger:{trigger:'.app .telefono',start:'top 70%'}});
+  G.from('.app .telefono',{y:100,rotate:3,ease:'none',scrollTrigger:{trigger:'.app',start:'top bottom',end:'center center',scrub:true}});
+
+  G.from('.fut-grid article',{y:50,opacity:0,stagger:.12,duration:.7,ease:'power2.out',scrollTrigger:{trigger:'.fut-grid',start:'top 80%'}});
+
+  /* 6. le comande escono dalla stampante */
+  G.from('.voce',{yPercent:-104,duration:1.1,ease:'power2.out',stagger:.18,scrollTrigger:{trigger:'.stampante',start:'top 75%'}});
+
+  /* 7. foto chef in parallasse, regole che entrano */
+  G.fromTo('.foto-chef',{y:40},{y:-40,ease:'none',scrollTrigger:{trigger:'.chef',start:'top bottom',end:'bottom top',scrub:true}});
+  G.from('.reg-lista li',{x:-40,opacity:0,stagger:.12,duration:.7,ease:'power2.out',scrollTrigger:{trigger:'.reg-lista',start:'top 80%'}});
+
+  /* 9. chiusura: il titolo sale grande */
+  G.from('.fine h2',{yPercent:60,scale:.92,opacity:0,ease:'none',scrollTrigger:{trigger:'.fine',start:'top bottom',end:'top 30%',scrub:true}});
+
+  /* cursore */
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+    const c=document.querySelector('.cursore');const qx=G.quickTo(c,'x',{duration:.25,ease:'power3'}),qy=G.quickTo(c,'y',{duration:.25,ease:'power3'});
+    addEventListener('pointermove',e=>{c.classList.add('vivo');qx(e.clientX);qy(e.clientY);});
+    document.querySelectorAll('a,button,input').forEach(el=>{el.addEventListener('pointerenter',()=>c.classList.add('grande'));el.addEventListener('pointerleave',()=>c.classList.remove('grande'));});
+  }
+  addEventListener('load',()=>ST.refresh());
 })();
 </script>
+
 </body>
 </html>
