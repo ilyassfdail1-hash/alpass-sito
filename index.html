@@ -65,7 +65,7 @@ html.lenis,html.lenis body{height:auto}
 .big{font-variation-settings:"opsz" 96,"wdth" 75;font-weight:800;letter-spacing:-.02em;line-height:.88;margin:0}
 
 /* testata */
-.top{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top, 0px);transition:background .3s,color .3s;color:#fff}
+.top{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top, 0px);transition:color .3s;color:#fff}
 .top.solid{background:var(--inchiostro)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
 .top .logo{width:104px;display:block;color:#fff}
@@ -93,8 +93,8 @@ html.lenis,html.lenis body{height:auto}
 
 /* 2. LA PROMESSA, su rosso */
 .promessa{background:var(--inchiostro);color:#fff;padding:18vh 0 16vh}
-.promessa h2{font-size:clamp(48px,9.6vw,150px)}
-.promessa h2 .w{display:inline-block;opacity:.18}
+.promessa h1,.promessa h2{font-size:clamp(48px,9.6vw,150px)}
+.promessa h1 .w,.promessa h2 .w{display:inline-block;opacity:.18}
 .promessa p{font-size:clamp(19px,1.8vw,24px);max-width:40ch;margin:48px 0 0;line-height:1.35}
 .promessa p b{font-weight:700}
 
@@ -427,7 +427,7 @@ footer .logo{width:92px;color:#fff;display:block}
 
   <section class="promessa" aria-labelledby="t-promessa">
     <div class="wrap">
-      <h2 class="big parole" id="t-promessa">Ti riempiamo la sala. Poi facciamo tornare i conti.</h2>
+      <h1 class="big parole" id="t-promessa">Ti riempiamo la sala. Poi facciamo tornare i conti.</h1>
       <p>Fuori ti trovano, ti scelgono e prenotano. Dentro sai quanto ti rende ogni piatto. <b>Ci pensa uno chef</b> che per diciassette anni ha passato i sabati sera al pass.</p>
     </div>
   </section>
