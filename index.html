@@ -264,7 +264,14 @@ html.fermo .racconto{min-height:0}
 /* 6. LISTINO: le comande escono dalla stampante */
 .listino{padding:120px 0;background:#fff}
 .listino h2{font-size:clamp(48px,8vw,124px)}
-.listino .intro{font-size:19px;max-width:46ch;margin:18px 0 50px}
+.listino .intro{font-size:19px;max-width:46ch;margin:18px 0 36px}
+.porta{border-top:3px solid var(--inchiostro);border-bottom:1px dashed var(--acciaio);padding:26px 0 30px;margin:0 0 44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:start}
+.porta .occhiello{font-family:var(--f-comanda);font-size:13px;letter-spacing:.08em;color:var(--grigio);margin:0}
+.porta h3{font-size:clamp(28px,3.4vw,46px);font-variation-settings:"wdth" 75;font-weight:800;line-height:1.02;margin:10px 0 0;max-width:14ch}
+.porta p.dice{margin:0;font-size:clamp(18px,1.7vw,21px);line-height:1.45}
+.porta p.dice b{font-weight:700}
+.porta .poi{margin:14px 0 0;font-family:var(--f-comanda);font-size:14px;color:var(--grigio)}
+@media (max-width:860px){.porta{grid-template-columns:1fr;gap:16px;padding:22px 0 24px;margin-bottom:34px}.porta h3{max-width:none}}
 .stampante{height:20px;border-radius:10px 10px 0 0;background:var(--inchiostro);position:relative}
 .stampante::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:3px;border-radius:2px;background:#3A3D45}
 .fila{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:0 14px;overflow:hidden}
@@ -564,6 +571,16 @@ footer .logo{width:92px;color:#fff;display:block}
     <div class="wrap">
       <h2 class="big" id="t-list">Il listino.</h2>
       <p class="intro">Prezzi al mese, senza IVA. Si parte con almeno tre mesi; poi puoi smettere quando vuoi, con trenta giorni di preavviso.</p>
+      <div class="porta">
+        <div>
+          <p class="occhiello">PRIMA DI RIEMPIRE</p>
+          <h3>Si parte dai conti, non dai post.</h3>
+        </div>
+        <div>
+          <p class="dice">Sono uno chef. Prima di dirti come riempire il locale, ti dico <b>quanto ti costa ogni piatto</b>: se quello che vendi di più non ti rende, riempire la sala peggiora le cose.</p>
+          <p class="poi">Questo è il mio mestiere, ed è la parte che un'agenzia non ti può fare. Il resto, qui sotto, è come ti riempio la sala.</p>
+        </div>
+      </div>
       <div class="stampante" aria-hidden="true"></div>
       <div class="fila">
         <article class="voce"><div class="testa"><span>COMANDA 1</span><span>fuori</span></div><h3>Farsi trovare</h3><p class="per">Il locale è buono, ma su Google quasi non esiste.</p><ul><li>Scheda Google rifatta e aggiornata con 4 novità al mese</li><li>Risposta a ogni recensione</li><li>Sito con il pulsante per prenotare</li><li>Menù dal telefono, fino a 3 lingue</li><li>Ogni mese, entro il giorno 5, il resoconto con i tuoi numeri</li></ul><div class="prezzo"><span class="num">190<span class="eur">€</span></span><small>al mese</small></div></article>
