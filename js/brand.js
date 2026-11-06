@@ -51,7 +51,11 @@
   const testata = document.querySelector('.top');
   const apre = document.querySelector('.apre');
   if (testata) {
-    const soglia = () => apre ? apre.offsetHeight * 0.9 : innerHeight * 0.9;
+    // scura appena il bordo basso della testata esce dall'apertura:
+    // un attimo dopo e il testo bianco finirebbe su fondo chiaro
+    const soglia = () => apre
+      ? Math.max(0, apre.offsetHeight - testata.offsetHeight)
+      : innerHeight * 0.9;
     const testa = () => testata.classList.toggle('solid', scrollY > soglia());
     addEventListener('scroll', testa, { passive: true });
     testa();
