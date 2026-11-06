@@ -94,7 +94,13 @@ function doGet() {
 }
 
 function taglia(v, max) {
-  return String(v == null ? '' : v).slice(0, max || 300);
+  let s = String(v == null ? '' : v).slice(0, max || 300);
+  // Fogli Google legge come formula tutto ciò che inizia con = + - @.
+  // Senza questa riga un telefono «+39…» diventa #ERROR!, e un
+  // messaggio che inizia con «=» verrebbe eseguito all'apertura del
+  // foglio. L'apostrofo forza il testo e non si vede nella cella.
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return s;
 }
 
 function si(v) {

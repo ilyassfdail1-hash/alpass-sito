@@ -724,7 +724,7 @@ footer .logo{width:92px;color:#fff;display:block}
 
 
   /* modulo: se c'è l'indirizzo del foglio Google lo salva lì, altrimenti apre l'email già scritta */
-  const MODULO_URL='';
+  const MODULO_URL='https://script.google.com/macros/s/AKfycbxHCJi9nITuDPakIq87oSEY6QaGwWpuCFiyE_zl2KGn8_jyOT8dt4N1RdDzA0hrE1w8Ig/exec';
   const mod=document.getElementById('modulo'), esito=document.getElementById('esito');
   document.getElementById('waRisultato').addEventListener('click',()=>{
     if(scontrinoTesto){const m=mod.elements.messaggio; if(!m.value.includes('6 domande')) m.value=(m.value?m.value+'\n':'')+scontrinoTesto.replace('Ciao Ilias, ','');}
