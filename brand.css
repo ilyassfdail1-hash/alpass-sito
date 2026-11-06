@@ -1,0 +1,194 @@
+/* ============================================================
+   al pass! — sistema di design del sito
+   Sorgente unica: ogni pagina nuova parte da qui.
+   Deciso con Ilias il 6/11/2026, ricavato dalla home approvata.
+
+   L'idea: i colori e i materiali della cucina in servizio.
+   Il blu del cerotto da cucina (l'unico colore che nel cibo non c'è),
+   il rosso della stampante delle comande, la carta termica, l'acciaio.
+   L'arancio è solo un tocco di luce, mai un campo.
+
+   La home (index.html) tiene ancora una sua copia di questo CSS
+   dentro la pagina: è la pagina approvata e non si tocca senza motivo.
+   Per ogni pagina nuova si usa questo file.
+   ============================================================ */
+
+/* --- caratteri: tutti ospitati da noi, nessuna richiesta a Google --- */
+@font-face{font-family:"Bricolage Grotesque";src:url("fonts/bricolage.woff2") format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
+@font-face{font-family:"Courier Prime";src:url("fonts/courierprime-400.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Courier Prime";src:url("fonts/courierprime-700.woff2") format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Doto";src:url("fonts/doto.woff2") format("woff2");font-weight:600 900;font-display:swap}
+
+:root{
+  --blu:#2B3F95;        /* blu cerotto: campo principale (bianco sopra 9,3:1) */
+  --blu-notte:#0B1A6B;
+  --rosso:#E4252B;      /* rosso stampa: la comanda, l'urgenza (bianco sopra 4,6:1) */
+  --carta:#F4F5F7;      /* carta termica, fredda: fondo chiaro */
+  --inchiostro:#0E0F12; /* testo e campi scuri */
+  --grigio:#565B66;     /* testo secondario su carta (6,6:1) */
+  --acciaio:#C9CED6;    /* righe, bordi, tavoli spenti */
+  --ticket:#E4252B;     /* il punto esclamativo del marchio */
+  --arancio:#F7931A;    /* arancio lampada: un tocco, solo su blu e su nero */
+  --f-titolo:"Bricolage Grotesque","Arial Narrow",Arial,sans-serif;
+  --f-comanda:"Courier Prime","Courier New",monospace;
+  --f-numero:"Doto","Courier New",monospace;
+  --gutter:max(16px, env(safe-area-inset-left, 0px));
+  --gutter-r:max(16px, env(safe-area-inset-right, 0px));
+  color-scheme:light;
+}
+
+/* --- base --- */
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--carta);color:var(--inchiostro);font-family:var(--f-titolo);font-variation-settings:"opsz" 14;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--rosso);color:#fff}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--rosso);outline-offset:3px;border-radius:2px}
+img{max-width:100%;height:auto}
+.wrap{max-width:1240px;margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter-r)}
+
+/* scorrimento morbido (lenis): serve anche se la pagina non lo carica */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+
+/* --- pezzi di testo --- */
+.eur{margin-left:.18em}                               /* lo spazio prima di € */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sep{display:inline-block;width:.1em;height:.1em;margin:0 .16em;vertical-align:.24em;background:currentColor;box-shadow:.1em 0 0 currentColor,-.1em 0 0 currentColor,0 .1em 0 currentColor,0 -.1em 0 currentColor}
+.num{font-family:var(--f-numero);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.big{font-variation-settings:"opsz" 96,"wdth" 75;font-weight:800;letter-spacing:-.02em;line-height:.88;margin:0}
+.etichetta{font-family:var(--f-comanda);font-size:13px;border:1px solid #6B707B;border-radius:999px;padding:6px 12px;color:#C9CCD3}
+.pillola{display:inline-block;font-family:var(--f-comanda);font-size:13px;font-weight:700;background:var(--inchiostro);color:#fff;border-radius:999px;padding:7px 12px}
+
+/* --- testata fissa --- */
+.top{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top, 0px);transition:background .3s,color .3s;color:#fff}
+.top.solid{background:var(--inchiostro)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.top .logo{width:104px;display:block;color:#fff}
+.top nav{display:flex;align-items:center;gap:22px;font-family:var(--f-comanda);font-size:14px}
+.top nav a{text-decoration:none}
+.top nav a.sec:hover{text-decoration:underline;text-underline-offset:4px}
+.chiama{display:inline-flex;align-items:center;gap:10px;background:var(--rosso);color:#fff;border:0;border-radius:999px;padding:10px 16px;font:700 14px/1 var(--f-comanda);text-decoration:none;cursor:pointer;white-space:nowrap}
+.chiama svg{width:22px;height:13px}
+@media (max-width:760px){.top nav a.sec{display:none}.top .logo{width:88px}}
+
+/* --- apertura su blu --- */
+.apre{position:relative;background:var(--blu);color:#fff;overflow:hidden}
+.apre .riga-su{position:absolute;left:var(--gutter);right:var(--gutter-r);top:calc(84px + env(safe-area-inset-top, 0px));font-family:var(--f-comanda);font-size:14px;letter-spacing:.08em;display:flex;justify-content:space-between;gap:16px}
+.spia{display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;margin-right:8px;opacity:.9}
+.scendi{font-family:var(--f-comanda);font-size:14px;display:flex;align-items:center;gap:10px}
+.scendi i{display:block;width:2px;height:44px;background:#fff;transform-origin:top;animation:goccia 1.6s ease-in-out infinite}
+@keyframes goccia{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+/* sul telefono resta solo l'etichetta di sinistra: in due va a capo e si accavalla */
+@media (max-width:760px){.apre .riga-su span:last-child{display:none}}
+
+/* --- sezione scura con la promessa --- */
+.promessa{background:var(--inchiostro);color:#fff;padding:18vh 0 16vh}
+.promessa h2{font-size:clamp(48px,9.6vw,150px)}
+.promessa h2 .w{display:inline-block;opacity:.18}
+.promessa p{font-size:clamp(19px,1.8vw,24px);max-width:40ch;margin:48px 0 0;line-height:1.35}
+.promessa p b{font-weight:700}
+
+/* --- nastro che scorre --- */
+.nastro{background:var(--inchiostro);color:#fff;overflow:hidden;padding:18px 0;white-space:nowrap}
+.nastro .scorre{display:inline-flex;gap:0;will-change:transform;font-family:var(--f-numero);font-weight:900;font-size:clamp(28px,4vw,54px);line-height:1;animation:nastro 45s linear infinite}
+@keyframes nastro{to{transform:translateX(-50%)}}
+.nastro span{padding-right:.6em}
+.nastro span.x{color:var(--rosso)}
+
+/* --- comande: le schede che escono dalla stampante --- */
+.stampante{height:20px;border-radius:10px 10px 0 0;background:var(--inchiostro);position:relative}
+.stampante::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:3px;border-radius:2px;background:#3A3D45}
+.fila{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:0 14px 12px;overflow:hidden}
+.fila.tre{grid-template-columns:repeat(3,minmax(0,1fr))}
+.voce{background:var(--carta);font-family:var(--f-comanda);padding:22px 18px 30px;display:flex;flex-direction:column;position:relative;--strappo:var(--carta)}
+.voce::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;background:
+  linear-gradient(135deg,var(--strappo) 33%,transparent 34%) 0 0/14px 10px,
+  linear-gradient(225deg,var(--strappo) 33%,transparent 34%) 0 0/14px 10px}
+.voce .testa{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--grigio);border-bottom:1px dashed var(--grigio);padding-bottom:10px;margin-bottom:14px}
+.voce h3{font-family:var(--f-titolo);font-variation-settings:"opsz" 48,"wdth" 75;font-weight:800;font-size:32px;line-height:1;margin:0 0 8px}
+.voce .per{font-size:14px;color:var(--grigio);margin:0 0 14px}
+.voce ul{list-style:none;margin:0 0 18px;padding:0;font-size:14px}
+.voce li{padding:4px 0 4px 18px;position:relative}
+.voce li::before{content:"+";position:absolute;left:0;font-weight:700;color:var(--rosso)}
+.voce .prezzo{margin-top:auto;border-top:2px solid var(--inchiostro);padding-top:12px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.voce .prezzo .num{font-size:46px}
+.voce .prezzo small{font-size:13px;color:var(--grigio)}
+.voce.fiducia{background:var(--blu);color:#fff;--strappo:var(--blu)}
+.voce.fiducia .testa,.voce.fiducia .per,.voce.fiducia .prezzo small{color:#DCE2FF}
+.voce.fiducia .testa{border-color:#DCE2FF}
+.voce.fiducia li::before{color:#fff}
+.voce.fiducia .prezzo{border-color:#fff}
+@media (max-width:980px){.fila,.fila.tre{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.fila,.fila.tre{grid-template-columns:1fr;gap:26px}}
+
+/* --- schede scure con il bordo --- */
+.fut-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.fut-grid.tre{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fut-grid article{border:1px solid #343741;border-radius:14px;padding:22px 20px;display:flex;flex-direction:column;gap:10px;transition:border-color .25s,transform .25s}
+.fut-grid article:hover{border-color:#fff;transform:translateY(-4px)}
+.fut-grid .tag{align-self:flex-start;font:700 11px/1 var(--f-comanda);letter-spacing:.08em;color:#C9CCD3;border:1px solid #4A4E58;border-radius:999px;padding:6px 9px;margin-bottom:28px}
+.fut-grid h3{margin:0;font-size:26px;font-variation-settings:"wdth" 75}
+.fut-grid p{margin:0;color:#C9CCD3;font-size:15px}
+@media (max-width:980px){.fut-grid,.fut-grid.tre{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.fut-grid,.fut-grid.tre{grid-template-columns:1fr}}
+
+/* --- elenco delle regole, su fondo scuro --- */
+.regole{background:var(--inchiostro);color:#fff;padding:110px 0}
+.regole h2{font-size:clamp(40px,5.6vw,84px);max-width:16ch}
+.reg-lista{margin:46px 0 0;padding:0;list-style:none;border-top:1px solid #343741}
+.reg-lista li{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1.3fr);gap:24px;padding:24px 0;border-bottom:1px solid #343741;align-items:baseline}
+.reg-lista .num{font-size:28px;color:#8A8F99}
+.reg-lista b{font-size:clamp(22px,2.2vw,30px);font-variation-settings:"wdth" 75;line-height:1.05}
+.reg-lista span{color:#C9CCD3;font-size:17px}
+@media (max-width:760px){.reg-lista li{display:block}.reg-lista .num{display:block;font-size:22px;margin-bottom:6px}.reg-lista b{display:block;margin-bottom:6px}}
+
+/* --- il campanello: il bottone che chiama --- */
+.campanello{display:inline-flex;align-items:center;gap:12px;background:var(--rosso);color:#fff;border:0;border-radius:999px;padding:14px 22px 14px 16px;font:700 16px/1.1 var(--f-titolo);cursor:pointer;text-decoration:none;box-shadow:0 5px 0 #8E1216;transition:transform .12s,box-shadow .12s}
+.campanello:active{transform:translateY(4px);box-shadow:0 1px 0 #8E1216}
+.campanello svg{width:30px;height:18px;flex:none}
+.campanello.suona svg{animation:ding .5s ease}
+@keyframes ding{20%{transform:rotate(-14deg)}45%{transform:rotate(12deg)}70%{transform:rotate(-6deg)}100%{transform:none}}
+
+/* --- chiusura su blu --- */
+.fine{background:var(--blu);color:#fff;padding:22vh 0 14vh;position:relative;overflow:hidden}
+.fine h2{font-size:clamp(64px,13vw,220px)}
+.fine p{font-size:clamp(19px,1.8vw,24px);max-width:36ch;margin:30px 0 36px;line-height:1.35}
+.fine .campanello{font-size:20px;padding:18px 28px 18px 20px}
+.fine .campanello svg{width:40px;height:24px}
+.contatti{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-top:30px;font-family:var(--f-comanda);font-size:15px}
+.copia{border:2px solid #fff;background:transparent;border-radius:999px;padding:8px 12px;font:700 13px/1 var(--f-comanda);cursor:pointer;color:#fff}
+
+/* --- modulo --- */
+.modulo{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;max-width:760px;margin-top:10px}
+.modulo label{display:flex;flex-direction:column;gap:6px;font-family:var(--f-comanda);font-size:14px}
+.modulo label i{font-style:normal;opacity:.75}
+.modulo .largo{grid-column:1/-1}
+.modulo input:not([type=checkbox]),.modulo textarea{font:500 17px/1.3 var(--f-titolo);color:var(--inchiostro);background:#fff;border:2px solid transparent;border-radius:10px;padding:13px 14px;width:100%}
+.modulo input:focus,.modulo textarea:focus{outline:none;border-color:var(--rosso)}
+.modulo [aria-invalid="true"]{border-color:#FFB4B4!important}
+.modulo .spunta{flex-direction:row;align-items:flex-start;gap:10px;font-size:13px}
+.modulo .obbligo{border-radius:10px;padding:10px 12px;margin:0 -12px;transition:background .2s}
+.modulo .obbligo.manca{background:var(--rosso);color:#fff;animation:scuoti .4s}
+.modulo .obbligo.manca a{color:#fff}
+@keyframes scuoti{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
+.modulo .spunta input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--rosso)}
+.trappola{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.invio{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:6px}
+.esito{font-family:var(--f-comanda);font-size:14px}
+@media (max-width:640px){.modulo{grid-template-columns:1fr}}
+
+/* --- piè di pagina --- */
+footer{background:var(--inchiostro);color:#C9CCD3;font-family:var(--f-comanda);font-size:13px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center;padding-block:22px}
+footer .logo{width:92px;color:#fff;display:block}
+
+/* --- cursore rosso, solo con il mouse --- */
+.cursore{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--rosso);pointer-events:none;z-index:100;display:none;transition:width .2s,height .2s,margin .2s,background .2s;opacity:0}
+.cursore.vivo{opacity:1}
+.cursore.grande{width:46px;height:46px;margin:-23px 0 0 -23px;background:transparent;border:2px solid var(--rosso)}
+@media (hover:hover) and (pointer:fine){html.mosso .cursore{display:block}}
+
+/* --- chi non vuole il movimento non lo vede --- */
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
