@@ -724,7 +724,7 @@ footer .logo{width:92px;color:#fff;display:block}
 
 
   /* modulo: se c'è l'indirizzo del foglio Google lo salva lì, altrimenti apre l'email già scritta */
-  const MODULO_URL='';
+  const MODULO_URL='https://script.google.com/macros/s/AKfycbxHCJi9nITuDPakIq87oSEY6QaGwWpuCFiyE_zl2KGn8_jyOT8dt4N1RdDzA0hrE1w8Ig/exec';
   const mod=document.getElementById('modulo'), esito=document.getElementById('esito');
   document.getElementById('waRisultato').addEventListener('click',()=>{
     if(scontrinoTesto){const m=mod.elements.messaggio; if(!m.value.includes('6 domande')) m.value=(m.value?m.value+'\n':'')+scontrinoTesto.replace('Ciao Ilias, ','');}
@@ -744,7 +744,7 @@ footer .logo{width:92px;color:#fff;display:block}
       esito.textContent='Si è aperta la tua e-mail con la richiesta già scritta: premi Invia.';};
     if(!MODULO_URL){viaEmail();return;}
     const btn=mod.querySelector('button[type=submit]');btn.disabled=true;esito.textContent='Invio in corso…';
-    const dati=new URLSearchParams({nome:d.nome,locale:d.locale,email:d.email,telefono:d.telefono||'',messaggio:d.messaggio||'',novita:d.novita?'si':'no',pagina:location.href});
+    const dati=new URLSearchParams({nome:d.nome,locale:d.locale,email:d.email,telefono:d.telefono||'',messaggio:d.messaggio||'',privacy:priv.checked?'si':'no',novita:d.novita?'si':'no',sito_web:'',pagina:location.href});
     fetch(MODULO_URL,{method:'POST',mode:'no-cors',body:dati}).then(()=>{mod.reset();esito.textContent='Ricevuto. Ti risponde lo chef entro un giorno lavorativo.';})
       .catch(()=>{viaEmail();}).finally(()=>{btn.disabled=false;});
   });

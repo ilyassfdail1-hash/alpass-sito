@@ -1,74 +1,74 @@
 /* ============================================================
    al pass! — il modulo di contatto del sito salva in un Foglio Google
-   Cassetta degli attrezzi, 6/11/2026. Lo tiene Elisa (Tech).
+   Cassetta degli attrezzi. Lo tiene Elisa (Tech).
+   Scritto il 6/11/2026, riscritto la sera dello stesso giorno.
 
    Decisione di Ilias del 6/11: i contatti del sito finiscono in un
    foglio nostro, non su un servizio di terzi. Gratis, esportabile,
    ed è il primo mattone dell'elenco e-mail.
 
    ------------------------------------------------------------
-   COME SI MONTA (lo fa Ilias, dieci minuti, una volta sola)
-   1. Crea un Foglio Google nuovo, chiamalo "Contatti dal sito".
-      Prima riga: data · nome · locale · e-mail · telefono · messaggio
-      · consenso · da dove.
-   2. Copia l'identificativo del foglio dall'indirizzo:
-      docs.google.com/spreadsheets/d/<QUESTO_PEZZO>/edit
-   3. Nel foglio: Estensioni → Apps Script. Incolla tutto questo file,
-      metti l'identificativo in FOGLIO e salva.
-   4. Distribuisci → Nuova distribuzione → Applicazione web.
-      Esegui come: me. Chi ha accesso: chiunque.
-      Copia l'indirizzo che finisce con /exec e mandalo a Elisa.
-   5. Elisa lo mette in index.html al posto di INDIRIZZO_DA_INCOLLARE
-      e apre la PR. Pubblica Ilias.
+   PERCHÉ È STATO RISCRITTO (6/11 sera)
+   La prima versione non combaciava con il modulo che è davvero sul
+   sito: cercava campi con altri nomi e, soprattutto, NON salvava la
+   spunta «mandatemi novità per e-mail». Cioè non salvava proprio la
+   cosa per cui il foglio esiste. Adesso i nomi sono quelli della
+   pagina e le colonne sono nove.
 
    ------------------------------------------------------------
-   IL PEZZO DA METTERE NELLA PAGINA (lo fa Elisa, non va qui dentro)
+   IL FOGLIO È GIÀ CREATO
+   «al pass! — Contatti dal sito», nel Drive di info@alpass.it.
+   Identificativo già messo qui sotto in FOGLIO. Pagina «Contatti».
+   Colonne: data e ora · nome · locale · e-mail · telefono ·
+   messaggio · consenso privacy · novità per e-mail · pagina.
 
-   <script>
-   (function(){
-     var MODULO = 'INDIRIZZO_DA_INCOLLARE';   // .../exec
-     var f = document.getElementById('modulo-contatto');
-     if (!f) return;
-     f.addEventListener('submit', function (ev) {
-       ev.preventDefault();
-       var dati = new FormData(f);
-       dati.append('origine', location.pathname);
-       fetch(MODULO, { method: 'POST', mode: 'no-cors', body: dati });
-       f.innerHTML = '<p class="grazie">Grazie. Ti rispondo io, entro un giorno lavorativo. — Ilias</p>';
-     });
-   })();
-   </script>
-
-   Il modulo deve avere: id="modulo-contatto", i campi con name="nome",
-   "locale", "email", "telefono", "messaggio", la casella del consenso
-   con name="consenso", e un campo nascosto name="lasciami-vuoto" che
-   le persone non vedono (serve a scartare i programmi automatici).
-
-   Con mode no-cors la risposta non si può leggere: il ringraziamento
-   si mostra subito. Se il foglio non risponde, la riga si perde, quindi
-   Elisa controlla il foglio ogni lunedì finché non è provato.
+   L'ELENCO E-MAIL è la colonna «novità per e-mail»: si filtra su
+   «sì» e si esportano le e-mail. Chi ha scritto senza quella spunta
+   NON va nell'elenco: ha dato il consenso solo per essere
+   richiamato su quella richiesta.
 
    ------------------------------------------------------------
-   PRIVACY. I contatti finiscono in un Foglio Google del titolare
-   dell'account di al pass!. Va scritto nell'informativa (pratica
-   LEG-2026-010, Giorgia): quali dati, perché, dove stanno, per quanto
-   tempo, e come si chiede la cancellazione.
+   COSA MANCA ANCORA (lo fa Ilias, cinque minuti, una volta sola)
+   1. Apri il foglio → Estensioni → Apps Script.
+   2. Cancella quello che c'è e incolla tutto questo file.
+   3. Distribuisci → Nuova distribuzione → tipo: Applicazione web.
+      Esegui come: me (info@alpass.it).
+      Chi ha accesso: CHIUNQUE.
+   4. Google chiede di autorizzare: Avanzate → Vai a «Contatti dal
+      sito» (non sicuro) → Consenti. È uno script tuo, non di terzi.
+   5. Copia l'indirizzo che finisce con /exec e mandalo qui.
+
+   Poi la riga MODULO_URL in index.html smette di essere vuota, la
+   PR si aggiorna e pubblichi tu.
+
+   ------------------------------------------------------------
+   PRIVACY. I contatti stanno in un Foglio Google dell'account di
+   al pass!. Va scritto nell'informativa (pratica LEG-2026-010,
+   Giorgia): quali dati, perché, dove stanno, per quanto tempo, e
+   come si chiede la cancellazione. Le due spunte sono due consensi
+   distinti e restano distinti anche nel foglio.
    ============================================================ */
 
-const FOGLIO = 'IDENTIFICATIVO_DEL_FOGLIO';
-const PAGINA = 'Contatti dal sito';
+const FOGLIO = '1Dc8FKKLzqktoyVn0VaS7TwLkg7IfXDnIPuHJZQnS5MI';
+const PAGINA = 'Contatti';
 
 function doPost(e) {
   try {
     const d = (e && e.parameter) || {};
 
-    // campo esca: se è pieno, l'ha compilato un programma automatico
-    if (d['lasciami-vuoto']) {
+    // Campo esca: una persona non lo vede, un programma automatico lo riempie.
+    // La pagina lo scarta già da sola; questo serve a chi scrive dritto qui.
+    if (d.sito_web) {
       return risposta({ ok: true, saltato: true });
     }
 
-    const foglio = SpreadsheetApp.openById(FOGLIO).getSheetByName(PAGINA)
-                || SpreadsheetApp.openById(FOGLIO).getSheets()[0];
+    // Senza e-mail la riga non serve a niente.
+    if (!String(d.email || '').trim()) {
+      return risposta({ ok: false, errore: 'e-mail mancante' });
+    }
+
+    const cartella = SpreadsheetApp.openById(FOGLIO);
+    const foglio = cartella.getSheetByName(PAGINA) || cartella.getSheets()[0];
 
     foglio.appendRow([
       new Date(),
@@ -77,8 +77,9 @@ function doPost(e) {
       taglia(d.email),
       taglia(d.telefono),
       taglia(d.messaggio, 2000),
-      d.consenso ? 'sì' : 'no',
-      taglia(d.origine)
+      si(d.privacy),
+      si(d.novita),
+      taglia(d.pagina, 500)
     ]);
 
     return risposta({ ok: true });
@@ -89,15 +90,30 @@ function doPost(e) {
 }
 
 function doGet() {
-  return risposta({ ok: true, nota: 'Questo indirizzo accetta solo invii dal modulo.' });
+  return risposta({ ok: true, nota: 'Questo indirizzo accetta solo invii dal modulo del sito.' });
 }
 
 function taglia(v, max) {
-  return String(v == null ? '' : v).slice(0, max || 300);
+  let s = String(v == null ? '' : v).slice(0, max || 300);
+  // Fogli Google legge come formula tutto ciò che inizia con = + - @.
+  // Senza questa riga un telefono «+39…» diventa #ERROR!, e un
+  // messaggio che inizia con «=» verrebbe eseguito all'apertura del
+  // foglio. L'apostrofo forza il testo e non si vede nella cella.
+  if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+  return s;
 }
 
-function risposta(oggetto) {
-  return ContentService
-    .createTextOutput(JSON.stringify(oggetto))
-    .setMimeType(ContentService.MimeType.JSON);
+function si(v) {
+  const t = String(v == null ? '' : v).trim().toLowerCase();
+  return (t === 'si' || t === 'sì' || t === 'on' || t === 'true' || t === '1') ? 'sì' : 'no';
+}
+
+/* Prova senza passare dal sito: dall'editor scegli questa funzione
+   e premi Esegui. Deve comparire una riga «prova» nel foglio. */
+function prova() {
+  doPost({ parameter: {
+    nome: 'Prova', locale: 'Locale di prova', email: 'prova@alpass.it',
+    telefono: '', messaggio: 'riga di prova, si può cancellare',
+    privacy: 'si', novita: 'si', pagina: 'prova dall-editor'
+  }});
 }
