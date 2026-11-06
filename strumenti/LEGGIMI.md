@@ -13,6 +13,7 @@ Vive nel repository del sito (`ilyassfdail1-hash/alpass-sito`), quindi resta anc
 | `collaudo.js` | Dodici controlli su una pagina del sito, a 390 e a 1280 px: larghezza, immagini descritte, un solo h1, titolo e descrizione, link interni, richieste a domini esterni, errori JavaScript, contrasto della testata a ogni punto dello scorrimento, parole vietate, cognome fuori dalle pagine legali. | Elisa (Tech) | 6/11/2026 |
 | `ortografia.py` | Ortografia italiana del testo della pagina, come lo legge una persona, con il dizionario it_IT; più le regole di scrittura nostre (menù, e-mail, +39, lo spazio prima dell'euro, il marchio scritto giusto) e le parole che non vanno mai verso il pubblico. | Luca (parole), controlla Elisa | 6/11/2026 |
 | `dizionario/it_IT.aff`, `dizionario/it_IT.dic` | Dizionario italiano di LibreOffice. Non si tocca. | — | 6/11/2026 |
+| `modulo-contatti.gs` | Lo script del Foglio Google che riceve il modulo di contatto del sito e ci salva dentro i contatti, con il campo esca contro i programmi automatici. Dentro ci sono anche i cinque passi per montarlo e il pezzo da mettere nella pagina. | Elisa (Tech) | 6/11/2026 |
 | `dizionario/nostre.txt` | Le parole giuste che il dizionario non conosce (marchi, sigle, nomi propri). Una per riga. | Luca | 6/11/2026 |
 
 ## Come si usano
