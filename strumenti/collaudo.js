@@ -32,6 +32,11 @@ const PAROLE_VIETATE = [
 ];
 const PAGINE_LEGALI = ['privacy.html', 'cookie.html'];
 
+/* L'unico numero e l'unico indirizzo ufficiali.
+   Fonte: claude/contatti-ufficiali-alpass.md. Il 344 era personale. */
+const TELEFONO = '+393500663789';
+const POSTA = 'info@alpass.it';
+
 function pagineDaControllare() {
   const dati = process.argv.slice(2);
   if (dati.length) return dati;
@@ -163,7 +168,12 @@ function pagineDaControllare() {
         // cognome fuori dalle pagine legali
         const cognome = /Fdail/i.test(document.documentElement.innerHTML);
 
-        return { over, sporgenti, immaginiMute, svgMuti, h1, titolo, descr, interni: [...new Set(interni)], scoperti: scoperti.slice(0, 4), quantiScoperti: scoperti.length, peggiore, trovate, cognome };
+        // contatti: nel testo e nei link non deve comparire nessun recapito diverso
+        const numeriVisti = [...new Set((document.body.innerText.match(/(?:\+39[\s.]?)?\b3\d{2}[\s.]?\d{3}[\s.]?\d{3,4}\b/g) || []).map(x => x.replace(/[\s.]/g, '')))];
+        const telLink = [...document.querySelectorAll('a[href^="tel:"]')].map(a => a.getAttribute('href').replace(/[\s.-]/g, ''));
+        const postaLink = [...document.querySelectorAll('a[href^="mailto:"]')].map(a => a.getAttribute('href').slice(7).split('?')[0]);
+
+        return { numeriVisti, telLink, postaLink, over, sporgenti, immaginiMute, svgMuti, h1, titolo, descr, interni: [...new Set(interni)], scoperti: scoperti.slice(0, 4), quantiScoperti: scoperti.length, peggiore, trovate, cognome };
       }, PAROLE_VIETATE);
 
       const legale = PAGINE_LEGALI.includes(pagina);
@@ -181,7 +191,10 @@ function pagineDaControllare() {
         ['nessun errore JavaScript', erroriJs.length === 0, erroriJs.length ? erroriJs[0] : '0 errori'],
         ['testata leggibile a ogni scorrimento', d.quantiScoperti === 0, d.quantiScoperti ? `${d.quantiScoperti} punti sotto 4,5:1, a ${d.scoperti.join(', ')} px` : `contrasto peggiore ${d.peggiore ? d.peggiore.toFixed(1) : '—'}:1`],
         ['nessuna parola vietata', d.trovate.length === 0, d.trovate.length ? d.trovate.join(', ') : `${PAROLE_VIETATE.length} parole cercate`],
-        ['cognome solo nelle pagine legali', legale ? true : !d.cognome, legale ? 'pagina legale: ammesso' : (d.cognome ? 'trovato "Fdail"' : 'non trovato')]
+        ['cognome solo nelle pagine legali', legale ? true : !d.cognome, legale ? 'pagina legale: ammesso' : (d.cognome ? 'trovato "Fdail"' : 'non trovato')],
+        ['un solo numero e un solo indirizzo, quelli ufficiali',
+          d.numeriVisti.every(n => n.endsWith(TELEFONO.slice(3))) && d.telLink.every(t => t === 'tel:' + TELEFONO) && d.postaLink.every(m => m === POSTA),
+          `${d.numeriVisti.length} numeri nel testo, ${d.telLink.length} link telefono, ${d.postaLink.length} indirizzi: ${[...d.numeriVisti, ...d.telLink, ...d.postaLink].join(' ') || 'nessuno'}`]
       ];
 
       esiti.push({ nome, controlli });
