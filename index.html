@@ -304,7 +304,7 @@ html.fermo .racconto{min-height:0}
 /* 7. LO CHEF */
 .chef{background:var(--carta);padding:120px 0}
 .chef-grid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:64px;align-items:center}
-.foto-chef{display:block;width:100%;max-width:320px;height:auto;border-radius:14px;background:#D9DDE3}
+
 .chef h2{font-size:clamp(52px,7.6vw,118px)}
 .chef h2 .w{display:inline-block;opacity:.15}
 .chef p{font-size:clamp(18px,1.6vw,21px);max-width:42ch;margin:28px 0 0;line-height:1.45}
@@ -312,7 +312,7 @@ html.fermo .racconto{min-height:0}
 .firma{margin-top:22px;font-family:var(--f-comanda);font-size:14px;color:var(--grigio)}
 .lingue{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .lingue span{font:700 13px/1 var(--f-comanda);border:2px solid var(--inchiostro);padding:8px 10px;border-radius:999px}
-@media (max-width:860px){.chef-grid{grid-template-columns:1fr;gap:30px}.foto-chef{max-width:260px}}
+@media (max-width:860px){.chef-grid{grid-template-columns:1fr;gap:30px}}
 
 /* 8. REGOLE */
 .regole{background:var(--inchiostro);color:#fff;padding:110px 0}
@@ -439,8 +439,8 @@ footer .logo{width:92px;color:#fff;display:block}
 .hero4{position:relative;min-height:100svh;background:radial-gradient(1200px 700px at 72% 18%,#3a52b8 0%,#2B3F95 22%,#0B1A6B 52%,#060A22 100%);color:#fff;overflow:hidden;display:flex;flex-direction:column}
 .hero4::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1.2px);background-size:22px 22px;mask-image:linear-gradient(180deg,#000 0%,transparent 85%);-webkit-mask-image:linear-gradient(180deg,#000 0%,transparent 85%);pointer-events:none}
 .hero4 .riga-su{position:relative;z-index:2;margin-top:calc(84px + env(safe-area-inset-top,0px));font-family:var(--f-comanda);font-size:13px;letter-spacing:.1em;display:flex;justify-content:space-between;gap:16px;opacity:.85}
-.hero4 .hero-grid{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:24px;align-items:center;padding-top:12px;padding-bottom:84px}
-.hero4 .wm{color:#fff;max-width:760px}
+.hero4 .hero-grid{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr);gap:24px;align-items:center;padding-top:12px;padding-bottom:84px}
+.hero4 .wm{color:#fff;max-width:880px}
 .hero4 .wm svg{display:block;width:100%;height:auto;overflow:visible}
 .hero4 .slogan{margin:28px 0 0;font-weight:800;font-variation-settings:"opsz" 96,"wdth" 75;font-size:clamp(34px,4.4vw,64px);line-height:.95;letter-spacing:-.01em}
 .hero4 .slogan em{font-style:normal;color:var(--arancio)}
@@ -448,21 +448,22 @@ footer .logo{width:92px;color:#fff;display:block}
 .hero4 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .palco{position:relative;justify-self:center;width:min(100%,440px);aspect-ratio:400/560}
 .printer{position:absolute;left:8%;right:8%;top:0;height:23%;border-radius:22px 22px 14px 14px;background:linear-gradient(180deg,#2a2d35,#121318 70%);box-shadow:inset 0 2px 0 rgba(255,255,255,.12),0 30px 60px -20px rgba(0,0,0,.8);z-index:3}
-.printer::before{content:"al pass! · comande";position:absolute;left:22px;top:20px;font:700 12px/1 var(--f-comanda);letter-spacing:.12em;color:rgba(255,255,255,.55);text-transform:uppercase}
+.printer::before{content:"al pass! · comande";position:absolute;left:22px;top:20px;font:700 12px/1 var(--f-comanda);letter-spacing:.08em;color:rgba(255,255,255,.55);text-transform:none}
 .printer .led{position:absolute;right:24px;top:18px;width:10px;height:10px;border-radius:50%;background:#3ddc84;box-shadow:0 0 12px #3ddc84}
 .printer .fessura{position:absolute;left:10%;right:10%;bottom:16px;height:8px;border-radius:4px;background:#000;box-shadow:inset 0 2px 3px rgba(0,0,0,.9)}
 .esce{position:absolute;left:0;right:0;top:calc(23% - 22px);bottom:0;overflow:hidden;z-index:2}
-.esce .tic{position:absolute;left:50%;top:7%;width:86%;transform:translateX(-50%)}
-.palco .fumetto{position:absolute;z-index:4;right:-24%;top:64%;max-width:190px;background:#fff;color:var(--inchiostro);border-radius:18px 18px 18px 4px;padding:14px 16px;font-size:16px;line-height:1.3;box-shadow:0 18px 40px -14px rgba(0,0,0,.6)}
+.esce .tic{position:absolute;left:40%;top:0;width:70%;transform:translateX(-50%)}
+.printer{left:4%!important;right:24%!important}
+.palco .fumetto{position:absolute;z-index:4;right:0;top:60%;max-width:42%;background:#fff;color:var(--inchiostro);border-radius:18px 18px 18px 4px;padding:14px 16px;font-size:16px;line-height:1.3;box-shadow:0 18px 40px -14px rgba(0,0,0,.6)}
 .palco .fumetto b{color:var(--rosso)}
-.hero4 .scendi{position:absolute;z-index:2;left:var(--gutter);bottom:24px}
+.hero4 .scendi{position:absolute;z-index:2;left:max(var(--gutter),calc((100vw - 1240px)/2 + 16px));bottom:24px}
 @media (max-width:900px){
   .hero4 .hero-grid{grid-template-columns:1fr;gap:0;padding-bottom:72px;align-content:start}
   .hero4 .hero-testo{display:contents}
   .hero4 .wm{order:0;margin-top:8px}.palco{order:1}.hero4 .slogan{order:2}.hero4 .sotto{order:3}.hero4 .cta{order:4}
-  .palco{width:min(50vw,210px);margin:14px 0 0 2%;justify-self:start}
-  .palco .fumetto{right:auto;left:calc(100% - 18px);top:40%;width:max-content;max-width:min(150px,calc(100vw - 50vw - 34px));font-size:13px;padding:10px 12px}
-  .printer::before{font-size:9px;left:14px;top:14px}.printer .led{right:14px;top:12px;width:8px;height:8px}
+  .palco{width:min(64vw,270px);margin:14px 0 0 0;justify-self:start}
+  .palco .fumetto{right:auto;left:68%;top:42%;width:max-content;max-width:min(150px,calc(36vw + 10px));font-size:13px;padding:10px 12px}
+  .printer::before{content:"al pass!";font-size:10px;left:14px;top:14px}.printer .led{right:14px;top:12px;width:8px;height:8px}
   .hero4 .slogan{margin-top:10px}
   .hero4 .riga-su span:last-child{display:none}
 }
@@ -470,14 +471,17 @@ footer .logo{width:92px;color:#fff;display:block}
 
 /* --- le quattro comande --- */
 .metodo{background:var(--inchiostro);color:#fff;overflow:hidden;position:relative}
-.metodo .testa{padding-top:14vh}
+.metodo .testa{padding-top:11vh}
 .metodo h2{font-size:clamp(44px,7vw,112px)}
 .metodo .testa p{max-width:44ch;font-size:clamp(18px,1.5vw,21px);color:rgba(255,255,255,.75);margin:24px 0 0}
-.binario{display:flex;gap:28px;padding:56px var(--gutter-r) 14vh var(--gutter);width:max-content}
-.carta-c{position:relative;width:min(78vw,520px);min-height:min(68vh,600px);border-radius:28px;padding:34px 34px 30px;display:flex;flex-direction:column;overflow:hidden;flex:none}
+.binario{display:flex;gap:28px;padding:48px max(var(--gutter-r),calc((100vw - 1240px)/2 + 16px)) 12vh max(var(--gutter),calc((100vw - 1240px)/2 + 16px));width:max-content}
+.carta-c{position:relative;width:min(78vw,560px);height:clamp(380px,calc(100svh - 340px),560px);border-radius:28px;padding:34px 34px 30px;display:flex;flex-direction:column;overflow:hidden;flex:none}
 .carta-c .n{font-family:var(--f-numero);font-weight:900;font-size:64px;line-height:1;opacity:.9}
 .carta-c h3{margin:18px 0 0;font-weight:800;font-variation-settings:"opsz" 96,"wdth" 75;font-size:clamp(44px,4.6vw,72px);line-height:.9;letter-spacing:-.01em}
-.carta-c p{margin:16px 0 0;font-size:18px;line-height:1.4;max-width:30ch}
+.carta-c p{margin:auto 0 0;font-size:clamp(17px,1.35vw,20px);line-height:1.4;max-width:34ch}
+.carta-c .dato{margin-top:22px;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.carta-c .dato b{font-family:var(--f-numero);font-weight:900;font-size:clamp(52px,5.6vw,84px);line-height:1}
+.carta-c .dato span{font:700 15px/1.3 var(--f-comanda);max-width:20ch}
 .carta-c ul{margin:18px 0 0;padding:0;list-style:none;font-family:var(--f-comanda);font-size:15px;line-height:1.5;max-width:28ch}
 .carta-c li::before{content:"— "}
 .carta-c .tic{position:absolute;right:22px;top:20px;width:min(30%,150px)}
@@ -487,10 +491,11 @@ footer .logo{width:92px;color:#fff;display:block}
 .carta-c.c4{background:#fff;color:var(--inchiostro)}
 .carta-c.c4 .n,.carta-c.c3 .n{color:var(--rosso)}
 .carta-c.c2 .tic{filter:drop-shadow(0 0 0 #fff)}
-.carta-c::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:14px;background:linear-gradient(135deg,transparent 7px,var(--inchiostro) 7px) 0 0/14px 14px repeat-x,linear-gradient(225deg,transparent 7px,var(--inchiostro) 7px) 0 0/14px 14px repeat-x;opacity:1}
+.carta-c::after{content:"";position:absolute;left:28px;right:28px;bottom:-1px;height:14px;background:linear-gradient(135deg,transparent 7px,var(--inchiostro) 7px) 0 0/14px 14px repeat-x,linear-gradient(225deg,transparent 7px,var(--inchiostro) 7px) 0 0/14px 14px repeat-x;opacity:1}
 .fermo .binario,.metodo.verticale .binario{width:auto;flex-direction:column;align-items:stretch}
-.fermo .carta-c,.metodo.verticale .carta-c{width:auto}
-@media (max-width:760px){.binario{flex-direction:column;width:auto}.carta-c{width:auto;min-height:0}.carta-c .tic{width:96px;top:16px;right:16px}}
+.fermo .carta-c,.metodo.verticale .carta-c{width:auto;height:auto;min-height:420px}
+@media (min-width:761px){.fermo .binario{display:grid;grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.binario{flex-direction:column;width:auto}.carta-c{width:auto;height:auto;min-height:0}.carta-c p{margin-top:18px}.carta-c .tic{width:96px;top:16px;right:16px}}
 
 /* --- lo chef, senza foto: Tic al pass --- */
 .chef4{background:var(--blu);color:#fff;padding:16vh 0;position:relative;overflow:hidden}
@@ -498,7 +503,7 @@ footer .logo{width:92px;color:#fff;display:block}
 .chef4 h2{font-size:clamp(48px,7.4vw,118px)}
 .chef4 h2 .w{display:inline-block;opacity:.18}
 .chef4 p{font-size:clamp(19px,1.6vw,23px);line-height:1.4;max-width:36ch;margin:24px 0 0}
-.chef4 .oggi{color:var(--arancio);font-weight:700}
+.chef4 .oggi{color:#fff;font-weight:700}
 .chef4 .firma{margin-top:30px;font-family:var(--f-comanda);font-size:15px;letter-spacing:.06em;color:#fff;opacity:.9}
 .chef4 .lingue{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .chef4 .lingue span{border:1.5px solid rgba(255,255,255,.5);border-radius:999px;padding:6px 12px;font:700 13px/1 var(--f-comanda)}
@@ -507,7 +512,7 @@ footer .logo{width:92px;color:#fff;display:block}
 .bancone .piano{position:absolute;left:0;right:0;bottom:6%;height:12%;border-radius:10px;background:linear-gradient(180deg,#d9dde3,#9aa1ad);box-shadow:0 24px 50px -18px rgba(0,0,0,.6)}
 .bancone .piano::after{content:"PASS";position:absolute;right:16px;top:50%;transform:translateY(-50%);font:700 13px/1 var(--f-comanda);letter-spacing:.3em;color:#555b66}
 .bancone .lampada{position:absolute;left:12%;right:12%;top:0;height:10%;border-radius:8px;background:#15171d}
-.bancone .lampada::after{content:"";position:absolute;left:4%;right:4%;top:100%;height:420%;background:linear-gradient(180deg,rgba(247,147,26,.38),rgba(247,147,26,0));clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);pointer-events:none}
+.bancone .lampada::after{content:"";position:absolute;left:4%;right:4%;top:100%;height:420%;background:linear-gradient(180deg,rgba(255,255,255,.26),rgba(255,255,255,0));clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);pointer-events:none}
 .bancone .nota{position:absolute;left:0;bottom:-2%;font:700 13px/1.35 var(--f-comanda);color:rgba(255,255,255,.8);max-width:30ch}
 @media (max-width:900px){.chef4 .chef-grid{grid-template-columns:1fr;gap:28px}.bancone{max-width:300px}}
 
@@ -522,8 +527,18 @@ footer .logo{width:92px;color:#fff;display:block}
 .tic-guida .fumetto{pointer-events:none;background:#fff;color:var(--inchiostro);border:2px solid var(--inchiostro);border-radius:16px 16px 4px 16px;padding:10px 13px;font-size:14px;line-height:1.3;max-width:220px;margin-bottom:46px;box-shadow:0 10px 30px -12px rgba(0,0,0,.4);transition:opacity .3s,transform .3s;transform-origin:100% 100%}
 .tic-guida .fumetto.via{opacity:0;transform:scale(.85)}
 .tic-guida.nascosto{opacity:0;transform:translateY(30px)}
-@media (max-width:760px){.tic-guida .tic{width:58px}.tic-guida .fumetto{font-size:13px;max-width:180px;margin-bottom:34px}}
+@media (max-width:760px){.tic-guida{flex-direction:column;align-items:flex-end;gap:4px}.tic-guida .tic{width:50px}.tic-guida .fumetto{font-size:13px;max-width:58vw;margin:0;border-radius:14px 14px 4px 14px}}
 @media (prefers-reduced-motion:reduce){.tic *{animation:none!important}}
+
+/* Tic sugli sfondi scuri: i tratti diventano chiari */
+.tic-chiaro .t-tr{stroke:#F4F5F7}
+.tic-chiaro .t-sc{fill:#F4F5F7}
+.hero4 .tic,.chef4 .tic,.carta-c.c1 .tic,.metodo .tic,.tic-guida.scuro .tic{--x:1}
+.hero4 .tic .t-tr,.chef4 .tic .t-tr,.carta-c.c1 .tic .t-tr,.tic-guida.scuro .tic .t-tr{stroke:#F4F5F7}
+.hero4 .tic .t-sc,.chef4 .tic .t-sc,.carta-c.c1 .tic .t-sc,.tic-guida.scuro .tic .t-sc{fill:#F4F5F7}
+.hero4 .tic .t-tr[fill="#fff"],.chef4 .tic .t-tr[fill="#fff"],.carta-c.c1 .tic .t-tr[fill="#fff"],.tic-guida.scuro .tic .t-tr[fill="#fff"]{stroke:#0E0F12;stroke-width:3}
+.hero4 > .wrap{width:100%}
+.metodo.fermo-griglia .binario{display:grid;grid-template-columns:1fr 1fr;width:auto}
 </style>
 </head>
 <body>
@@ -554,7 +569,7 @@ footer .logo{width:92px;color:#fff;display:block}
       <div class="palco" aria-hidden="true">
         <div class="printer"><i class="led"></i><i class="fessura"></i></div>
         <div class="esce"><div data-tic="saluta"></div></div>
-        <p class="fumetto">Ciao! Sono <b>Tic</b>, la comanda che esce dalla cucina di al pass!</p>
+        <p class="fumetto">Ciao! Sono <b>Tic</b>, la comanda che esce dalla cucina di al&nbsp;pass!</p>
       </div>
     </div>
     <span class="scendi"><i></i>Scorri: si entra in cucina</span>
@@ -571,14 +586,14 @@ footer .logo{width:92px;color:#fff;display:block}
 
   <section class="metodo" id="metodo" aria-labelledby="t-met">
     <div class="wrap testa">
-      <h2 class="big" id="t-met">Quattro comande. Un solo servizio.</h2>
-      <p>Dal telefono di chi ti cerca fino alla cassa. Le prepariamo in quest'ordine, come in cucina.</p>
+      <h2 class="big" id="t-met">Tre comande e uno chef.</h2>
+      <p>Dal telefono di chi ti cerca fino alla cassa. Scegli la comanda che ti serve: il listino è più sotto.</p>
     </div>
     <div class="binario">
-      <article class="carta-c c1"><span class="n">01</span><h3>Ti trovano.</h3><p>Su Google il tuo locale esiste davvero.</p><ul><li>Scheda Google rifatta, foto nuove</li><li>Orari giusti, menù dal telefono</li><li>Ogni recensione con una risposta</li></ul><div data-tic="indica"></div></article>
-      <article class="carta-c c2"><span class="n">02</span><h3>Ti scelgono.</h3><p>Adesso devono avere voglia di venire.</p><ul><li>Instagram e Facebook, post e video</li><li>Storie ogni settimana</li><li>Messaggi con risposta entro un giorno lavorativo</li></ul><div data-tic="telefono"></div></article>
-      <article class="carta-c c3"><span class="n">03</span><h3>Prenotano.</h3><p>Il telefono che squilla, le prenotazioni contate.</p><ul><li>Prenotazioni su WhatsApp, anche in pieno servizio</li><li>Sala e tavoli nel telefono</li><li>Chiamate e prenotazioni contate</li></ul><div data-tic="vassoio"></div></article>
-      <article class="carta-c c4"><span class="n">04</span><h3>Tornano i conti.</h3><p>Il lavoro dello chef: quello che un'agenzia non ti può fare.</p><ul><li>Il costo vero di ogni piatto</li><li>Il prezzo giusto in carta</li><li>Luce e gas per ogni coperto</li></ul><div data-tic="evviva"></div></article>
+      <article class="carta-c c1"><span class="n">01</span><h3>Farsi trovare.</h3><div class="dato"><b>4</b><span>novità al mese sulla tua scheda Google</span></div><p>Scheda rifatta, sito con il pulsante per prenotare, menù dal telefono fino a 3 lingue.</p><div data-tic="indica"></div></article>
+      <article class="carta-c c2"><span class="n">02</span><h3>Farsi scegliere.</h3><div class="dato"><b>8+4</b><span>post e video al mese su Instagram e Facebook</span></div><p>Due storie a settimana. Ai messaggi rispondiamo entro un giorno lavorativo.</p><div data-tic="telefono"></div></article>
+      <article class="carta-c c3"><span class="n">03</span><h3>Farsi prenotare.</h3><div class="dato"><b>1</b><span>servizio di foto e video dal vivo ogni 3 mesi</span></div><p>Pubblicità sempre attiva su Google o su Instagram e Facebook. Chiamate e prenotazioni contate.</p><div data-tic="vassoio"></div></article>
+      <article class="carta-c c4"><span class="n">+</span><h3>Chef di fiducia.</h3><div class="dato"><b>½</b><span>giornata al mese nel tuo locale</span></div><p>Il costo vero di ogni piatto e il prezzo giusto. Quanto ti costano luce e gas per ogni coperto.</p><div data-tic="evviva"></div></article>
     </div>
   </section>
 
@@ -748,7 +763,7 @@ footer .logo{width:92px;color:#fff;display:block}
     <div class="wrap chef-grid">
       <div class="bancone" aria-hidden="true"><i class="lampada"></i><div data-tic="evviva"></div><i class="piano"></i></div>
       <div>
-        <h2 class="big parole" id="t-chef">Diciassette anni al pass.</h2>
+        <h2 class="big parole" id="t-chef">Diciassette anni al&nbsp;pass.</h2>
         <p>Ho cominciato a quattordici anni dietro un bancone. Sono diventato chef in ristoranti e hotel importanti, in Italia e in Francia.</p>
         <p class="oggi">Oggi controllo quello che esce dal tuo locale: nel piatto e sul telefono dei tuoi clienti.</p>
         <div class="firma">Ilias · chef e fondatore</div>
@@ -773,7 +788,7 @@ footer .logo{width:92px;color:#fff;display:block}
   <section class="fine" id="fine" aria-labelledby="t-fine">
     <div class="wrap">
       <div class="tic-fine" data-tic="vassoio" aria-hidden="true"></div>
-      <h2 class="big" id="t-fine">Chiama al pass!</h2>
+      <h2 class="big" id="t-fine">Chiama al&nbsp;pass!</h2>
       <p>Lasciaci il nome del tuo locale e la serata che vuoi piena. Ti risponde lo chef, per e-mail, entro un giorno lavorativo.</p>
       <form class="modulo" id="modulo" novalidate>
         <label><span>Il tuo nome</span><input name="nome" autocomplete="name" required></label>
@@ -827,7 +842,7 @@ footer .logo{width:92px;color:#fff;display:block}
 
   /* titoli che si accendono parola per parola */
   document.querySelectorAll('.parole').forEach(h=>{
-    h.innerHTML=h.textContent.trim().split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' ');
+    h.innerHTML=h.textContent.trim().split(/ +/).map(w=>`<span class="w">${w}</span>`).join(' ');
   });
 
   /* sala: 15 tavoli */
@@ -916,7 +931,7 @@ footer .logo{width:92px;color:#fff;display:block}
 
   /* testata scura dopo l'apertura */
   const testata=document.getElementById('testata');
-  function testa(){testata.classList.toggle('solid',scrollY>innerHeight*0.9||location.hash==='#marchio');}
+  function testa(){testata.classList.toggle('solid',scrollY>16||location.hash==='#marchio');}
   addEventListener('scroll',testa,{passive:true});
 
   /* viste */
@@ -982,8 +997,8 @@ footer .logo{width:92px;color:#fff;display:block}
 <script>
 /* Tic, la comanda di al pass!: la mascotte disegnata in SVG, con le sue pose */
 window.ticSVG=function(posa){
-  const S='stroke="#0E0F12" stroke-width="7" stroke-linecap="round" fill="none"';
-  const mano=(x,y)=>`<circle cx="${x}" cy="${y}" r="10" fill="#fff" stroke="#0E0F12" stroke-width="5"/>`;
+  const S='stroke="#0E0F12" class="t-tr" stroke-width="7" stroke-linecap="round" fill="none"';
+  const mano=(x,y)=>`<circle class="t-tr" cx="${x}" cy="${y}" r="10" fill="#fff" stroke="#0E0F12" stroke-width="5"/>`;
   const giuS=`<path ${S} d="M58 150 Q36 162 34 186"/>${mano(34,190)}`;
   const giuD=`<path ${S} d="M162 150 Q184 162 186 186"/>${mano(186,190)}`;
   const suS=`<path ${S} d="M58 150 Q34 136 30 110"/>${mano(30,104)}`;
@@ -997,10 +1012,10 @@ window.ticSVG=function(posa){
   }[posa]||[giuS,suD];
   return `<svg viewBox="-24 -4 268 304" aria-hidden="true" focusable="false"><g class="t-ombra"><ellipse cx="110" cy="288" rx="54" ry="7" fill="#000" opacity=".18"/></g><g class="t-corpo">
 <path ${S} d="M88 240 L86 270"/><path ${S} d="M132 240 L134 270"/>
-<path fill="#0E0F12" d="M70 274 q0 -10 16 -10 h6 q7 0 7 10 z"/><path fill="#0E0F12" d="M150 274 q0 -10 -16 -10 h-6 q-7 0 -7 10 z"/>
+<path class="t-sc" fill="#0E0F12" d="M70 274 q0 -10 16 -10 h6 q7 0 7 10 z"/><path class="t-sc" fill="#0E0F12" d="M150 274 q0 -10 -16 -10 h-6 q-7 0 -7 10 z"/>
 <g class="t-bs">${pose[0]}</g><g class="t-bd">${pose[1]}</g>
-<path fill="#E4252B" stroke="#0E0F12" stroke-width="5" stroke-linejoin="round" d="M58 78 q0 -14 14 -14 h76 q14 0 14 14 V226 l-6.5 16 l-6.5 -16 l-6.5 16 l-6.5 -16 l-6.5 16 l-6.5 -16 l-6.5 16 l-6.5 -16 l-6.5 16 l-6.5 -16 l-6.5 16 l-6.5 -16 l-6.5 16 l-6.5 -16 l-6.5 16 l-6.5 -16 z"/>
-<path fill="#fff" stroke="#0E0F12" stroke-width="5" stroke-linejoin="round" d="M80 70 v-16 q-18 -4 -14 -22 q5 -16 22 -10 q6 -16 22 -16 q16 0 22 16 q17 -6 22 10 q4 18 -14 22 v16 z"/><path stroke="#0E0F12" stroke-width="4" d="M81 59 h58"/>
+<path class="t-tr" fill="#E4252B" stroke="#0E0F12" stroke-width="5" stroke-linejoin="round" d="M58 78 q0 -14 14 -14 h76 q14 0 14 14 V226 l-6.5 16 l-6.5 -16 l-6.5 16 l-6.5 -16 l-6.5 16 l-6.5 -16 l-6.5 16 l-6.5 -16 l-6.5 16 l-6.5 -16 l-6.5 16 l-6.5 -16 l-6.5 16 l-6.5 -16 l-6.5 16 l-6.5 -16 z"/>
+<path class="t-tr" fill="#fff" stroke="#0E0F12" stroke-width="5" stroke-linejoin="round" d="M80 70 v-16 q-18 -4 -14 -22 q5 -16 22 -10 q6 -16 22 -16 q16 0 22 16 q17 -6 22 10 q4 18 -14 22 v16 z"/><path stroke="#0E0F12" stroke-width="4" d="M81 59 h58"/>
 <g class="t-occhi"><ellipse cx="92" cy="110" rx="12" ry="14" fill="#fff"/><ellipse cx="128" cy="110" rx="12" ry="14" fill="#fff"/><g class="t-pupille"><circle cx="94" cy="113" r="6.5" fill="#0E0F12"/><circle cx="130" cy="113" r="6.5" fill="#0E0F12"/><circle cx="96" cy="110" r="2.2" fill="#fff"/><circle cx="132" cy="110" r="2.2" fill="#fff"/></g></g>
 <ellipse cx="77" cy="132" rx="7" ry="4" fill="#fff" opacity=".35"/><ellipse cx="143" cy="132" rx="7" ry="4" fill="#fff" opacity=".35"/>
 <path d="M98 131 q12 15 24 0 z" fill="#0E0F12"/><path d="M104 138 q6 4 12 0 q-6 -3 -12 0z" fill="#ff8a8e"/>
@@ -1017,29 +1032,34 @@ document.querySelectorAll('[data-tic]').forEach(el=>{el.classList.add('tic','pos
   /* Tic che accompagna: una frase per ogni parte del sito */
   const guida=document.getElementById('tic-guida'), ticG=guida.querySelector('.tic'), fum=guida.querySelector('.fumetto');
   const frasi=[
-    ['.promessa','Prima i conti, poi la sala piena.'],
-    ['#metodo','Quattro comande, in quest\'ordine.'],
+    ['.promessa','Sala piena e conti giusti. Tutte e due.'],
     ['#sera','Ti porto in un venerdì sera. Scorri!'],
     ['#prima-dopo','Trascina la linea rossa.'],
     ['#app','Le prenotazioni le porto io.'],
     ['.future','In cucina bolle altro…'],
     ['#domande','Sei domande. Ci metti un minuto.'],
     ['#listino','Prezzi scritti. Niente sorprese.'],
-    ['#chef','Dietro di me c\'è uno chef vero.'],
     ['.regole','Queste non si cambiano mai.']
   ];
   let timer, frase='';
-  function dici(t){if(!t)return;frase=t;fum.textContent=t;fum.classList.remove('via');clearTimeout(timer);timer=setTimeout(()=>fum.classList.add('via'),innerWidth<761?2600:4200);}
+  function dici(t,tocco){if(!t)return;if(innerWidth<761&&!tocco){frase=t;return;}frase=t;fum.textContent=t;fum.classList.remove('via');clearTimeout(timer);timer=setTimeout(()=>fum.classList.add('via'),innerWidth<761?2600:4200);}
   function salta(){ticG.classList.remove('salta');void ticG.offsetWidth;ticG.classList.add('salta');}
   const extra=['Comanda! Tavolo 7, pieno.','Sì, chef!','Io porto, lo chef cucina.','Il venerdì è il mio giorno.'];let k=0;
-  ticG.addEventListener('click',()=>{salta();dici(extra[k++%extra.length]);});
+  ticG.addEventListener('click',()=>{salta();dici(extra[k++%extra.length],true);});
   const hero=document.getElementById('apertura'), fine=document.getElementById('fine');
-  let fuoriHero=false, inFine=false;
-  function mostra(){guida.classList.toggle('vivo',fuoriHero&&!inFine);}
+  let fuoriHero=false, inFine=false, inScena=0, scorre=false, ferma;
+  const tel=()=>innerWidth<761;
+  function mostra(){guida.classList.toggle('vivo',fuoriHero&&!inFine&&!inScena&&!(tel()&&scorre));}
+  addEventListener('scroll',()=>{if(!tel())return;scorre=true;fum.classList.add('via');mostra();clearTimeout(ferma);ferma=setTimeout(()=>{scorre=false;mostra();},450);},{passive:true});
+  const scene=[document.getElementById('metodo'),document.getElementById('chef')];
+  const so=new IntersectionObserver(es=>{es.forEach(e=>{e.target._vis=e.isIntersecting;});inScena=scene.filter(s=>s._vis).length;mostra();},{rootMargin:'-20% 0px -20% 0px'});
+  scene.forEach(s=>so.observe(s));
+  const scure=['.promessa','.pd','.future','.regole','.nastro'];
   new IntersectionObserver(e=>{fuoriHero=!e[0].isIntersecting;mostra();if(fuoriHero&&!frase)dici(frasi[0][1]);},{threshold:.15}).observe(hero);
   new IntersectionObserver(e=>{inFine=e[0].isIntersecting;mostra();},{threshold:.2}).observe(fine);
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const f=frasi.find(x=>e.target.matches(x[0]));if(f&&f[1]!==frase){dici(f[1]);salta();}}}),{rootMargin:'-45% 0px -45% 0px'});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){guida.classList.toggle('scuro',scure.some(s=>e.target.matches(s)));const f=frasi.find(x=>e.target.matches(x[0]));if(f&&f[1]!==frase){dici(f[1]);salta();}}}),{rootMargin:'-45% 0px -45% 0px'});
   frasi.forEach(([s])=>{const el=document.querySelector(s);el&&io.observe(el);});
+  document.querySelectorAll('.nastro').forEach(el=>io.observe(el));
 
   if(!mosso||!G||!ST)return;
 
@@ -1057,12 +1077,11 @@ document.querySelectorAll('[data-tic]').forEach(el=>{el.classList.add('tic','pos
   if(lt) lt.addEventListener('pointerenter',()=>G.fromTo(pezzi('.top .logo'),{x:SSD},{x:0,duration:.8,ease:'power3.out',overwrite:true}));
   G.timeline({delay:1.1})
     .from('.hero4 .slogan,.hero4 .sotto,.hero4 .cta',{y:30,opacity:0,stagger:.12,duration:.8,ease:'power3.out'},0)
-    .fromTo('.esce .tic',{yPercent:-112},{yPercent:-6,duration:1.8,ease:'steps(16)'},.2)
-    .set('.esce',{overflow:'visible'})
-    .to('.esce .tic',{yPercent:0,duration:.6,ease:'bounce.out'})
+    .fromTo('.esce .tic',{yPercent:-104},{yPercent:-4,duration:1.8,ease:'steps(16)'},.2)
+    .to('.esce .tic',{yPercent:0,duration:.35,ease:'power2.out'})
     .from('.palco .fumetto',{scale:.6,opacity:0,transformOrigin:'100% 100%',duration:.5,ease:'back.out(2)'},'+=.1');
   G.to('.palco',{yPercent:-12,ease:'none',scrollTrigger:{trigger:'.hero4',start:'top top',end:'bottom top',scrub:true}});
-  G.to('.hero4 .hero-testo,.hero4 .scendi',{yPercent:-18,opacity:0,ease:'none',scrollTrigger:{trigger:'.hero4',start:'top top',end:'bottom top',scrub:true}});
+  G.to('.hero4 .wm,.hero4 .slogan,.hero4 .sotto,.hero4 .cta,.hero4 .scendi',{y:-120,opacity:0,ease:'none',scrollTrigger:{trigger:'.hero4',start:'top top',end:'bottom top',scrub:true}});
 
   /* le quattro comande: scorrono di lato, come sul pass */
   ST.matchMedia({
