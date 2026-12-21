@@ -475,7 +475,7 @@ footer .logo{width:92px;color:#fff;display:block}
 .metodo h2{font-size:clamp(44px,7vw,112px)}
 .metodo .testa p{max-width:44ch;font-size:clamp(18px,1.5vw,21px);color:rgba(255,255,255,.75);margin:24px 0 0}
 .binario{display:flex;gap:28px;padding:48px max(var(--gutter-r),calc((100vw - 1240px)/2 + 16px)) 12vh max(var(--gutter),calc((100vw - 1240px)/2 + 16px));width:max-content}
-.carta-c{position:relative;width:min(78vw,560px);height:clamp(380px,calc(100svh - 340px),560px);border-radius:28px;padding:34px 34px 30px;display:flex;flex-direction:column;overflow:hidden;flex:none}
+.carta-c{position:relative;border-radius:28px 28px 0 0!important;width:min(78vw,560px);height:clamp(380px,calc(100svh - 340px),560px);border-radius:28px;padding:34px 34px 30px;display:flex;flex-direction:column;overflow:hidden;flex:none}
 .carta-c .n{font-family:var(--f-numero);font-weight:900;font-size:64px;line-height:1;opacity:.9}
 .carta-c h3{margin:18px 0 0;font-weight:800;font-variation-settings:"opsz" 96,"wdth" 75;font-size:clamp(44px,4.6vw,72px);line-height:.9;letter-spacing:-.01em}
 .carta-c p{margin:auto 0 0;font-size:clamp(17px,1.35vw,20px);line-height:1.4;max-width:34ch}
@@ -491,7 +491,7 @@ footer .logo{width:92px;color:#fff;display:block}
 .carta-c.c4{background:#fff;color:var(--inchiostro)}
 .carta-c.c4 .n,.carta-c.c3 .n{color:var(--rosso)}
 .carta-c.c2 .tic{filter:drop-shadow(0 0 0 #fff)}
-.carta-c::after{content:"";position:absolute;left:28px;right:28px;bottom:-1px;height:14px;background:linear-gradient(135deg,transparent 7px,var(--inchiostro) 7px) 0 0/14px 14px repeat-x,linear-gradient(225deg,transparent 7px,var(--inchiostro) 7px) 0 0/14px 14px repeat-x;opacity:1}
+.carta-c::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:14px;background:linear-gradient(135deg,transparent 7px,var(--inchiostro) 7px) 0 0/14px 14px repeat-x,linear-gradient(225deg,transparent 7px,var(--inchiostro) 7px) 0 0/14px 14px repeat-x;opacity:1}
 .fermo .binario,.metodo.verticale .binario{width:auto;flex-direction:column;align-items:stretch}
 .fermo .carta-c,.metodo.verticale .carta-c{width:auto;height:auto;min-height:420px}
 @media (min-width:761px){.fermo .binario{display:grid;grid-template-columns:1fr 1fr}}
@@ -539,6 +539,10 @@ footer .logo{width:92px;color:#fff;display:block}
 .hero4 .tic .t-tr[fill="#fff"],.chef4 .tic .t-tr[fill="#fff"],.carta-c.c1 .tic .t-tr[fill="#fff"],.tic-guida.scuro .tic .t-tr[fill="#fff"]{stroke:#0E0F12;stroke-width:3}
 .hero4 > .wrap{width:100%}
 .metodo.fermo-griglia .binario{display:grid;grid-template-columns:1fr 1fr;width:auto}
+
+.fermo .carta-c p{margin-top:18px}
+.cursore:not(.vivo){opacity:0}
+@media (max-width:760px){.tic-guida{display:none}}
 </style>
 </head>
 <body>
@@ -884,7 +888,7 @@ footer .logo{width:92px;color:#fff;display:block}
     else if(!f&&!d)l.textContent='Il locale è in ordine. Adesso si sceglie la serata da riempire.';
     else if(f>=d)l.textContent='Si parte da fuori: Google, recensioni, prenotazioni. È lì che oggi perdi tavoli.';
     else l.textContent='Si parte da dentro: costo dei piatti, allergeni, tempi. Poi lo si racconta fuori.';
-    let t='Ciao Ilias, ho fatto le 6 domande. ';const r=D.map((q,i)=>i in risp?`${i+1}:${risp[i]?'sì':'no'}`:null).filter(Boolean).join(' ');
+    let t='Ciao Ilias, ho fatto le sei domande. ';const r=D.map((q,i)=>i in risp?`${i+1}:${risp[i]?'sì':'no'}`:null).filter(Boolean).join(' ');
     if(r)t+=`Risposte: ${r}. `;t+='Il mio locale è ';
     scontrinoTesto=t.replace(' Il mio locale è ','');}
 
@@ -893,7 +897,7 @@ footer .logo{width:92px;color:#fff;display:block}
   const MODULO_URL='';
   const mod=document.getElementById('modulo'), esito=document.getElementById('esito');
   document.getElementById('waRisultato').addEventListener('click',()=>{
-    if(scontrinoTesto){const m=mod.elements.messaggio; if(!m.value.includes('6 domande')) m.value=(m.value?m.value+'\n':'')+scontrinoTesto.replace('Ciao Ilias, ','');}
+    if(scontrinoTesto){const m=mod.elements.messaggio; if(!m.value.includes('sei domande')) m.value=(m.value?m.value+'\n':'')+scontrinoTesto.replace('Ciao Ilias, ho','Ho');}
   });
   mod.elements.privacy.addEventListener('change',e=>{if(e.target.checked)mod.querySelector('.obbligo').classList.remove('manca');});
   mod.addEventListener('submit',e=>{
@@ -905,7 +909,7 @@ footer .logo{width:92px;color:#fff;display:block}
     if(!ok){esito.textContent=!priv.checked&&[...mod.querySelectorAll('[aria-invalid="true"]')].length===1?'Manca solo la spunta su «Ho letto l\'informativa privacy».':'Manca qualcosa: controlla i campi segnati.';const f=mod.querySelector('[aria-invalid="true"]');f&&f.focus();return;}
     const d=Object.fromEntries(new FormData(mod));
     if(d.sito_web)return;
-    const corpo=`Nome: ${d.nome}\nLocale: ${d.locale}\nEmail: ${d.email}\nTelefono: ${d.telefono||'-'}\nNovità per email: ${d.novita?'sì':'no'}\n\n${d.messaggio||''}`;
+    const corpo=`Nome: ${d.nome}\nLocale: ${d.locale}\nE-mail: ${d.email}\nTelefono: ${d.telefono||'-'}\nNovità per e-mail: ${d.novita?'sì':'no'}\n\n${d.messaggio||''}`;
     const viaEmail=()=>{location.href='mailto:info@alpass.it?subject='+encodeURIComponent('Richiesta dal sito: '+d.locale)+'&body='+encodeURIComponent(corpo);
       esito.textContent='Si è aperta la tua e-mail con la richiesta già scritta: premi Invia.';};
     if(!MODULO_URL){viaEmail();return;}
@@ -1032,7 +1036,7 @@ document.querySelectorAll('[data-tic]').forEach(el=>{el.classList.add('tic','pos
   /* Tic che accompagna: una frase per ogni parte del sito */
   const guida=document.getElementById('tic-guida'), ticG=guida.querySelector('.tic'), fum=guida.querySelector('.fumetto');
   const frasi=[
-    ['.promessa','Sala piena e conti giusti. Tutte e due.'],
+    ['.promessa','Sala piena e conti giusti. Tutti e due.'],
     ['#sera','Ti porto in un venerdì sera. Scorri!'],
     ['#prima-dopo','Trascina la linea rossa.'],
     ['#app','Le prenotazioni le porto io.'],
@@ -1042,7 +1046,7 @@ document.querySelectorAll('[data-tic]').forEach(el=>{el.classList.add('tic','pos
     ['.regole','Queste non si cambiano mai.']
   ];
   let timer, frase='';
-  function dici(t,tocco){if(!t)return;if(innerWidth<761&&!tocco){frase=t;return;}frase=t;fum.textContent=t;fum.classList.remove('via');clearTimeout(timer);timer=setTimeout(()=>fum.classList.add('via'),innerWidth<761?2600:4200);}
+  function dici(t,tocco){if(!t)return;if(innerWidth<761&&!tocco){frase=t;return;}frase=t;fum.textContent=t;fum.classList.remove('via');clearTimeout(timer);timer=setTimeout(()=>fum.classList.add('via'),3200);}
   function salta(){ticG.classList.remove('salta');void ticG.offsetWidth;ticG.classList.add('salta');}
   const extra=['Comanda! Tavolo 7, pieno.','Sì, chef!','Io porto, lo chef cucina.','Il venerdì è il mio giorno.'];let k=0;
   ticG.addEventListener('click',()=>{salta();dici(extra[k++%extra.length],true);});
@@ -1081,7 +1085,7 @@ document.querySelectorAll('[data-tic]').forEach(el=>{el.classList.add('tic','pos
     .to('.esce .tic',{yPercent:0,duration:.35,ease:'power2.out'})
     .from('.palco .fumetto',{scale:.6,opacity:0,transformOrigin:'100% 100%',duration:.5,ease:'back.out(2)'},'+=.1');
   G.to('.palco',{yPercent:-12,ease:'none',scrollTrigger:{trigger:'.hero4',start:'top top',end:'bottom top',scrub:true}});
-  G.to('.hero4 .wm,.hero4 .slogan,.hero4 .sotto,.hero4 .cta,.hero4 .scendi',{y:-120,opacity:0,ease:'none',scrollTrigger:{trigger:'.hero4',start:'top top',end:'bottom top',scrub:true}});
+  if(innerWidth>900)G.fromTo('.hero4 .hero-testo,.hero4 .scendi',{y:0,opacity:1},{y:-120,opacity:0,ease:'none',immediateRender:false,scrollTrigger:{trigger:'.hero4',start:'top top',end:'bottom top',scrub:true}});
 
   /* le quattro comande: scorrono di lato, come sul pass */
   ST.matchMedia({
@@ -1099,7 +1103,8 @@ document.querySelectorAll('[data-tic]').forEach(el=>{el.classList.add('tic','pos
   /* lo chef: Tic arriva al pass */
   G.from('.bancone .tic',{y:80,opacity:0,duration:.9,ease:'back.out(1.6)',scrollTrigger:{trigger:'.bancone',start:'top 75%'}});
   G.from('.tic-fine',{y:60,rotate:8,opacity:0,duration:.8,ease:'back.out(1.6)',scrollTrigger:{trigger:'.fine',start:'top 70%'}});
-  addEventListener('load',()=>ST.refresh());
+  ST.sort();ST.refresh();
+  addEventListener('load',()=>{ST.sort();ST.refresh();});
 })();
 </script>
 </body>

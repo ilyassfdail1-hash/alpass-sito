@@ -49,3 +49,5 @@ artt
 lett
 cookie
 like
+comande
+social
