@@ -858,7 +858,7 @@ footer .logo{width:92px;color:#fff;display:block}
       if(!testoV)return;
       const m=document.getElementById('modulo').elements.messaggio;
       const resto=m.value.split('\n').filter(r=>!r.startsWith('Voto del locale fatto sul sito:')).join('\n').trim();
-      m.value=testoV+'\n'+resto;
+      m.value=testoV+(resto?'\n'+resto:'');
       m.style.height='auto'; m.style.height=(m.scrollHeight+4)+'px';
     });
     votoV();
