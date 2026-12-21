@@ -84,10 +84,6 @@ html.lenis,html.lenis body{height:auto}
 .hero .sott svg{position:absolute;left:-2%;bottom:-.14em;width:104%;height:.24em;overflow:visible}
 .hero .sotto{font-size:clamp(19px,1.8vw,24px);line-height:1.38;max-width:38ch;margin:34px 0 36px}
 .hero .azioni{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.wa-link{color:#fff;font-size:17px;text-underline-offset:4px}
-.wa-b{display:inline-flex;align-items:center;gap:10px;color:#fff;border:2px solid #fff;border-radius:999px;padding:15px 22px;font:800 19px/1 var(--f-titolo);font-variation-settings:"wdth" 85;text-decoration:none;min-height:56px}
-.wa-b svg{width:22px;height:22px}
-.wa-b:hover{background:#fff;color:var(--blu)}
 .hero .chi{display:flex;align-items:center;gap:14px;margin-top:44px;font-size:17px;line-height:1.3}
 
 .hero .chi b{display:block;font-size:19px}
@@ -216,7 +212,7 @@ html.lenis,html.lenis body{height:auto}
 .s{font-style:normal;color:#F2B01E;letter-spacing:1px;font-size:12px;line-height:1}.s em{font-style:normal;color:#D5D8DE}
 .prima .stelle{color:#5f6470}
 .recs{display:flex;flex-direction:column;gap:4px;min-height:0;overflow:hidden}
-.rec.vuota{border-top:1px dashed #e6e8ec;color:#b4b8c0;font-family:var(--f-comanda);font-size:11px;padding-top:8px}
+.rec.vuota{border-top:1px dashed #e6e8ec;color:#6b717c;font-family:var(--f-comanda);font-size:11px;padding-top:8px}
 .bottoni .wa{background:#25D366!important;color:#fff!important;display:inline-flex;align-items:center;gap:6px}.bottoni .wa svg{width:14px;height:14px}
 .dati h4{margin:0;font-size:20px;font-variation-settings:"wdth" 75;line-height:1}
 .dati .tipo{color:#5f6470;font-size:13px;background:none;padding:0;border-radius:0}
@@ -224,7 +220,7 @@ html.lenis,html.lenis body{height:auto}
 .pallino{width:9px;height:9px;border-radius:50%;flex:none}
 .bottoni{display:flex;gap:8px;flex-wrap:wrap}
 .bottoni span{border-radius:999px;padding:8px 12px;font-size:11.5px;font-weight:700}
-.prima .bottoni span{background:#eceef1;color:#9aa0aa}
+.prima .bottoni span{background:#eceef1;color:#5f6470}
 .dopo .bottoni span{background:var(--blu);color:#fff}
 .dopo .bottoni span+span{background:#E8EBFB;color:var(--blu)}
 .rec{border-top:1px solid #e6e8ec;padding-top:4px;font-size:11px;line-height:1.28}
@@ -379,6 +375,7 @@ html.lenis,html.lenis body{height:auto}
 .modulo label i{font-style:normal;opacity:.75}
 .modulo .largo{grid-column:1/-1}
 .modulo input:not([type=checkbox]),.modulo textarea{font:500 17px/1.3 var(--f-titolo);color:var(--inchiostro);background:#fff;border:2px solid transparent;border-radius:10px;padding:12px 16px;width:100%}
+#campoV{scroll-margin-top:30vh}
 .modulo input:focus,.modulo textarea:focus{outline:none;border-color:var(--rosso)}
 .modulo [aria-invalid="true"]{border-color:#FFB4B4!important}
 .modulo .spunta{flex-direction:row;align-items:flex-start;gap:10px;font-size:13px}
@@ -581,7 +578,6 @@ footer .logo{width:92px;color:#fff;display:block}
         <p class="sotto">Marketing e consulenza per ristoranti, trattorie, pizzerie e bar. Ti facciamo trovare su Google, rispondiamo alle recensioni, ti facciamo prenotare. E ti diciamo quanto ti rende ogni piatto.</p>
         <div class="cta azioni">
         <a class="campanello-b" href="#voto"><svg viewBox="2560 268 312 183" aria-hidden="true"><g transform="scale(1,-1) translate(0,-447)"><path fill="currentColor" d="M2567,0 L2865,0 L2865,33 L2567,33 Z M2609,33 A107,107 0 0,0 2823,33 Z M2696,138 L2736,138 L2736,171 L2696,171 Z"/></g></svg>Che voto ha il tuo locale?</a>
-        <a class="wa-link" href="https://wa.me/393500663789" target="_blank" rel="noopener">oppure scrivici su WhatsApp</a>
       </div>
         <div class="chi"><b>Ci pensa Ilias, chef.</b>Prezzi scritti, da 190&nbsp;€ al mese.</div>
       </div>
@@ -607,8 +603,8 @@ footer .logo{width:92px;color:#fff;display:block}
         <p class="giudizio" id="giuV">Rispondi alle domande.</p>
         <p class="vuoto" id="vuotoV">Qui escono le tre cose da sistemare per prime.</p>
         <ol id="treV" hidden></ol>
-        <a class="campanello-b" id="waV" href="https://wa.me/393500663789" target="_blank" rel="noopener"><svg viewBox="2560 268 312 183" aria-hidden="true"><g transform="scale(1,-1) translate(0,-447)"><path fill="currentColor" d="M2567,0 L2865,0 L2865,33 L2567,33 Z M2609,33 A107,107 0 0,0 2823,33 Z M2696,138 L2736,138 L2736,171 L2696,171 Z"/></g></svg>Mandami il controllo completo</a>
-        <p class="piccolo">Si apre WhatsApp con il tuo voto già scritto. Ti rispondiamo entro 24 ore, gratis.</p>
+        <a class="campanello-b" id="vaiV" href="#fine"><svg viewBox="2560 268 312 183" aria-hidden="true"><g transform="scale(1,-1) translate(0,-447)"><path fill="currentColor" d="M2567,0 L2865,0 L2865,33 L2567,33 Z M2609,33 A107,107 0 0,0 2823,33 Z M2696,138 L2736,138 L2736,171 L2696,171 Z"/></g></svg>Controlla il mio locale</a>
+        <p class="piccolo" id="notaV">Ti porta in fondo alla pagina, alla richiesta. Il controllo è gratis.</p>
         <p class="fonte">Perché contano: il 60 % di chi mangia fuori sceglie il locale da Google Search o Maps (Owner / Uberall).</p>
       </aside>
     </div>
@@ -763,7 +759,7 @@ footer .logo{width:92px;color:#fff;display:block}
         <label><span>Il tuo locale</span><input name="locale" autocomplete="organization" required></label>
         <label><span>E-mail</span><input name="email" type="email" autocomplete="email" required></label>
         <label><span>Telefono <i>(facoltativo)</i></span><input name="telefono" type="tel" autocomplete="tel"></label>
-        <label class="largo"><span>La serata che vuoi piena, o quello che ti serve</span><textarea name="messaggio" rows="3"></textarea></label>
+        <label class="largo" id="campoV"><span>La serata che vuoi piena, o quello che ti serve</span><textarea name="messaggio" rows="3"></textarea></label>
         <label class="spunta largo obbligo"><input type="checkbox" name="privacy" required><span>Ho letto l'<a href="privacy.html">informativa privacy</a>: ricontattatemi per questa richiesta.</span></label>
         <label class="spunta largo"><input type="checkbox" name="novita" value="si"><span>Facoltativo: mandatemi ogni tanto consigli e novità da al pass! per e-mail. Posso disiscrivermi quando voglio.</span></label>
         <input class="trappola" name="sito_web" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -851,11 +847,20 @@ footer .logo{width:92px;color:#fff;display:block}
       else g.textContent='Chi ti cerca dal telefono oggi sceglie un altro locale.';
       if(mancano.length){tre.hidden=false;vu.hidden=true;tre.innerHTML=mancano.slice(0,3).map(t=>`<li>${t}</li>`).join('');}
       else{tre.hidden=true;vu.hidden=false;vu.textContent=n?'Per ora nessun no.':'Qui escono le tre cose da sistemare per prime.';}
-      let t=`Ciao Ilias, ho fatto il voto del locale sul sito: ${n?v:'?'} su 100 (${n} risposte su ${VD.length}).`;
-      if(mancano.length) t+=` Da sistemare: ${mancano.slice(0,3).join('; ')}.`;
-      t+=' Il mio locale è: ';
-      document.getElementById('waV').href='https://wa.me/393500663789?text='+encodeURIComponent(t);
+      testoV=!n?'':n<VD.length?`Voto del locale fatto sul sito: ${n} risposte su ${VD.length}, ${si} sì.`:`Voto del locale fatto sul sito: ${v} su 100.`;
+      if(n&&mancano.length) testoV+=` Da sistemare: ${mancano.slice(0,3).join('; ')}.`;
+      document.getElementById('vaiV').setAttribute('href',n?'#campoV':'#fine');
+      document.getElementById('notaV').textContent=n?'Ti porta in fondo alla pagina: lì trovi il tuo voto già scritto e lasci il nome del locale. Il controllo è gratis.':'Ti porta in fondo alla pagina, alla richiesta. Il controllo è gratis.';
     }
+    /* il voto porta al controllo: entra nel messaggio senza cancellare quello che la persona ha già scritto */
+    let testoV='';
+    document.getElementById('vaiV').addEventListener('click',()=>{
+      if(!testoV)return;
+      const m=document.getElementById('modulo').elements.messaggio;
+      const resto=m.value.split('\n').filter(r=>!r.startsWith('Voto del locale fatto sul sito:')).join('\n').trim();
+      m.value=testoV+(resto?'\n'+resto:'');
+      m.style.height='auto'; m.style.height=(m.scrollHeight+4)+'px';
+    });
     votoV();
   }
 
@@ -919,7 +924,7 @@ footer .logo{width:92px;color:#fff;display:block}
     document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
       const id=a.getAttribute('href');if(id==='#marchio')return;
       if(location.hash==='#marchio'){return;}
-      const el=document.querySelector(id);if(!el)return;e.preventDefault();lenis.scrollTo(el,{offset:0,duration:1.4});}));
+      const el=document.querySelector(id);if(!el)return;e.preventDefault();lenis.scrollTo(el,{offset:id==='#campoV'?-Math.round(innerHeight*.3):0,duration:1.4});}));
   }
 
   /* le due s: la seconda arriva di corsa e passa davanti alla prima; il punto esclamativo la segue */
