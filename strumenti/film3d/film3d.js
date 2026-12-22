@@ -120,7 +120,7 @@ function mondo(nome) {
   /* tavoli */
   const tavoli = []; [[-15.4, -5.6], [-11, -5.6], [-6.4, -5.6], [-15.4, -0.6], [-11, -0.6], [-6.4, -0.6], [-15.4, 4.2], [-11, 4.2], [-6.4, 4.2]].forEach(([x, z], i) => { const t = tavolo(i); t.position.set(x, 0, z); cresce(t, 0.075 + i * 0.008, 'tutto'); tavoli.push(t); });
   /* insegna con il nome del locale */
-  const ig = new Group(); ig.position.set(-9.4, 7.95, -8.8); const ib = new Mucchio(); ib.metti(box(13.2, 2.7, 0.4), 0xffffff, [0, 0, 0]); [-5, 5].forEach(x => ib.metti(box(0.25, 0.9, 0.25), 0xffffff, [x, -1.3, 0])); ig.add(ib.mesh(MAT.creta2)); const im = new Mesh(new PlaneGeometry(12.8, 2.4), new MeshBasicMaterial({ map: insegna(nome) })); im.position.z = 0.21; ig.add(im); cresce(ig, 0.15, 'tutto');
+  const ig = new Group(); ig.position.set(-9.4, 7.95, -8.8); const ib = new Mucchio(); ib.metti(box(13.2, 2.7, 0.4), 0xffffff, [0, 0, 0]); [-5, 5].forEach(x => ib.metti(box(0.25, 0.9, 0.25), 0xffffff, [x, -1.3, 0])); ig.add(ib.mesh(MAT.creta2)); const im = new Mesh(new PlaneGeometry(12.8, 2.4), new MeshBasicMaterial({ map: insegna(nome) })); im.position.z = 0.25; ig.add(im); cresce(ig, 0.15, 'tutto');
   w.userData = { su, tavoli, dis, dadi, pasta, im, nuovo: true }; return w;
 }
 
@@ -135,7 +135,7 @@ export function film(tela3, { nome = '', dpr, q, posto, lento } = {}) {
   seme = 11; MAT = { creta: new MeshStandardMaterial({ vertexColors: true, roughness: 0.62 }), creta2: new MeshStandardMaterial({ vertexColors: true, roughness: 0.4, side: DoubleSide }), lucida: new MeshPhysicalMaterial({ vertexColors: true, roughness: 0.35, clearcoat: 0.5 }), zoccolo: new MeshStandardMaterial({ color: 0x1d2d78, roughness: 0.6 }) };
   SFUMA = tela(8, 128, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#fff'); g.addColorStop(1, '#000'); x.fillStyle = g; x.fillRect(0, 0, w, h); });
   TONDO = tela(128, 128, x => { const g = x.createRadialGradient(64, 64, 4, 64, 64, 64); g.addColorStop(0, '#fff'); g.addColorStop(0.5, '#777'); g.addColorStop(1, '#000'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); });
-  const scena = new Scene(); scena.fog = new Fog(BLU, 80, 160); const cam = new PerspectiveCamera(26, 1, 0.1, 400); const sole = luci(scena, r);
+  const scena = new Scene(); scena.fog = new Fog(BLU, 80, 160); const cam = new PerspectiveCamera(26, 1, 0.5, 400); const sole = luci(scena, r);
   sole.position.set(-8, 24, 16); sole.target.position.set(-2.4, F, -1.5); scena.add(sole.target); Object.assign(sole.shadow.camera, { left: -19, right: 19, top: 15, bottom: -13, near: 4, far: 50 }); sole.shadow.camera.updateProjectionMatrix(); sole.shadow.mapSize.setScalar(stretto ? 2048 : 3072); sole.shadow.radius = 4;
   /* di sera: il sole cala, si accendono le lampade */
   const cielo = sole.userData.cielo, contro = sole.userData.controluce, GIORNO = new Color(0xfff6ec), NOTTE = new Color(0xa9b8ff), SU0 = new Color(0xffffff), SU1 = new Color(0x8ea2ff);
@@ -162,7 +162,7 @@ export function film(tela3, { nome = '', dpr, q, posto, lento } = {}) {
     A.x += st.x * 0.25; A.y -= st.y * 0.15; cam.position.copy(A); cam.lookAt(C);
     /* il soggetto lascia il posto al testo: a destra sul computer, in alto sul telefono */
     const via = liscio(0.03, 0.14, p), fine = liscio(0.82, 0.885, p), kx = mix(ex, s ? 0 : 0.19 * liscio(0.17, 0.26, p) * (1 - fine), via), ky = mix(ey, s ? mix(-0.17, -0.08, fine) * liscio(0.15, 0.24, p) : -0.1 * fine, via);
-    scena.fog.near = mix(80, 220, fine); scena.fog.far = mix(160, 440, fine);
+    cam.near = mix(0.5, 2.5, fine); scena.fog.near = mix(80, 220, fine); scena.fog.far = mix(160, 440, fine);
     cam.setViewOffset(W, H, -kx * W, -ky * H, W, H);
     /* Tic */
     tic.rotation.y = 0.12 + st.x * 0.3 * (1 - liscio(0.05, 0.12, p)) - 0.35 * liscio(0.15, 0.3, p) + 0.35 * liscio(0.84, 0.9, p);
@@ -186,7 +186,7 @@ export function film(tela3, { nome = '', dpr, q, posto, lento } = {}) {
     
     /* in sala la comanda resta davanti a chi guarda: e' lei che accompagna */
     const g = liscio(0.15, 0.22, p) * (1 - liscio(0.46, 0.53, p)); if (g > 0) { const th = Math.tan(cam.fov * PI / 360) * 5, os = s ? 0.3 : 0.36; A.set(((s ? 0.5 : 0.66) - 2 * kx) * th * cam.aspect, ((s ? 0.66 : 0.62) + 2 * ky) * th + Math.sin(t * 1.3) * 0.03, -5).applyQuaternion(cam.quaternion).add(cam.position); carta.position.lerp(A, g); carta.quaternion.slerp(cam.quaternion, g); carta.rotateZ(g * (-0.12 + Math.sin(t * 1.1) * 0.03 + (p - 0.33) * 0.8)); carta.rotateY(g * (-0.25 + (p - 0.3) * 1.6)); sc = mix(sc, os, g); carta.scale.setScalar(sc); }
-    const fi = liscio(0.92, 0.966, p); if (fi > 0) { const t2 = Math.tan(cam.fov * PI / 360) * 4.4 * 2; cam.getWorldDirection(B); B.multiplyScalar(4.4).add(cam.position); A.set(-kx * t2 * cam.aspect, ky * t2 + 0.95 * (1 + fi * 1.1) * sc, 0).applyQuaternion(cam.quaternion); B.add(A); carta.position.lerp(B, 1 - Math.pow(1 - fi, 3)); carta.quaternion.slerp(cam.quaternion, fi); carta.scale.multiplyScalar(1 + fi * 1.1); }
+    const fi = liscio(0.92, 0.966, p); if (fi > 0) { const D = Math.max(4.4, 4.95 / cam.aspect), t2 = Math.tan(cam.fov * PI / 360) * D * 2; /* D: sugli schermi stretti la comanda si ferma piu' lontano, cosi' il nome ci sta */ cam.getWorldDirection(B); B.multiplyScalar(D).add(cam.position); A.set(-kx * t2 * cam.aspect, ky * t2 + 0.95 * (1 + fi * 1.1) * sc, 0).applyQuaternion(cam.quaternion); B.add(A); carta.position.lerp(B, 1 - Math.pow(1 - fi, 3)); carta.quaternion.slerp(cam.quaternion, fi); carta.scale.multiplyScalar(1 + fi * 1.1); }
     r.render(scena, cam);
   }
   misura(); let id = 0, ultimo = 0, lenti = 0, fermi = 0;
