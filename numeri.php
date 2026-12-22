@@ -28,7 +28,7 @@ if ($aperto) {
     $t = (string) file_get_contents($file); $d = json_decode(substr($t, (int) strpos($t, "\n") + 1), true) ?: [];
     foreach ($d as $e => $per) foreach ($per as $da => $n) {
       $somma[$e] = ($somma[$e] ?? 0) + $n;
-      $gruppo = str_starts_with($e, 'guida-') ? 'guide' : $e;
+      $gruppo = strpos($e, 'guida-') === 0 ? 'guide' : $e;
       if (in_array($gruppo, ['visita', 'guide', 'voto-finito', 'modulo-inviato'], true)) $fonti[$da][$gruppo] = ($fonti[$da][$gruppo] ?? 0) + $n;
     }
   }

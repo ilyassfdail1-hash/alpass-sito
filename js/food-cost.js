@@ -4,7 +4,7 @@
   const esempio=[['Tagliatelle fresche',120,6,0],['Carne per il ragù',90,11,5],['Pomodoro',60,2.2,0],['Sedano, carota, cipolla',30,2,20],['Parmigiano',10,19,0],['Olio',8,9,0]];
   let n=0,usato=false;
   /* numeri scritti all'italiana: «1.000» è mille, «1.200,50» è milleduecento e mezzo, «12.50» resta dodici e mezzo */
-  const num=i=>{let t=String(i.value).replace(/^\D*[.,]\s+/,'').replace(/[^\d.,-]/g,'');if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');else if(/^[1-9]\d{0,2}(\.\d{3})+$/.test(t))t=t.replace(/\./g,'');return Math.max(0,parseFloat(t)||0);};
+  const num=i=>{let t=String(i.value).replace(/^\D*[.,]\s+|^\D*€\s*[.,]/,'').replace(/[^\d.,-]/g,'');if(t.includes(','))t=t.replace(/\./g,'').replace(',','.');else if(/^[1-9]\d{0,2}(\.\d{3})+$/.test(t))t=t.replace(/\./g,'');return Math.max(0,parseFloat(t)||0);};
   function aggiungi(v=['','','',0]){
     n++;const d=document.createElement('div');d.className='riga';
     d.innerHTML=`<label>Ingrediente<input id="i${n}n" autocomplete="off"></label><label>Grammi<input id="i${n}g" inputmode="decimal"></label><label>€ al kg<input id="i${n}p" inputmode="decimal"></label><label>Scarto %<input id="i${n}s" inputmode="decimal"></label><button class="togli" type="button">×</button><span class="costo num"></span>`;

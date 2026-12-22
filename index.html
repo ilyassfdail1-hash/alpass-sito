@@ -454,7 +454,7 @@ footer{background:var(--inchiostro);color:#fff;padding:34px 0 calc(34px + env(sa
       .catch(()=>{viaEmail();}).finally(()=>{btn.disabled=false;});
   });
   mod.addEventListener('input',()=>conta('modulo-iniziato'));
-  document.querySelectorAll('[data-copia]').forEach(b=>b.addEventListener('click',()=>{if(navigator.clipboard)navigator.clipboard.writeText(b.dataset.copia).then(()=>{b.textContent='Copiato';},()=>{});}));
+  document.querySelectorAll('[data-copia]').forEach(b=>b.addEventListener('click',()=>{const no=()=>{b.textContent='Seleziona il numero e copialo';};if(!navigator.clipboard)no();else navigator.clipboard.writeText(b.dataset.copia).then(()=>{b.textContent='Copiato';},no);}));
 })();
 </script>
 </body>
