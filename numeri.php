@@ -75,7 +75,10 @@ uasort($fonti, fn($a, $b) => ($b['visita'] ?? 0) <=> ($a['visita'] ?? 0));
 foreach ($fonti as $da => $x) echo '<tr><td>' . ($nomi[$da] ?? 'Altro') . '</td><td>' . $num($x['visita'] ?? 0) . '</td><td>' . $num($x['voto-finito'] ?? 0) . '</td><td>' . $num($x['modulo-inviato'] ?? 0) . '</td></tr>';
 ?></table>
 <h2>Fin dove leggono</h2>
-<ul><?php foreach (['visto-prima-dopo' => 'Prima e dopo', 'visto-controllo' => 'Il voto', 'visto-conto' => 'Il conto del posto vuoto', 'visto-listino' => 'Il listino', 'visto-chef' => 'Lo chef', 'visto-fine' => 'Il modulo'] as $e => $n) riga($n, $v($e), $visite, $su100($v($e))); ?></ul>
+<ul><?php foreach (['visto-prima-dopo' => 'Prima e dopo', 'visto-controllo' => 'Il voto', 'visto-conto' => 'Il conto del posto vuoto', 'visto-listino' => 'Il listino', 'visto-chef' => 'Lo chef', 'visto-guide' => 'Le guide', 'visto-fine' => 'Il modulo'] as $e => $n) riga($n, $v($e), $visite, $su100($v($e))); ?></ul>
+<h2>Le guide</h2>
+<ul><?php $g = ['guida-food-cost' => 'Calcolo del food cost', 'guida-scheda' => 'Scheda Google', 'guida-recensioni' => 'Rispondere alle recensioni']; $alto = max(1, ...array_map($v, array_keys($g)));
+foreach ($g as $e => $n) riga($n, $v($e), $alto, $e === 'guida-food-cost' ? $num($v('calcolo')) . ' hanno provato il calcolo' : 'aperture'); ?></ul>
 <h2>Altri contatti</h2>
 <ul><?php riga('Ha toccato il numero di telefono', $v('telefono'), $visite, $su100($v('telefono'))); riga('Ha toccato WhatsApp', $v('whatsapp'), $visite, $su100($v('whatsapp'))); riga('Ha toccato l’e-mail', $v('email'), $visite, $su100($v('email'))); ?></ul>
 <p>Si conta dal <?= implode('/', array_reverse(explode('-', (string) $primo))) ?>. Nessun nome, nessun indirizzo: solo somme.</p>

@@ -1,4 +1,4 @@
 User-agent: *
 Disallow: /stampa/
 
-Sitemap: https://alpass.it/sitemap.xml
+Sitemap: https://www.alpass.it/sitemap.xml
