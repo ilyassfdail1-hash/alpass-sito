@@ -27,7 +27,7 @@ function corpo(mat) {
 }
 
 /* la comanda di carta che Tic tiene in mano, con il nome del locale */
-function disegnaComanda(nome) {
+export function disegnaComanda(nome) {
   const c = document.createElement('canvas'); c.width = 720; c.height = 1080;
   const x = c.getContext('2d'); if ('fontStretch' in x) x.fontStretch = 'extra-condensed';
   const F = '"Courier Prime","Courier New",monospace';
@@ -51,7 +51,7 @@ function disegnaComanda(nome) {
   const t = new CanvasTexture(c); t.colorSpace = SRGBColorSpace; t.anisotropy = 8; return t;
 }
 
-function foglio(nome) {
+export function foglio(nome) {
   const w = 1.72, h = 2.58, g = new PlaneGeometry(w, h, 12, 48), p = g.attributes.position;
   for (let i = 0; i < p.count; i++) {
     const y = p.getY(i), t = (h / 2 - y) / h;
@@ -127,10 +127,10 @@ export function creaTic(posa) {
 
 export function luci(scena, r) {
   const pm = new PMREMGenerator(r); scena.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture; scena.environmentIntensity = 0.42;
-  scena.add(new HemisphereLight(0xffffff, 0x8f9bd0, 0.75));
+  const e = new HemisphereLight(0xffffff, 0x8f9bd0, 0.75); scena.add(e);
   const k = new DirectionalLight(0xfff6ec, 1.75); k.position.set(-1.5, 8, 3.4); k.castShadow = true; k.shadow.mapSize.set(1536, 1536); k.shadow.radius = 9; k.shadow.blurSamples = 16;
-  Object.assign(k.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 18 }); k.shadow.bias = -0.0006; k.shadow.normalBias = 0.03; scena.add(k);
-  const c = new DirectionalLight(0xb9c8ff, 1.2); c.position.set(4, 2.5, -3); scena.add(c);
+  Object.assign(k.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 18 }); k.shadow.bias = -0.0006; k.shadow.normalBias = 0.03; scena.add(k); /*k*/
+  const c = new DirectionalLight(0xb9c8ff, 1.2); c.position.set(4, 2.5, -3); scena.add(c); k.userData = { cielo: e, controluce: c }; return k;
 }
 
 export function monta(tela, { posa = 'comanda', nome = '', fermo = false, dpr } = {}) {

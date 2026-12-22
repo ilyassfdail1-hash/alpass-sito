@@ -21,6 +21,7 @@ const path = require('path');
 const BASE = process.env.BASE || 'http://localhost:8099';
 const RADICE = process.cwd();
 const LARGHEZZE = [[390, 844], [1280, 900]];
+const SOLO = Number(process.env.LARGO) || 0; // LARGO=390 prova una sola larghezza: così se ne lanciano due insieme
 
 /* Parole che non devono MAI comparire in una pagina pubblica.
    Fonte: claude/commerciale/listino-maestro.md §1 e le regole di novembre.
@@ -51,6 +52,7 @@ function pagineDaControllare() {
 
   for (const pagina of pagine) {
     for (const [w, h] of LARGHEZZE) {
+      if (SOLO && w !== SOLO) continue;
       const nome = `${pagina} @${w}`;
       const esterne = [], falliteRete = [], erroriJs = [];
       const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
@@ -147,7 +149,9 @@ function pagineDaControllare() {
         if (top) {
           const inchiostro = rgb(getComputedStyle(top.querySelector('a, span, svg') || top).color) || [255, 255, 255];
           const max = document.body.scrollHeight - innerHeight;
-          for (let y = 0; y <= max; y += 40) {
+          // dentro il film la testata ha un fondo fisso: bastano pochi punti, ogni fotogramma 3D qui costa
+          const film = document.documentElement.classList.contains('film') ? document.getElementById('apertura').offsetHeight - innerHeight : 0;
+          for (let y = 0; y <= max; y += y < film ? 480 : 40) {
             window.scrollTo(0, y);
             await ferma(top);
             const r = top.getBoundingClientRect();

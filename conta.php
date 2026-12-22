@@ -6,7 +6,7 @@ declare(strict_types=1);
 http_response_code(204);
 header('Cache-Control: no-store');
 
-const EVENTI = ['visita', 'visto-prima-dopo', 'visto-app', 'app', 'bilancia', 'visto-controllo', 'visto-conto', 'visto-listino', 'visto-chef', 'visto-guide', 'visto-fine',
+const EVENTI = ['visita', 'film-meta', 'film-fine', 'visto-prima-dopo', 'visto-app', 'app', 'bilancia', 'visto-controllo', 'visto-conto', 'visto-listino', 'visto-chef', 'visto-guide', 'visto-fine',
   'nome', 'linea', 'voto-iniziato', 'voto-finito', 'conto', 'modulo-iniziato', 'modulo-inviato', 'telefono', 'whatsapp', 'email',
   'guida-food-cost', 'guida-scheda', 'guida-recensioni', 'calcolo'];
 const FONTI = ['diretto', 'instagram', 'facebook', 'google', 'whatsapp', 'volantino', 'biglietto', 'partner', 'email', 'altro', 'interno'];

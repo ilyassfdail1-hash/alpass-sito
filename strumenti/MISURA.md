@@ -7,8 +7,9 @@
 - Per sapere da dove arriva la gente, nei link si aggiunge la provenienza: `https://www.alpass.it/?da=instagram`. Vale anche per le guide, per esempio `https://www.alpass.it/calcolo-food-cost.html?da=partner`. Valori ammessi: instagram, facebook, google, whatsapp, volantino, biglietto, partner, email.
 - Il segnale parte solo su alpass.it e non parte se il browser chiede di non essere seguito.
 
-# Tic in tre dimensioni
+# Il film in tre dimensioni
 
-`strumenti/tic3d/tic3d.js` è il sorgente. Si costruisce con `npm i three@0.188 esbuild` e
-`npx esbuild tic3d.js --bundle --minify --format=esm --outfile=../../js/tic3d.min.js`.
+`strumenti/film3d/film3d.js` è il sorgente (Tic e la comanda stanno in `tic3d.js`, nella stessa cartella). Si costruisce con `npm i three@0.188 esbuild` e
+`npx esbuild film3d.js --bundle --minify --format=esm --outfile=../../js/film3d.min.js`.
+Il contatore segna «Metà del film» e «Fine del film» solo se chi guarda si ferma lì mezzo secondo: chi preme «Salta il film» non conta.
 Le immagini ferme in `img/` sono gli stessi disegni, per chi non ha il 3D.

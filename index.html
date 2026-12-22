@@ -57,7 +57,7 @@ section{position:relative;padding:clamp(84px,11vw,168px) 0;scroll-margin-top:0}
 .hero .wrap{position:relative;min-height:min(100svh,980px);display:flex;align-items:center;padding-block:104px 56px}
 .hero-t{position:relative;z-index:2;width:min(100%,640px)}.hero h1{font-size:clamp(52px,6.9vw,112px)}
 .scena{position:absolute;z-index:1;right:-3%;top:50%;width:min(57vw,820px);aspect-ratio:1;transform:translateY(-48%)}
-.scena img,.scena canvas{position:absolute;inset:0;width:100%;height:100%}.scena canvas{opacity:0}.scena.viva canvas{opacity:1}.scena.viva img{opacity:0}
+.scena img{position:absolute;inset:0;width:100%;height:100%}
 .nome-f{margin:38px 0 0;max-width:560px}.nome-f label{display:block;font-weight:700;font-size:19px;margin-bottom:10px}
 .nome-r{display:flex;gap:10px}.nome-r input{flex:1;min-width:0;height:60px;border:0;border-radius:12px;padding:0 18px;background:#fff;color:var(--inchiostro);font:600 20px/1 var(--ft)}
 .nome-r input::placeholder{color:#6b717c}.nome-r input:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:12px}
@@ -212,6 +212,22 @@ html:not(.js) .ore li{display:grid;grid-template-columns:1fr 300px;gap:40px;padd
 .passi li{display:flex;flex-direction:column}.passi>.wrap>.nota{margin:22px 0 0;font-size:16px;opacity:1;color:var(--grigio)}.esempio{margin-top:28px;background:#fff;padding:20px 20px 14px;font-family:var(--fc);font-size:16px;line-height:1.3;border-bottom:3px dashed var(--acciaio)}.passi .esempio p{margin:0 0 8px;font-weight:700}
 .esempio ul{list-style:none;margin:0;padding:0}.passi .esempio li{display:flex;flex-direction:row;justify-content:space-between;gap:14px;border-top:1px dotted var(--acciaio);padding:9px 0}.passi .esempio li>b{font-size:16px;white-space:nowrap}
 @media(min-width:900px){.passi ol>li>p{min-height:7.5em}}
+
+/* il film: la scena resta ferma sullo schermo e va avanti con lo scorrimento. Senza film (movimento ridotto, niente 3D) resta l'apertura normale */
+.palco{position:relative;overflow:hidden}#tela,.velo,.dida,.salta-f,.bianco{display:none}
+/* non del tutto opaca: con una testata opaca Chrome taglia in basso la tela 3D */.film .top{background:rgba(43,63,149,.996)}.film .bianco{display:block;position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.film .hero{height:680vh;overflow:visible}.film .palco{position:sticky;top:0;height:100vh;height:100lvh}.film #tela{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s}.film .viva #tela{opacity:1}.film .viva .scena img{opacity:0}
+.film .hero .wrap{height:100vh;height:100svh;min-height:0;transition:opacity .25s}.film .hero-via .wrap{opacity:0;visibility:hidden;transition:opacity .25s,visibility 0s .25s}
+.film .velo{display:block;position:absolute;inset:0;opacity:0;transition:opacity .4s;background:linear-gradient(90deg,rgba(27,41,110,.94) 8%,rgba(27,41,110,.78) 32%,rgba(27,41,110,0) 58%)}.film .velo.giu{background:linear-gradient(0deg,rgba(43,63,149,.96) 12%,rgba(43,63,149,0) 42%)}.film .velo.si{opacity:1}
+.film .dida{display:block;position:absolute;inset:0;pointer-events:none}.dida>div{position:absolute;left:max(48px,calc(50vw - 612px));top:50%;width:min(33vw,520px);translate:0 -50%;opacity:0;visibility:hidden;transform:translateY(34px);transition:opacity .3s,transform .5s cubic-bezier(.2,.8,.3,1),visibility 0s .3s}
+.dida>div.si{opacity:1;visibility:visible;transform:none;transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.3,1);pointer-events:auto}
+.dida h2{margin:0;font-size:clamp(44px,5.2vw,88px);line-height:.9;font-weight:800;font-variation-settings:"opsz" 96,"wdth" 75;letter-spacing:-.025em;text-wrap:balance;overflow-wrap:anywhere}.dida p{margin:20px 0 0;font-size:clamp(18px,1.5vw,22px);line-height:1.4;max-width:36ch}
+.dida .ultima{left:0;right:0;top:auto;bottom:6vh;width:auto;translate:none;text-align:center;padding:0 24px}.ultima h2{font-size:clamp(40px,4.6vw,76px)}.ultima .bott{margin-top:22px}
+.film .salta-f{display:block;position:absolute;right:max(24px,env(safe-area-inset-right,0px));bottom:22px;z-index:3;padding:10px 14px;border-radius:10px;background:rgba(27,41,110,.82);color:#fff;font-size:16px;text-underline-offset:4px}
+@media(max-width:899px){.film .hero{height:600vh}.film .hero .wrap{padding-block:80px 20px;justify-content:flex-start}.film .scena{flex:1 1 0;min-height:180px;width:100%;aspect-ratio:auto;max-width:none;margin:0}.film .scena img{object-fit:contain}.film .hero .lead{order:0;margin:8px 0 0;font-size:16px;max-width:none}.film .hero .lead .piu{display:none}.film .nome-f{padding-bottom:54px}
+.film .velo,.film .velo.giu{background:linear-gradient(0deg,rgba(27,41,110,.97) 32%,rgba(27,41,110,.72) 40%,rgba(27,41,110,0) 53%)}.dida>div{left:20px;right:20px;width:auto;top:auto;bottom:calc(100lvh - 100svh + 76px);translate:none}.dida h2{font-size:clamp(38px,11vw,60px)}.dida p{margin-top:12px;font-size:17px}.dida .ultima{bottom:calc(100lvh - 100svh + 84px);padding:0 20px}.film .salta-f{bottom:calc(100lvh - 100svh + 14px);right:12px}}
+@media(max-height:560px) and (min-width:900px){.dida h2{font-size:44px}}
+@media(max-width:899px) and (max-height:680px){.film .hero .wrap{padding-top:72px}.film .hero h1{font-size:clamp(34px,10.4vw,44px)}.film .scena{min-height:110px}.film .nome-f{padding-bottom:50px}.dida>div{bottom:calc(100lvh - 100svh + 62px)}.dida h2{font-size:36px}.dida p{font-size:16px;margin-top:8px}}
 </style>
 </head>
 <body>
@@ -222,17 +238,26 @@ html:not(.js) .ore li{display:grid;grid-template-columns:1fr 300px;gap:40px;padd
 </div></header>
 <main id="contenuto">
 
-<section class="hero" id="apertura" aria-labelledby="t-apertura"><div class="wrap">
+<section class="hero" id="apertura" aria-labelledby="t-apertura"><div class="palco"><canvas id="tela" aria-hidden="true"></canvas><div class="velo" id="velo" aria-hidden="true"></div><div class="wrap">
   <div class="hero-t">
     <h1 class="big" id="t-apertura">Ti facciamo scegliere. Poi facciamo tornare i&nbsp;conti.</h1>
-    <p class="lead">Marketing, conti dei piatti e un'app per il servizio. Per ristoranti, trattorie, pizzerie e bar. Guidati da uno chef.</p>
+    <p class="lead">Marketing, conti dei piatti e un'app per il servizio.<span class="piu"> Per ristoranti, trattorie, pizzerie e bar. Guidati da uno chef.</span></p>
     <form class="nome-f" id="nomeF" autocomplete="off">
       <label for="nomeL">Come si chiama il tuo locale?</label>
-      <div class="nome-r"><input id="nomeL" name="nomeLocale" maxlength="32" placeholder="Trattoria…" enterkeyhint="go"><button class="bott" type="submit">Manda<span>&nbsp;la comanda</span></button></div>
+      <div class="nome-r"><input id="nomeL" name="nomeLocale" maxlength="45" placeholder="Trattoria…" enterkeyhint="go"><button class="bott" type="submit">Manda<span>&nbsp;la comanda</span></button></div>
       <p class="sotto-n" id="nomeEsito" role="status">Scrivilo e guarda come ti vedono i clienti. Resta sul tuo schermo.</p>
     </form>
   </div>
-  <div class="scena" id="scena"><img src="img/tic-comanda.webp" width="1200" height="1200" alt="Tic, la mascotte di al pass!: una comanda rossa con il cappello da chef, con in mano la comanda del tuo locale" fetchpriority="high"><canvas id="tela" aria-hidden="true"></canvas></div>
+  <div class="scena" id="scena"><img src="img/tic-comanda.webp" width="1200" height="1200" alt="Tic, la mascotte di al pass!: una comanda rossa con il cappello da chef, con in mano la comanda del tuo locale" fetchpriority="high"></div>
+</div>
+  <div class="dida" id="dida">
+    <div><h2>La sala è pronta. Manca chi la&nbsp;trova.</h2><p>Chi cerca dove mangiare stasera guarda orari, foto, menù e recensioni. Noi lavoriamo lì, per farti trovare e scegliere.</p></div>
+    <div><h2>Poi si guarda nel&nbsp;piatto.</h2><p>Un esempio: la scheda dice 50 grammi di guanciale, ne escono 70. Quei 20 grammi di troppo, con 40 carbonare a settimana, costano 582&nbsp;€ l'anno.</p></div>
+    <div><h2>E il servizio sta nel&nbsp;telefono.</h2><p>Tavoli, grammi, temperature e conti: «Il locale» è l'app che abbiamo costruito per chi sta in cucina e in sala.</p></div>
+    <div class="ultima"><h2><span data-nome="Il tuo locale">Il tuo locale</span>, con tutto al suo&nbsp;posto.</h2><a class="bott" href="#controllo">Controlla il locale, gratis</a></div>
+  </div>
+  <div class="bianco" id="bianco" aria-hidden="true"></div>
+  <a class="salta-f" href="#prima-dopo">Salta il film</a>
 </div></section>
 
 <section class="pd" id="prima-dopo" aria-labelledby="t-pd"><div class="wrap due">
@@ -417,6 +442,9 @@ html:not(.js) .ore li{display:grid;grid-template-columns:1fr 300px;gap:40px;padd
 (function(){
   const $=i=>document.getElementById(i), ridotto=matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.documentElement.classList.add('js');if(!ridotto)document.documentElement.classList.add('mosso');
+  /* il film parte solo dove si può: niente movimento ridotto, niente risparmio dati, 3D disponibile */
+  let FILM=!ridotto&&innerHeight>=500&&innerWidth>=340&&!(navigator.connection&&navigator.connection.saveData)&&(()=>{try{const g=document.createElement('canvas').getContext('webgl2');if(!g)return false;const x=g.getExtension('WEBGL_lose_context');x&&x.loseContext();return true;}catch(e){return false;}})();
+  if(FILM){document.documentElement.classList.add('film');$('nomeEsito').textContent='Scrivilo, poi scorri: la comanda parte con il tuo nome. Resta sul tuo schermo.';}
 
   /* CONTATORE NOSTRO: solo numeri interi, niente cookie, niente identificativi. Vedi cookie.html e strumenti/MISURA.md */
   const VERO=/(^|\.)alpass\.it$/.test(location.hostname), no=navigator.globalPrivacyControl||navigator.doNotTrack==='1', fatti=new Set();
@@ -436,20 +464,25 @@ html:not(.js) .ore li{display:grid;grid-template-columns:1fr 300px;gap:40px;padd
 
   /* testata: si toglie quando si scende, torna quando si sale */
   const top=$('testata');let ult=0;
-  function testa(){const y=scrollY;top.classList.toggle('solid',y>$('apertura').offsetHeight-80);top.classList.toggle('via',y>ult&&y>300);if(Math.abs(y-ult)>6)ult=y;}
+  function testa(){const y=scrollY;top.classList.toggle('solid',y>$('apertura').offsetHeight-80);top.classList.toggle('via',y>ult&&y>(FILM?$('apertura').offsetHeight-innerHeight/2:300));if(Math.abs(y-ult)>6)ult=y;}
   addEventListener('scroll',testa,{passive:true});testa();
 
   /* 1. il nome del locale: da qui il sito diventa suo */
   let nome='',tic=null;const mod=$('modulo');
   function metti(n){nome=n;document.querySelectorAll('[data-nome]').forEach(e=>{e.textContent=n?(e.dataset.pre||'')+n:e.dataset.nome;});if(n&&!mod.elements.locale.dataset.mano)mod.elements.locale.value=n;}
   mod.elements.locale.addEventListener('input',e=>{e.target.dataset.mano='1';});
+  const prendi=n=>{metti(n);conta('nome');document.body.classList.add('suo');if(tic)tic.stampa(n);};
   $('nomeF').addEventListener('submit',e=>{e.preventDefault();const n=$('nomeL').value.replace(/\s+/g,' ').trim();if(!n){$('nomeEsito').textContent='Scrivi il nome del locale, poi manda la comanda.';$('nomeL').focus();return;}
-    metti(n);conta('nome');document.body.classList.add('suo');if(tic)tic.stampa(n);$('nomeL').blur();const p=$('nomeEsito');p.textContent='Comanda presa. ';const a=document.createElement('a');a.href='#prima-dopo';a.textContent='Guarda '+n+' dal telefono di un cliente';p.append(a);
+    prendi(n);$('nomeL').blur();const p=$('nomeEsito');p.textContent='Comanda presa. ';if(FILM){p.textContent+='Adesso scorri e seguila.';return;}const a=document.createElement('a');a.href='#prima-dopo';a.textContent='Guarda '+n+' dal telefono di un cliente';p.append(a);
     if(innerWidth<900)$('scena').scrollIntoView({behavior:ridotto?'auto':'smooth',block:'center'});});
 
-  /* Tic in 3D: arriva dopo, l'immagine ferma c'è già */
-  function carica(){Promise.all([import('./js/tic3d.min.js'),document.fonts.load('800 50px "Bricolage Grotesque"'),document.fonts.load('700 50px "Courier Prime"')]).then(([m])=>{tic=m.monta($('tela'),{posa:'comanda',nome,fermo:ridotto});if(tic)$('scena').classList.add('viva');}).catch(()=>{});}
-  if(document.readyState==='complete')carica();else addEventListener('load',carica);
+  /* il film: lo scorrimento decide il momento, le scritte entrano e escono da sole */
+  if(FILM){const ap=$('apertura'),pal=ap.firstElementChild,dd=[...$('dida').children],QUANDO=[[.205,.43],[.525,.71],[.745,.835],[.875,.935]],velo=$('velo');let f=null,pp=-1,sosta;/* sosta: chi salta il film non viene contato */
+    const passa=()=>{const p=Math.min(1,Math.max(0,scrollY/(ap.offsetHeight-pal.offsetHeight)));if(p===pp)return;pp=p;/* chi scrive il nome e scorre senza premere il pulsante lo ritrova lo stesso */if(p>.012){const n=$('nomeL').value.replace(/\s+/g,' ').trim();if(n&&n!==nome){prendi(n);$('nomeEsito').textContent='Comanda presa.';}}if(f)f.vai(p);ap.classList.toggle('hero-via',p>.035);dd.forEach((e,i)=>{const s=p>=QUANDO[i][0]&&p<=QUANDO[i][1];e.classList.toggle('si',s);e.setAttribute('aria-hidden',!s);});velo.classList.toggle('si',p>.19&&p<.937&&!(p>.45&&p<.5));velo.classList.toggle('giu',p>.85);$('bianco').style.opacity=Math.min(1,Math.max(0,(p-.968)/.024));clearTimeout(sosta);if(p>.5&&p<1)sosta=setTimeout(()=>{conta('film-meta');if(p>.86)conta('film-fine');},500);};
+    addEventListener('scroll',passa,{passive:true});addEventListener('resize',()=>{pp=-1;passa();});passa();
+    const ferma=()=>{if(!ap.isConnected||!document.documentElement.classList.contains('film'))return;const h=ap.offsetHeight,y=scrollY;FILM=false;f=null;tic=null;$('nomeEsito').textContent='Scrivilo e guarda come ti vedono i clienti. Resta sul tuo schermo.';ap.classList.remove('hero-via','viva');document.documentElement.classList.remove('film');scrollTo({top:y<h?0:y-h+ap.offsetHeight,behavior:'instant'});};
+    const carica=()=>Promise.all([import('./js/film3d.min.js'),...['800 50px "Bricolage Grotesque"','700 50px "Courier Prime"','900 50px "Doto"'].map(x=>document.fonts.load(x))]).then(([m])=>{f=m.film($('tela'),{nome,lento:window.filmFisso?null:ferma,posto:()=>{const a=$('scena').getBoundingClientRect(),b=$('tela').getBoundingClientRect();return a.width?{x:a.left-b.left+a.width/2,y:a.top-b.top+a.height/2,w:a.width,h:a.height}:null;}});if(!f)throw 0;tic=f;f.vai(pp,true);ap.classList.add('viva');}).catch(ferma);
+    if(document.readyState==='complete')carica();else addEventListener('load',carica);}
 
   /* 2. prima e dopo */
   const conf=$('confronto'),rng=$('cursoreConfronto');
