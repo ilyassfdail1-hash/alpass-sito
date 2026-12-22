@@ -7,7 +7,7 @@ http_response_code(204);
 header('Cache-Control: no-store');
 
 const EVENTI = ['visita', 'visto-prima-dopo', 'visto-controllo', 'visto-conto', 'visto-listino', 'visto-chef', 'visto-fine',
-  'nome', 'linea', 'voto-iniziato', 'voto-finito', 'conto', 'modulo-iniziato', 'modulo-inviato', 'telefono', 'email'];
+  'nome', 'linea', 'voto-iniziato', 'voto-finito', 'conto', 'modulo-iniziato', 'modulo-inviato', 'telefono', 'whatsapp', 'email'];
 const FONTI = ['diretto', 'instagram', 'facebook', 'google', 'whatsapp', 'volantino', 'biglietto', 'partner', 'email', 'altro', 'interno'];
 const TETTO = 20000; // per evento e per giorno: oltre, qualcuno sta giocando con il contatore
 

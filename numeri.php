@@ -5,8 +5,18 @@ declare(strict_types=1);
 header('X-Robots-Tag: noindex, nofollow'); header('Cache-Control: no-store'); header('Referrer-Policy: no-referrer');
 $impronta = is_file(__DIR__ . '/numeri-chiave.php') ? include __DIR__ . '/numeri-chiave.php' : '';
 $parola = $_POST['parola'] ?? '';
-$aperto = is_string($parola) && is_string($impronta) && $impronta !== '' && password_verify($parola, $impronta);
-if (!$aperto && $parola !== '') sleep(1);
+session_set_cookie_params(['path' => '/numeri.php', 'httponly' => true, 'samesite' => 'Strict', 'secure' => PHP_SAPI !== 'cli-server']);
+session_name('numeri'); session_start();
+
+// dopo dieci parole sbagliate la porta resta chiusa per un quarto d'ora
+$registro = __DIR__ . '/numeri-dati/errori.php';
+$errori = is_file($registro) ? array_filter(array_map('intval', array_slice(file($registro), 1)), fn($t) => $t > time() - 900) : [];
+$bloccato = count($errori) >= 10;
+if (!$bloccato && is_string($parola) && $parola !== '' && is_string($impronta) && $impronta !== '') {
+  if (password_verify($parola, $impronta)) { session_regenerate_id(true); $_SESSION['aperto'] = $impronta; }
+  elseif (is_dir(dirname($registro))) { $errori[] = time(); file_put_contents($registro, "<?php exit; ?>\n" . implode("\n", $errori) . "\n", LOCK_EX); }
+}
+$aperto = $impronta !== '' && ($_SESSION['aperto'] ?? null) === $impronta;
 $giorni = (int) ($_POST['giorni'] ?? 30); if (!in_array($giorni, [7, 30, 90], true)) $giorni = 30;
 
 $somma = []; $fonti = []; $primo = null;
@@ -45,9 +55,9 @@ table{width:100%;border-collapse:collapse}td,th{text-align:right;padding:12px 0 
 <h1>I numeri del sito</h1>
 <?php if (!$aperto): ?>
 <form method="post"><input type="password" name="parola" aria-label="Parola d'ordine" placeholder="Parola d'ordine" autocomplete="current-password" autofocus><button class="su">Apri</button></form>
-<?php if ($impronta === '') echo '<p>Manca il file numeri-chiave.php.</p>'; elseif ($parola !== '') echo '<p>La parola d’ordine non è giusta.</p>'; ?>
+<?php if ($impronta === '') echo '<p>Manca il file numeri-chiave.php.</p>'; elseif ($bloccato) echo '<p>Troppi tentativi. Riprova tra un quarto d’ora.</p>'; elseif ($parola !== '') echo '<p>La parola d’ordine non è giusta.</p>'; ?>
 <?php else: ?>
-<form method="post"><input type="hidden" name="parola" value="<?= htmlspecialchars($parola, ENT_QUOTES) ?>"><?php foreach ([7, 30, 90] as $g) echo '<button name="giorni" value="' . $g . '"' . ($g === $giorni ? ' class="su"' : '') . ">$g giorni</button>"; ?></form>
+<form method="post"><?php foreach ([7, 30, 90] as $g) echo '<button name="giorni" value="' . $g . '"' . ($g === $giorni ? ' class="su"' : '') . ">$g giorni</button>"; ?></form>
 <?php if (!$visite): ?><p>Ancora nessuna visita in questi giorni.</p><?php else: ?>
 <h2>La strada fino alla richiesta</h2>
 <ul><?php
@@ -67,7 +77,7 @@ foreach ($fonti as $da => $x) echo '<tr><td>' . ($nomi[$da] ?? 'Altro') . '</td>
 <h2>Fin dove leggono</h2>
 <ul><?php foreach (['visto-prima-dopo' => 'Prima e dopo', 'visto-controllo' => 'Il voto', 'visto-conto' => 'Il conto del posto vuoto', 'visto-listino' => 'Il listino', 'visto-chef' => 'Lo chef', 'visto-fine' => 'Il modulo'] as $e => $n) riga($n, $v($e), $visite, $su100($v($e))); ?></ul>
 <h2>Altri contatti</h2>
-<ul><?php riga('Ha toccato il numero di telefono', $v('telefono'), $visite, $su100($v('telefono'))); riga('Ha toccato l’e-mail', $v('email'), $visite, $su100($v('email'))); ?></ul>
+<ul><?php riga('Ha toccato il numero di telefono', $v('telefono'), $visite, $su100($v('telefono'))); riga('Ha toccato WhatsApp', $v('whatsapp'), $visite, $su100($v('whatsapp'))); riga('Ha toccato l’e-mail', $v('email'), $visite, $su100($v('email'))); ?></ul>
 <p>Si conta dal <?= implode('/', array_reverse(explode('-', (string) $primo))) ?>. Nessun nome, nessun indirizzo: solo somme.</p>
 <?php endif; endif; ?>
 </main></body></html>

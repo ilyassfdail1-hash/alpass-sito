@@ -138,7 +138,7 @@ section{position:relative;padding:clamp(84px,11vw,168px) 0;scroll-margin-top:0}
 .prezzo{margin:0}.prezzo .num{font-size:clamp(56px,5vw,76px);letter-spacing:-.05em;white-space:nowrap}.ripaga{margin:12px 0 22px;font-weight:700;line-height:1.3;min-height:2.6em}
 .voce ul,.fiducia ul{margin:0;padding:0;list-style:none}.voce li,.fiducia li{padding:10px 0;border-top:1px solid var(--acciaio);line-height:1.35;font-size:17px}
 .prima-v{background:var(--inchiostro);color:#fff}.prima-v .per{color:#C9CCD3}.prima-v li{border-color:#3A3D45}.prima-v h3{font-size:clamp(40px,4vw,60px)}.prima-v .num{font-size:clamp(76px,8.4vw,132px)}
-.ipotesi{margin:18px 0 0;color:var(--grigio);opacity:1;max-width:80ch}
+.ipotesi{margin:-24px 0 28px;font-size:16px;color:var(--grigio);opacity:1;max-width:80ch}
 .fiducia{margin-top:32px;padding:34px 30px;border-radius:18px;background:var(--blu);color:#fff;display:grid;grid-template-columns:.9fr 1.3fr .8fr;gap:clamp(24px,4vw,64px);align-items:start}.fiducia li{border-color:rgba(255,255,255,.3)}.fiducia li:first-child{border:0;padding-top:0}.fiducia small{display:block;margin-top:12px;font-size:16px;line-height:1.4}
 @media(max-width:999px){.fila,.fiducia,.testa-l{grid-template-columns:minmax(0,1fr)}.per,.ripaga{min-height:0}}
 /* 6 passi */
@@ -154,7 +154,7 @@ section{position:relative;padding:clamp(84px,11vw,168px) 0;scroll-margin-top:0}
 .fine{background:var(--blu);color:#fff;overflow:hidden}.fine .due{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:end}.fine .big{font-size:clamp(64px,9.4vw,160px)}.fine .due>img{width:122%;height:auto;margin:0 -8% -9% -8%}
 .modulo{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:36px;max-width:700px}.modulo label{display:flex;flex-direction:column;gap:7px;font-size:16px}.modulo label i{font-style:normal;opacity:.85}.largo{grid-column:1/-1}
 .modulo input:not([type=checkbox]),.modulo textarea{width:100%;border:3px solid #fff;border-radius:10px;padding:13px 15px;background:#fff;color:var(--inchiostro);font:500 18px/1.3 var(--ft)}.modulo textarea{resize:vertical}.modulo input:focus,.modulo textarea:focus{outline:3px solid #fff;outline-offset:3px}
-.modulo [aria-invalid=true]:not([type=checkbox]){border-color:var(--rosso)}.modulo .spunta{flex-direction:row;gap:12px;font-size:15px;line-height:1.4}.spunta input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--rosso)}.obbligo{border-radius:10px;padding:10px 12px;margin:0 -12px}.obbligo.manca{background:var(--rosso)}
+.modulo [aria-invalid=true]:not([type=checkbox]){border-color:var(--rosso)}.modulo .spunta{flex-direction:row;gap:12px;font-size:15px;line-height:1.4}.spunta input{width:24px;height:24px;margin:0;flex:none;accent-color:var(--rosso)}.obbligo{border-radius:10px;padding:10px 12px;margin:0 -12px}.obbligo.manca{background:var(--rosso);color:#fff;font:inherit;font-size:15px}
 .trappola{position:absolute!important;left:-9999px}.invio{display:flex;align-items:center;flex-wrap:wrap;gap:18px}.esito{font-weight:700}
 .contatti{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-top:40px;font-size:17px}.copia{border:2px solid #fff;border-radius:10px;background:none;color:#fff;font:700 15px/1 var(--ft);padding:12px 14px;cursor:pointer}#campoV{scroll-margin-top:22vh}
 footer{background:var(--inchiostro);color:#fff;padding:34px 0 calc(34px + env(safe-area-inset-bottom,0px))}footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between;align-items:center;font-size:15px}
@@ -169,6 +169,11 @@ footer{background:var(--inchiostro);color:#fff;padding:34px 0 calc(34px + env(sa
 @media(max-width:480px){.nome-r{flex-direction:row}.nome-r input{flex:1}.nome-r .bott{width:auto;padding:0 22px}.nome-r .bott span{display:none}.hero h1{font-size:clamp(44px,13.4vw,60px)}}
 .prima-v .per,.prima-v .ripaga{min-height:0}
 @media(min-width:900px){.hero-t{width:min(46%,600px)}.hero h1{font-size:clamp(52px,6.9vw,100px)}.scena{right:0;width:min(55%,760px)}}
+.contatti a{white-space:nowrap}.errore{font-size:15px;font-weight:700;line-height:1.3;color:#fff}.errore::before{content:"↑ "}
+.modulo [aria-invalid=true]:not([type=checkbox]){box-shadow:0 0 0 4px var(--rosso)}
+@media(max-width:899px){.pd .due{gap:0}.pd-t{display:contents}.pd h2{order:0}.pd .lead{order:1;margin:16px 0 26px}.pd-tel{order:2}.cambi{order:3;margin-bottom:20px}.pd .nota{order:4;margin:0}}
+@media(max-width:899px){.pd{padding-top:64px}}
+.dopo .foto{background:radial-gradient(circle at 46% 54%,#C2410C 0 6%,transparent 6.5%),radial-gradient(circle at 56% 62%,#5B8C3A 0 5%,transparent 5.5%),radial-gradient(circle at 52% 55%,#E9C46A 0 13%,transparent 13.5%),radial-gradient(circle at 50% 58%,#F7F1E6 0 26%,transparent 26.5%),radial-gradient(circle at 50% 58%,#fff 0 30%,transparent 30.5%),linear-gradient(160deg,#3A2A20,#1E1612)}
 </style>
 </head>
 <body>
@@ -193,7 +198,7 @@ footer{background:var(--inchiostro);color:#fff;padding:34px 0 calc(34px + env(sa
 </div></section>
 
 <section class="pd" id="prima-dopo" aria-labelledby="t-pd"><div class="wrap due">
-  <div>
+  <div class="pd-t">
     <h2 class="big" id="t-pd"><span data-nome="Il tuo locale">Il tuo locale</span>, visto dal telefono.</h2>
     <p class="lead">Stessa cucina, stessi piatti. Cambia quello che trova chi ti cerca stasera. Trascina la linea.</p>
     <ul class="cambi">
@@ -204,7 +209,7 @@ footer{background:var(--inchiostro);color:#fff;padding:34px 0 calc(34px + env(sa
     </ul>
     <p class="nota">Esempio dimostrativo: voti e recensioni nel telefono sono inventati.</p>
   </div>
-  <div><div class="confronto" id="confronto">
+  <div class="pd-tel"><div class="confronto" id="confronto">
         <div class="telefono">
           <div class="schermi">
             <div class="schermo prima" aria-hidden="true">
@@ -281,12 +286,12 @@ footer{background:var(--inchiostro);color:#fff;padding:34px 0 calc(34px + env(sa
 
 <section class="listino" id="listino" aria-labelledby="t-list"><div class="wrap">
   <div class="testa-l"><h2 class="big" id="t-list">Un prezzo chiaro, al&nbsp;mese.</h2><p>I prezzi sono senza IVA. Si parte con almeno tre mesi; poi puoi smettere quando vuoi, con trenta giorni di preavviso.</p></div>
+  <p class="nota ipotesi" id="ipotesi"></p>
   <div class="fila">
-    <article class="voce prima-v"><p class="segno"><img src="img/tic-evviva.webp" width="1000" height="1000" loading="lazy" alt=""><span>Il consiglio dello chef, se la cucina è già in ordine</span></p><h3>Farsi prenotare</h3><p class="per">Il telefono che squilla, le prenotazioni contate.</p><p class="prezzo"><span class="num">790&nbsp;€</span></p><p class="ripaga" data-prezzo="790"></p><ul><li>Tutto per farsi scegliere, con 8 video</li><li>Pubblicità sempre attiva su Google o su Instagram e Facebook</li><li>Chiamate e prenotazioni contate</li><li>Foto e video dal vivo ogni 3 mesi</li><li>Budget pubblicitario a parte</li></ul></article>
+    <article class="voce prima-v"><p class="segno"><img src="img/tic-evviva.webp" width="1000" height="1000" loading="lazy" alt=""><span>Il consiglio dello chef, se la cucina è già in ordine</span></p><h3>Farsi prenotare</h3><p class="per">Il telefono che squilla, le prenotazioni contate.</p><p class="prezzo"><span class="num">790&nbsp;€</span></p><p class="ripaga" data-prezzo="790"></p><ul><li>Tutto per farsi scegliere, con 8 video</li><li>Pubblicità sempre attiva su Google o su Instagram e Facebook</li><li>Chiamate e prenotazioni contate</li><li>Foto e video dal vivo ogni 3 mesi</li><li>Il budget pubblicitario è a parte</li></ul></article>
     <article class="voce"><h3>Farsi scegliere</h3><p class="per">Ti trovano. Adesso devono avere voglia di venire.</p><p class="prezzo"><span class="num">390&nbsp;€</span></p><p class="ripaga" data-prezzo="390"></p><ul><li>Tutto per farsi trovare</li><li>Instagram e Facebook: 8 post e 4 video al mese</li><li>Due storie a settimana</li><li>Messaggi: risposta entro un giorno lavorativo</li><li>Un messaggio al mese a chi ha detto sì</li></ul></article>
     <article class="voce"><h3>Farsi trovare</h3><p class="per">Il locale è buono, ma su Google quasi non esiste.</p><p class="prezzo"><span class="num">190&nbsp;€</span></p><p class="ripaga" data-prezzo="190"></p><ul><li>Scheda Google rifatta e aggiornata con 4 novità al mese</li><li>Risposta a ogni recensione</li><li>Sito con il pulsante per prenotare</li><li>Menù dal telefono, fino a 3 lingue</li><li>Ogni mese, entro il giorno 5, il resoconto con i tuoi numeri</li></ul></article>
   </div>
-  <p class="nota ipotesi" id="ipotesi"></p>
   <article class="fiducia"><div><h3>Chef di fiducia</h3><p>Lavori tanto e a fine mese non resta niente? Aggiungi lo chef.</p></div><ul><li>Ogni mese una videochiamata con lo chef, sui tuoi piatti e sui tuoi conti</li><li>Il costo vero di ogni piatto e il prezzo giusto</li><li>Quanto ti costano luce e gas per ogni coperto</li><li>Lo chef al telefono entro un giorno lavorativo</li><li>Su richiesta, una giornata intera nel tuo locale</li></ul><div class="prezzo"><span class="num">+190&nbsp;€</span><small>al mese insieme a un pacchetto.<br>Da solo: 290&nbsp;€ al mese.</small></div></article>
 </div></section>
 
@@ -334,7 +339,7 @@ footer{background:var(--inchiostro);color:#fff;padding:34px 0 calc(34px + env(sa
         <input class="trappola" name="sito_web" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="largo invio"><button class="bott" type="submit">Mandami il controllo gratis</button><span class="esito" id="esito" role="status"></span></div>
       </form>
-    <div class="contatti"><span>Preferisci WhatsApp o una telefonata? <a href="tel:+393500663789"><b>+39 350 066 3789</b></a></span><button class="copia" type="button" data-copia="+39 350 066 3789">Copia numero</button><a href="mailto:info@alpass.it">info@alpass.it</a></div>
+    <div class="contatti"><a href="https://wa.me/393500663789" target="_blank" rel="noopener"><b>Scrivici su WhatsApp</b></a><a href="tel:+393500663789"><b>+39 350 066 3789</b></a><button class="copia" type="button" data-copia="+39 350 066 3789">Copia numero</button><a href="mailto:info@alpass.it">info@alpass.it</a></div>
   </div>
   <img src="img/tic-vassoio.webp" width="1000" height="1000" loading="lazy" alt="">
 </div></section>
@@ -359,7 +364,7 @@ footer{background:var(--inchiostro);color:#fff;padding:34px 0 calc(34px + env(sa
     const s=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('qui');s.unobserve(e.target);}}),{rootMargin:'0px 0px -12% 0px'});
     document.querySelectorAll('.chef img,.fine .due>img').forEach(i=>{i.classList.add('sale');s.observe(i);});
   }
-  document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');if(h.startsWith('tel:'))conta('telefono');else if(h.startsWith('mailto:'))conta('email');});
+  document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');if(h.startsWith('tel:'))conta('telefono');else if(h.includes('wa.me'))conta('whatsapp');else if(h.startsWith('mailto:'))conta('email');});
 
   /* testata: si toglie quando si scende, torna quando si sale */
   const top=$('testata');let ult=0;
@@ -382,7 +387,7 @@ footer{background:var(--inchiostro);color:#fff;padding:34px 0 calc(34px + env(sa
   const conf=$('confronto'),rng=$('cursoreConfronto');
   function pos(v){conf.style.setProperty('--pos',v+'%');conf.style.setProperty('--pos-n',v/100);rng.value=v;}
   let toccato=false;rng.addEventListener('input',()=>{toccato=true;pos(rng.value);conta('linea');});pos(ridotto?50:88);
-  if(!ridotto&&'IntersectionObserver' in window)new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();const t0=performance.now();(function g(t){const k=Math.min(1,Math.max(0,(t-t0)/1500)),x=1-Math.pow(1-k,3);if(toccato)return;pos(88-50*x);if(k<1)requestAnimationFrame(g);})(t0);},{threshold:.45}).observe(conf);else pos(50);
+  if(!ridotto&&'IntersectionObserver' in window)new IntersectionObserver((e,o)=>{if(!e[0].isIntersecting)return;o.disconnect();const t0=performance.now();(function g(t){const k=Math.min(1,Math.max(0,(t-t0)/1500)),x=1-Math.pow(1-k,3);if(toccato)return;pos(88-76*x);if(k<1)requestAnimationFrame(g);})(t0);},{threshold:.45}).observe(conf);else pos(50);
 
   /* 3. il voto: una domanda alla volta */
   const VD=[["Su Google i tuoi orari sono giusti, anche per le feste?","Orari su Google","Orari giusti su Google, feste comprese"],["Le foto del locale su Google sono di quest'anno?","Foto nuove","Foto nuove su Google"],["Hai risposto a tutte le recensioni degli ultimi tre mesi?","Risposte alle recensioni","Una risposta a ogni recensione"],["Il menù si legge dal telefono, con gli allergeni?","Menù e allergeni","Menù dal telefono, con gli allergeni"],["Si può prenotare con un messaggio, anche in pieno servizio?","Prenotazione facile","Prenotazione con un messaggio"],["Hai i contatti di chi è già venuto, con il suo permesso?","Rubrica dei clienti","Una rubrica dei clienti, per farli tornare"],["Nell'ultimo mese hai pubblicato una novità su Google, Instagram o Facebook?","Novità del mese","Una novità al mese"],["Sai quanto ti rende ognuno dei cinque piatti che vendi di più?","Costo dei piatti","Il costo vero dei piatti che vendi di più"]];
@@ -393,7 +398,7 @@ footer{background:var(--inchiostro);color:#fff;padding:34px 0 calc(34px + env(sa
     $('domP').textContent=fine?'Finito':`Domanda ${n+1} di ${VD.length}`;$('domB').hidden=fine;$('domB').style.display=fine?'none':'';$('domF').hidden=!fine;$('domI').hidden=!n;
     const no=VD.filter((d,i)=>ris[i]===false).slice(0,3).map(d=>d[2]),v=Math.round(si/VD.length*100);
     $('domT').textContent=fine?(no.length?'Da sistemare per '+(no.length>1?'prime':'prima')+': '+no.map((x,i)=>i?x[0].toLowerCase()+x.slice(1):x).join('; ')+'.':'Il locale è in ordine. Adesso si sceglie la serata da riempire.'):VD[n][0];
-    $('numV').textContent=fine?v:'?';$('giuV').textContent=!n?'Si parte dalla prima domanda.':!fine?`${n} risposte su ${VD.length}.`:v===100?'Tutto a posto.':v>=63?'Sei a buon punto. Ti mancano pochi pezzi.':v>=38?'A metà: chi ti cerca dal telefono trova dei buchi.':'Chi ti cerca dal telefono oggi sceglie un altro locale.';
+    $('numV').textContent=fine?v:'?';$('giuV').textContent=!n?'Si parte dalla prima domanda.':!fine?`${n} ${n===1?'risposta':'risposte'} su ${VD.length}.`:v===100?'Tutto a posto.':v>=63?'Sei a buon punto. Ti mancano pochi pezzi.':v>=38?'A metà: chi ti cerca dal telefono trova dei buchi.':'Chi ti cerca dal telefono oggi sceglie un altro locale.';
     if(n===1)conta('voto-iniziato');if(fine){conta('voto-finito');const t=`Voto del locale: ${v} su 100.`+(no.length?` Da sistemare: ${no.join('; ')}.`:'')+'\n';if(!msg.value||msg.value===scritto){msg.value=t;}else if(scritto&&msg.value.startsWith(scritto)){msg.value=t+msg.value.slice(scritto.length);}else msg.value=t+msg.value;scritto=t;}
     if(fuoco)$('domT').focus({preventScroll:true});}
   document.querySelector('#domB .si').onclick=()=>{ris.push(true);mostra(1);};document.querySelector('#domB .no').onclick=()=>{ris.push(false);mostra(1);};$('domI').onclick=()=>{ris.pop();mostra(1);};mostra();
@@ -402,17 +407,21 @@ footer{background:var(--inchiostro);color:#fff;padding:34px 0 calc(34px + env(sa
   const it=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g,'.'),MATERIA=.3;
   function conto(){const p=+$('rP').value,s=+$('rS').value,g=+$('rG').value;$('oP').textContent=p;$('oS').textContent=s+' €';$('oG').textContent=g;
     $('cifra').innerHTML=it(Math.round(p*s*g*4.33/10)*10).replace(/\./g,'<i class="mig"></i>')+' €';$('cifra').setAttribute('aria-label',it(Math.round(p*s*g*4.33/10)*10)+' euro');
-    document.querySelectorAll('.ripaga').forEach(e=>{e.textContent=`Si ripaga con ${it(Math.ceil(e.dataset.prezzo/(s/1.1*(1-MATERIA))))} coperti in più al mese.`;});
-    $('ipotesi').textContent=`Il conto dei coperti usa il tuo scontrino da ${s} €, tolti l'IVA al 10 % e il 30 % di materia prima. Personale, bollette e budget pubblicitario non ci sono dentro.`;}
+    document.querySelectorAll('.ripaga').forEach(e=>{e.textContent=`Il canone si copre con circa ${it(Math.ceil(e.dataset.prezzo/(s/1.1*(1-MATERIA))))} coperti in più al mese${e.dataset.prezzo==='790'?', budget pubblicitario escluso':''}.`;});
+    $('ipotesi').textContent=`Quanti coperti servono? Contiamo il tuo scontrino da ${s} €, meno l'IVA al 10 % e un 30 % di materia prima, che è una nostra ipotesi. Personale, bollette e avvio non ci sono dentro.`;}
   ['rP','rS','rG'].forEach(i=>$(i).addEventListener('input',()=>{conto();conta('conto');}));conto();
 
   /* 5. il modulo: scrive nel nostro foglio Google; se non va, apre l'e-mail già scritta */
   const MODULO_URL='https://script.google.com/macros/s/AKfycbxHCJi9nITuDPakIq87oSEY6QaGwWpuCFiyE_zl2KGn8_jyOT8dt4N1RdDzA0hrE1w8Ig/exec';
   const esito=document.getElementById('esito');
   mod.elements.privacy.addEventListener('change',e=>{if(e.target.checked)mod.querySelector('.obbligo').classList.remove('manca');});
+  const DICE={nome:'Scrivi il tuo nome.',locale:'Scrivi il nome del locale.',email:'Scrivi la tua e-mail intera, per esempio nome@posta.it.'};
+  function segna(el,v){const l=el.closest('label');if(!DICE[el.name]||!l)return;let e=l.querySelector('.errore');if(v){if(e)e.remove();return;}
+    if(!e){e=document.createElement('span');e.className='errore';e.id='errore-'+el.name;l.append(e);el.setAttribute('aria-describedby',e.id);}e.textContent=DICE[el.name];}
+  mod.addEventListener('input',e=>{const el=e.target;if(el.getAttribute('aria-invalid')==='true'&&el.checkValidity()){el.setAttribute('aria-invalid','false');segna(el,true);}if(!mod.querySelector('[aria-invalid="true"]'))esito.textContent='';});
   mod.addEventListener('submit',e=>{
     e.preventDefault(); let ok=true;
-    [...mod.elements].forEach(el=>{if(!el.name)return; const v=el.checkValidity(); el.setAttribute('aria-invalid',v?'false':'true'); if(!v)ok=false;});
+    [...mod.elements].forEach(el=>{if(!el.name)return; const v=el.checkValidity(); el.setAttribute('aria-invalid',v?'false':'true'); if(!v)ok=false;segna(el,v);});
     const priv=mod.elements.privacy, box=mod.querySelector('.obbligo');
     box.classList.remove('manca'); void box.offsetWidth;
     if(!priv.checked) box.classList.add('manca');
@@ -425,7 +434,7 @@ footer{background:var(--inchiostro);color:#fff;padding:34px 0 calc(34px + env(sa
     if(!MODULO_URL){viaEmail();return;}
     const btn=mod.querySelector('button[type=submit]');btn.disabled=true;esito.textContent='Invio in corso…';
     const dati=new URLSearchParams({nome:d.nome,locale:d.locale,email:d.email,telefono:d.telefono||'',messaggio:d.messaggio||'',privacy:priv.checked?'si':'no',novita:d.novita?'si':'no',sito_web:'',pagina:location.href});
-    fetch(MODULO_URL,{method:'POST',mode:'no-cors',body:dati}).then(()=>{conta('modulo-inviato');mod.reset();esito.textContent='Ricevuto. Ti risponde lo chef entro un giorno lavorativo.';})
+    fetch(MODULO_URL,{method:'POST',body:dati}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;conta('modulo-inviato');mod.reset();delete mod.elements.locale.dataset.mano;esito.textContent='Ricevuto. Ti risponde lo chef entro un giorno lavorativo.';})
       .catch(()=>{viaEmail();}).finally(()=>{btn.disabled=false;});
   });
   mod.addEventListener('input',()=>conta('modulo-iniziato'));
