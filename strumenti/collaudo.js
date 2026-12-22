@@ -76,7 +76,7 @@ function pagineDaControllare() {
           let prima = '';
           for (let i = 0; i < 20; i++) {
             await attesa();
-            const ora = getComputedStyle(el).backgroundColor + '|' + getComputedStyle(el).color;
+            const ora = getComputedStyle(el).backgroundColor + '|' + getComputedStyle(el).color + '|' + getComputedStyle(el).transform;
             if (ora === prima) return;
             prima = ora;
           }
@@ -151,6 +151,7 @@ function pagineDaControllare() {
             window.scrollTo(0, y);
             await ferma(top);
             const r = top.getBoundingClientRect();
+            if (r.bottom <= 0) continue; // testata uscita dallo schermo: non c'è niente da leggere
             const punti = [r.left + r.width * 0.12, r.left + r.width * 0.5, r.left + r.width * 0.88];
             for (const x of punti) {
               const c = contrasto(inchiostro, fondoDietro(x, r.top + r.height / 2, top));
