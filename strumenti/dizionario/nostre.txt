@@ -60,3 +60,5 @@ Videochiamata
 TeamSystem
 ranking
 PMI
+Executive
+Store

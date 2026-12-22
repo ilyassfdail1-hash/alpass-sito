@@ -1,8 +1,8 @@
 # Sito di al pass!
 
-alpass.it. Una pagina sola, servita da Aruba (Hosting Basic Linux, con PHP). Caratteri Bricolage Grotesque, Courier Prime e Doto (licenza SIL OFL, in `fonts/`). Nessun cookie sulle pagine pubbliche, nessuna richiesta ad altri siti all'apertura.
+alpass.it. Servito da Aruba (Hosting Basic Linux, con PHP). Caratteri Bricolage Grotesque, Courier Prime e Doto (licenza SIL OFL, in `fonts/`). Nessun cookie sulle pagine pubbliche, nessuna richiesta ad altri siti all'apertura.
 
-Dal 22/12/2026 la pagina è rifatta da zero: si apre con un film in tre dimensioni che va avanti mentre si scorre (`js/film3d.min.js`, sorgente in `strumenti/film3d/`): Tic, la mascotte, stampa la comanda con il nome del locale e la comanda attraversa sala, cucina e telefono; poi prima e dopo, voto del locale, conto del posto vuoto, listino, chef, regole, modulo. Senza 3D, senza JavaScript, con il risparmio dati, con «riduci movimento», su schermi più stretti di 340 o più bassi di 500 punti e sui computer troppo lenti il film non parte e restano le immagini in `img/`.
+Dal 22/12/2026 la pagina si apre con una storia sola che va avanti scorrendo (`js/storia.js`, nessuna libreria): un tavolo da quattro cerca dove cenare, trova il locale, legge una critica senza risposta, chiama a vuoto e va da un altro. Poi l'orologio torna indietro e ci siamo noi: fino a lì il fondo è scuro, da lì è chiaro. Alla fine entra lo chef con la bilancia. Con «riduci movimento», senza JavaScript o su schermi più bassi di 480 punti la storia si legge come una pagina normale. Lo stile è in `css/sito.css`, le funzioni comuni in `js/sito.js`; le pagine legali e Tech usano `brand.css`.
 
 Le visite si contano con `conta.php` e si leggono in `numeri.php`: vedi `strumenti/MISURA.md`.
 

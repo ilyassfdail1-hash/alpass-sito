@@ -149,9 +149,9 @@ function pagineDaControllare() {
         if (top) {
           const inchiostro = rgb(getComputedStyle(top.querySelector('a, span, svg') || top).color) || [255, 255, 255];
           const max = document.body.scrollHeight - innerHeight;
-          // dentro il film la testata ha un fondo fisso: bastano pochi punti, ogni fotogramma 3D qui costa
-          const film = document.documentElement.classList.contains('film') ? document.getElementById('apertura').offsetHeight - innerHeight : 0;
-          for (let y = 0; y <= max; y += y < film ? 480 : 40) {
+          // dentro la storia la testata ha un fondo fisso: bastano pochi punti
+          const storia = document.querySelector('.storia.vivo') ? document.getElementById('storia').offsetHeight - innerHeight : 0;
+          for (let y = 0; y <= max; y += y < storia ? 480 : 40) {
             window.scrollTo(0, y);
             await ferma(top);
             const r = top.getBoundingClientRect();
