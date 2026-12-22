@@ -220,3 +220,4 @@ input:not([type=range]):not([type=checkbox]),textarea,select{font-family:inherit
 .capo{overflow:hidden}.capo .corpo{position:relative}.capo .tic{position:absolute;right:0;top:50%;width:300px;height:auto;transform:translateY(-50%)}.capo h1{max-width:min(17ch,100% - 330px)}.capo .intro{max-width:min(46ch,100% - 330px)}
 .calcolo{padding-top:56px}
 @media(max-width:900px){.capo .tic{width:120px;top:-44px;right:-8px;transform:none}.capo h1,.capo .intro{max-width:none}.calcolo{padding-top:32px}.capo .briciole{padding-bottom:28px}}
+.briciole a{display:inline-flex;align-items:center;min-height:44px}.piede li a{display:inline-flex;align-items:center;min-height:44px}

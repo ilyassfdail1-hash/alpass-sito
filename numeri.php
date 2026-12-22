@@ -28,7 +28,8 @@ if ($aperto) {
     $t = (string) file_get_contents($file); $d = json_decode(substr($t, (int) strpos($t, "\n") + 1), true) ?: [];
     foreach ($d as $e => $per) foreach ($per as $da => $n) {
       $somma[$e] = ($somma[$e] ?? 0) + $n;
-      if (in_array($e, ['visita', 'voto-finito', 'modulo-inviato'], true)) $fonti[$da][$e] = ($fonti[$da][$e] ?? 0) + $n;
+      $gruppo = str_starts_with($e, 'guida-') ? 'guide' : $e;
+      if (in_array($gruppo, ['visita', 'guide', 'voto-finito', 'modulo-inviato'], true)) $fonti[$da][$gruppo] = ($fonti[$da][$gruppo] ?? 0) + $n;
     }
   }
 }
@@ -58,10 +59,10 @@ table{width:100%;border-collapse:collapse}td,th{text-align:right;padding:12px 0 
 <?php if ($impronta === '') echo '<p>Manca il file numeri-chiave.php.</p>'; elseif ($bloccato) echo '<p>Troppi tentativi. Riprova tra un quarto d’ora.</p>'; elseif ($parola !== '') echo '<p>La parola d’ordine non è giusta.</p>'; ?>
 <?php else: ?>
 <form method="post"><?php foreach ([7, 30, 90] as $g) echo '<button name="giorni" value="' . $g . '"' . ($g === $giorni ? ' class="su"' : '') . ">$g giorni</button>"; ?></form>
-<?php if (!$visite): ?><p>Ancora nessuna visita in questi giorni.</p><?php else: ?>
+<?php if (!$somma): ?><p>Ancora nessuna visita in questi giorni.</p><?php else: ?>
 <h2>La strada fino alla richiesta</h2>
 <ul><?php
-riga('Visite', $visite, $visite, 'Ogni apertura della pagina. Chi torna due volte conta due.');
+riga('Visite alla pagina principale', $visite, $visite, 'Ogni apertura della pagina. Chi torna due volte conta due.');
 riga('Ha scritto il nome del locale', $v('nome'), $visite, $su100($v('nome')));
 riga('Ha cominciato il voto', $v('voto-iniziato'), $visite, $su100($v('voto-iniziato')));
 riga('Ha finito il voto', $v('voto-finito'), $visite, $su100($v('voto-finito')));
@@ -70,15 +71,15 @@ riga('Ha mandato la richiesta', $v('modulo-inviato'), $visite, $su100($v('modulo
 ?></ul>
 <p>Il passaggio dove il numero crolla è il primo da sistemare. Sotto le 100 visite i numeri ballano: aspetta prima di cambiare qualcosa.</p>
 <h2>Da dove arrivano</h2>
-<table><tr><th>Da</th><th>Visite</th><th>Voti</th><th>Richieste</th></tr><?php
-uasort($fonti, fn($a, $b) => ($b['visita'] ?? 0) <=> ($a['visita'] ?? 0));
-foreach ($fonti as $da => $x) echo '<tr><td>' . ($nomi[$da] ?? 'Altro') . '</td><td>' . $num($x['visita'] ?? 0) . '</td><td>' . $num($x['voto-finito'] ?? 0) . '</td><td>' . $num($x['modulo-inviato'] ?? 0) . '</td></tr>';
+<table><tr><th>Da</th><th>Visite</th><th>Guide</th><th>Voti</th><th>Richieste</th></tr><?php
+uasort($fonti, fn($a, $b) => ($b['visita'] ?? 0) + ($b['guide'] ?? 0) <=> ($a['visita'] ?? 0) + ($a['guide'] ?? 0));
+foreach ($fonti as $da => $x) echo '<tr><td>' . ($nomi[$da] ?? 'Altro') . '</td><td>' . $num($x['visita'] ?? 0) . '</td><td>' . $num($x['guide'] ?? 0) . '</td><td>' . $num($x['voto-finito'] ?? 0) . '</td><td>' . $num($x['modulo-inviato'] ?? 0) . '</td></tr>';
 ?></table>
 <h2>Fin dove leggono</h2>
 <ul><?php foreach (['visto-prima-dopo' => 'Prima e dopo', 'visto-controllo' => 'Il voto', 'visto-conto' => 'Il conto del posto vuoto', 'visto-listino' => 'Il listino', 'visto-chef' => 'Lo chef', 'visto-guide' => 'Le guide', 'visto-fine' => 'Il modulo'] as $e => $n) riga($n, $v($e), $visite, $su100($v($e))); ?></ul>
 <h2>Le guide</h2>
 <ul><?php $g = ['guida-food-cost' => 'Calcolo del food cost', 'guida-scheda' => 'Scheda Google', 'guida-recensioni' => 'Rispondere alle recensioni']; $alto = max(1, ...array_map($v, array_keys($g)));
-foreach ($g as $e => $n) riga($n, $v($e), $alto, $e === 'guida-food-cost' ? $num($v('calcolo')) . ' hanno provato il calcolo' : 'aperture'); ?></ul>
+foreach ($g as $e => $n) riga($n, $v($e), $alto, $e === 'guida-food-cost' ? $num($v('calcolo')) . ($v('calcolo') === 1 ? ' ha' : ' hanno') . ' provato il calcolo' : ($v($e) === 1 ? 'apertura' : 'aperture')); ?></ul>
 <h2>Altri contatti</h2>
 <ul><?php riga('Ha toccato il numero di telefono', $v('telefono'), $visite, $su100($v('telefono'))); riga('Ha toccato WhatsApp', $v('whatsapp'), $visite, $su100($v('whatsapp'))); riga('Ha toccato l’e-mail', $v('email'), $visite, $su100($v('email'))); ?></ul>
 <p>Si conta dal <?= implode('/', array_reverse(explode('-', (string) $primo))) ?>. Nessun nome, nessun indirizzo: solo somme.</p>

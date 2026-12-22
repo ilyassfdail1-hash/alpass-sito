@@ -25,5 +25,5 @@
 
   const barra=$('.barra');
   if(barra&&'IntersectionObserver' in window){const v=new Set(),io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?v.add(e.target):v.delete(e.target));barra.classList.toggle('su',!v.size);});$$('.capo,.chiusa,.calcolo').forEach(z=>io.observe(z));}
-  $$('[data-copia]').forEach(b=>b.addEventListener('click',()=>{const t=document.getElementById(b.dataset.copia).textContent.trim();if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>{b.textContent='Copiato';setTimeout(()=>{b.textContent='Copia la risposta';},2000);},()=>{});}));
+  $$('[data-copia]').forEach(b=>b.addEventListener('click',()=>{const t=document.getElementById(b.dataset.copia).textContent.trim();const no=()=>{b.textContent='Seleziona il testo e copialo';};if(!navigator.clipboard)no();else navigator.clipboard.writeText(t).then(()=>{b.textContent='Copiato';setTimeout(()=>{b.textContent='Copia la risposta';},2000);},no);}));
 })();
