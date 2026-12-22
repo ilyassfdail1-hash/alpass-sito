@@ -3,846 +3,191 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>al pass! · Ti riempiamo la sala. Poi facciamo tornare i conti.</title>
-<meta name="description" content="Consulenza e marketing per ristoranti, guidata da uno chef: Google, recensioni, social, sito, prenotazioni e costo dei piatti. Prezzi scritti, controllo gratuito di 15 minuti.">
-<link rel="canonical" href="https://alpass.it/">
-<link rel="icon" href="favicon.png">
-<link rel="apple-touch-icon" href="favicon.png">
-<meta name="theme-color" content="#2B3F95">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="al pass!">
-<meta property="og:title" content="al pass! · Ti riempiamo la sala. Poi facciamo tornare i conti.">
-<meta property="og:description" content="Consulenza e marketing per ristoranti, guidata da uno chef: Google, recensioni, social, sito, prenotazioni e costo dei piatti. Prezzi scritti, controllo gratuito di 15 minuti.">
-<meta property="og:url" content="https://alpass.it/">
-<meta property="og:image" content="https://alpass.it/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://alpass.it/#alpass", "name": "al pass!", "alternateName": "ALPASS", "url": "https://alpass.it/", "logo": "https://alpass.it/favicon.png", "image": "https://alpass.it/og.png", "description": "Consulenza e marketing per ristoranti, guidata da uno chef: Google, recensioni, social, sito, prenotazioni e costo dei piatti. Prezzi scritti, controllo gratuito di 15 minuti.", "email": "info@alpass.it", "telephone": "+39 350 066 3789", "areaServed": {"@type": "Country", "name": "Italia"}, "knowsLanguage": ["it", "fr", "es", "en", "ar"], "founder": {"@type": "Person", "name": "Ilias", "jobTitle": "Chef e titolare"}}</script>
-
+<title>Marketing e consulenza per ristoranti, con uno chef | al pass!</title>
+<meta name="description" content="Ti rendiamo facile da trovare e da prenotare, da 190 € al mese. Se vuoi, lo chef guarda con te quanto ti lascia ogni piatto. Il primo controllo è gratis.">
+<link rel="canonical" href="https://www.alpass.it/">
+<meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:site_name" content="al pass!">
+<meta property="og:title" content="Marketing e consulenza per ristoranti, con uno chef | al pass!"><meta property="og:description" content="Ti rendiamo facile da trovare e da prenotare, da 190 € al mese. Se vuoi, lo chef guarda con te quanto ti lascia ogni piatto. Il primo controllo è gratis."><meta property="og:url" content="https://www.alpass.it/"><meta property="og:image" content="https://www.alpass.it/og.png">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#2B3F95">
+<link rel="icon" href="favicon.png"><link rel="apple-touch-icon" href="favicon.png">
 <link rel="preload" href="fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<style>
-@font-face{font-family:"Bricolage Grotesque";src:url("fonts/bricolage.woff2") format("woff2");font-weight:200 800;font-stretch:75% 100%;font-display:swap}
-@font-face{font-family:"Courier Prime";src:url("fonts/courierprime-400.woff2") format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:"Courier Prime";src:url("fonts/courierprime-700.woff2") format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"Doto";src:url("fonts/doto.woff2") format("woff2");font-weight:600 900;font-display:swap}
-</style>
-<style>
-/* al pass! v3 — "Il pass".
-   Colori della cucina in servizio: il blu del cerotto da cucina (il colore che nel cibo non c'è),
-   il rosso della stampante delle comande, la carta termica, l'acciaio. Niente crema, niente arancio. */
-:root{
-  --blu:#2B3F95;        /* blu cerotto, spento: campo principale (bianco sopra 9,3:1) */
-  --blu-notte:#0B1A6B;
-  --rosso:#E4252B;      /* rosso stampa: la comanda, l'urgenza (bianco sopra 4,6:1) */
-  --carta:#F4F5F7;      /* carta termica, fredda */
-  --inchiostro:#0E0F12;
-  --grigio:#565B66;     /* testo secondario su carta (6,6:1) */
-  --acciaio:#C9CED6;
-  --ticket:#E4252B;
-  --arancio:#F7931A;    /* arancio lampada: un tocco, solo su blu e su nero (4,1:1 su blu, 8,4:1 su nero) */
-  --f-titolo:"Bricolage Grotesque","Arial Narrow",Arial,sans-serif;
-  --f-comanda:"Courier Prime","Courier New",monospace;
-  --f-numero:"Doto","Courier New",monospace;
-  --gutter:max(16px, env(safe-area-inset-left, 0px));
-  --gutter-r:max(16px, env(safe-area-inset-right, 0px));
-  color-scheme:light;
-}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{background:var(--carta);color:var(--inchiostro);font-family:var(--f-titolo);font-variation-settings:"opsz" 14;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-::selection{background:var(--rosso);color:#fff}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--rosso);outline-offset:3px;border-radius:2px}
-.wrap{max-width:1240px;margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter-r)}
-html.lenis,html.lenis body{height:auto}
-.lenis.lenis-smooth{scroll-behavior:auto!important}
-.lenis.lenis-stopped{overflow:hidden}
-.eur{margin-left:.18em}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.sep{display:inline-block;width:.1em;height:.1em;margin:0 .16em;vertical-align:.24em;background:currentColor;box-shadow:.1em 0 0 currentColor,-.1em 0 0 currentColor,0 .1em 0 currentColor,0 -.1em 0 currentColor}
-.num{font-family:var(--f-numero);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
-.big{font-variation-settings:"opsz" 96,"wdth" 75;font-weight:800;letter-spacing:-.02em;line-height:.88;margin:0}
-
-/* testata */
-.top{position:fixed;inset:0 0 auto;z-index:50;padding-top:env(safe-area-inset-top, 0px);transition:color .3s;color:#fff}
-.top.solid{background:var(--inchiostro)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
-.top .logo{width:104px;display:block;color:#fff}
-.top nav{display:flex;align-items:center;gap:22px;font-family:var(--f-comanda);font-size:14px}
-.top nav a{text-decoration:none}
-.top nav a.sec:hover{text-decoration:underline;text-underline-offset:4px}
-.chiama{display:inline-flex;align-items:center;gap:10px;background:var(--rosso);color:#fff;border:0;border-radius:999px;padding:10px 16px;font:700 14px/1 var(--f-comanda);text-decoration:none;cursor:pointer;white-space:nowrap}
-.chiama svg{width:22px;height:13px}
-@media (max-width:760px){.top nav a.sec{display:none}.top .logo{width:88px}}
-
-/* 1. APERTURA: il marchio, si entra nella comanda */
-.hero{position:relative;height:100svh;min-height:560px;background:var(--blu);color:#fff;overflow:hidden}
-.hero .wm{position:absolute;left:50%;top:50%;width:min(88vw,1180px);transform:translate(-50%,-50%);color:#fff}
-.hero .wm svg{display:block;width:100%;height:auto;overflow:visible}
-.hero .scala{transform-origin:92.7% 24.3%}
-.hero .riga-su{position:absolute;left:var(--gutter);right:var(--gutter-r);top:calc(84px + env(safe-area-inset-top, 0px));font-family:var(--f-comanda);font-size:14px;letter-spacing:.08em;display:flex;justify-content:space-between;gap:16px}
-.hero .riga-giu{position:absolute;left:var(--gutter);right:var(--gutter-r);bottom:28px;display:flex;justify-content:space-between;align-items:end;gap:16px}
-.hero .riga-giu p{color:var(--arancio);margin:0;font-size:clamp(20px,2.4vw,30px);font-variation-settings:"wdth" 75;font-weight:700;max-width:22ch;line-height:1.1}
-.spia{display:inline-block;width:8px;height:8px;border-radius:50%;background:#fff;margin-right:8px;opacity:.9}
-.scendi{font-family:var(--f-comanda);font-size:14px;display:flex;align-items:center;gap:10px}
-.scendi i{display:block;width:2px;height:44px;background:#fff;transform-origin:top;animation:goccia 1.6s ease-in-out infinite}
-@keyframes goccia{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
-.allaga{position:absolute;inset:0;background:var(--rosso);opacity:0;pointer-events:none}
-@media (max-width:760px){.hero .wm{width:94vw}.hero .riga-su span:last-child{display:none}}
-
-/* 2. LA PROMESSA, su rosso */
-.promessa{background:var(--inchiostro);color:#fff;padding:18vh 0 16vh}
-.promessa h1,.promessa h2{font-size:clamp(48px,9.6vw,150px)}
-.promessa h1 .w,.promessa h2 .w{display:inline-block;opacity:.18}
-.promessa p{font-size:clamp(19px,1.8vw,24px);max-width:40ch;margin:48px 0 0;line-height:1.35}
-.promessa p b{font-weight:700}
-
-/* nastro che scorre */
-.nastro{background:var(--inchiostro);color:#fff;overflow:hidden;padding:18px 0;white-space:nowrap}
-.nastro .scorre{display:inline-flex;gap:0;will-change:transform;font-family:var(--f-numero);font-weight:900;font-size:clamp(28px,4vw,54px);line-height:1;animation:nastro 45s linear infinite}
-@keyframes nastro{to{transform:translateX(-50%)}}
-.nastro span{padding-right:.6em}
-.nastro span.x{color:var(--rosso)}
-
-/* 3. UNA SERA (scena fissata) */
-.sera{background:var(--carta);position:relative}
-.sera .scena{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:center;padding-top:96px;padding-bottom:40px}
-.sera h2{font-size:clamp(40px,5.6vw,84px)}
-.orologio{display:flex;align-items:baseline;gap:16px;margin:28px 0 14px}
-.orologio .num{font-size:clamp(64px,9vw,128px);color:var(--blu)}
-.orologio small{font-family:var(--f-comanda);font-size:14px;color:var(--grigio)}
-.racconto{position:relative;min-height:7.4em;font-size:clamp(19px,1.7vw,23px);line-height:1.35;max-width:30ch}
-.racconto p{margin:0;position:absolute;inset:0;opacity:0;transform:translateY(16px);transition:opacity .45s,transform .45s}
-.racconto p.on{opacity:1;transform:none}
-.passi{display:flex;gap:6px;margin-top:20px}
-.passi i{height:4px;flex:1;background:var(--acciaio);border-radius:2px;transition:background .3s}
-.passi i.on{background:var(--rosso)}
-.sala{position:relative;background:#fff;border-radius:14px;padding:22px;box-shadow:0 30px 60px -40px rgba(14,15,18,.5)}
-.guida{height:14px;border-radius:7px;background:linear-gradient(180deg,#F2F3F5,#9AA1AB 60%,#7F8792);position:relative;z-index:2}
-.comande{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;height:88px;margin-top:-4px;overflow:hidden}
-.comanda-mini{background:var(--carta);border-top:6px solid var(--rosso);font-family:var(--f-comanda);font-size:11px;padding:8px 7px;transform:translateY(-110%);transition:transform .5s cubic-bezier(.2,1.4,.4,1);box-shadow:0 6px 12px -8px rgba(0,0,0,.4)}
-.comanda-mini b{display:block;font-family:var(--f-numero);font-weight:900;font-size:16px;margin-bottom:4px}
-.comanda-mini.on{transform:none}
-.pianta{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:22px}
-.tavolo{aspect-ratio:1;border:2px solid var(--acciaio);border-radius:50%;display:grid;place-items:center;font-family:var(--f-comanda);font-size:13px;color:var(--grigio);transition:background .35s,border-color .35s,color .35s,transform .35s}
-.tavolo.q{border-radius:10px}
-.tavolo.on{background:var(--blu);border-color:var(--blu);color:#fff;transform:scale(1.04)}
-.conta{display:flex;justify-content:space-between;align-items:baseline;margin-top:20px;font-family:var(--f-comanda);font-size:14px;color:var(--grigio)}
-.conta .num{font-size:40px;color:var(--inchiostro)}
-@media (max-width:860px){
-  .sera .scena{grid-template-columns:1fr;gap:18px;padding-top:84px}
-  .orologio{margin:14px 0 8px}
-  .racconto{min-height:6.2em}
-  .sala{padding:14px}
-  .comande{height:70px}.comanda-mini{font-size:9px;padding:6px 5px}.comanda-mini b{font-size:12px}
-  .pianta{gap:9px;margin-top:14px}
-  .conta .num{font-size:30px}
-}
-html.fermo .racconto p{position:static;opacity:1;transform:none;margin-bottom:10px}
-html.fermo .racconto{min-height:0}
-
-/* 4. PRIMA E DOPO */
-.pd{background:var(--inchiostro);color:#fff;padding:120px 0;overflow:hidden}
-.pd h2{font-size:clamp(48px,8vw,124px)}
-.pd .sotto{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin:22px 0 46px}
-.pd .sotto p{margin:0;max-width:44ch;font-size:19px;color:#C9CCD3}
-.etichetta{font-family:var(--f-comanda);font-size:13px;border:1px solid #6B707B;border-radius:999px;padding:6px 12px;color:#C9CCD3}
-.confronto{position:relative;max-width:440px;margin:0 auto;--pos:50%;touch-action:pan-y;user-select:none}
-.telefono{background:#1B1D22;border-radius:42px;padding:14px;box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
-.schermi{position:relative;border-radius:30px;overflow:hidden;aspect-ratio:9/17;background:#fff}
-.schermo{position:absolute;inset:0;background:#fff;color:var(--inchiostro);font-size:14px;display:flex;flex-direction:column}
-.schermo.dopo{clip-path:inset(0 0 0 var(--pos))}
-.foto{height:38%;position:relative;overflow:hidden}
-.prima .foto{background:linear-gradient(160deg,#9b9d9f,#76787b);filter:blur(1.2px) saturate(.2)}
-.prima .foto::after{content:"foto del 2019";position:absolute;left:12px;bottom:10px;font-family:var(--f-comanda);font-size:11px;color:#eee}
-.dopo .foto{background:
-  radial-gradient(circle at 50% 58%,#F7F1E6 0 26%,transparent 26.5%),
-  radial-gradient(circle at 46% 54%,#C2410C 0 6%,transparent 6.5%),
-  radial-gradient(circle at 56% 60%,#5B8C3A 0 5%,transparent 5.5%),
-  radial-gradient(circle at 52% 52%,#E9C46A 0 9%,transparent 9.5%),
-  radial-gradient(circle at 50% 58%,#fff 0 30%,transparent 30.5%),
-  linear-gradient(160deg,#3A2A20,#1E1612)}
-.dopo .foto::after{content:"foto di questa settimana";position:absolute;left:12px;bottom:10px;font-family:var(--f-comanda);font-size:11px;color:#fff}
-.dati{padding:14px 16px;display:flex;flex-direction:column;gap:9px;flex:1}
-.dati h4{margin:0;font-size:22px;font-variation-settings:"wdth" 75;line-height:1}
-.dati .tipo{color:#5f6470;font-size:13px}
-.dati .riga{display:flex;gap:8px;align-items:center;font-size:13px}
-.pallino{width:9px;height:9px;border-radius:50%;flex:none}
-.bottoni{display:flex;gap:8px;flex-wrap:wrap}
-.bottoni span{border-radius:999px;padding:8px 12px;font-size:12px;font-weight:700}
-.prima .bottoni span{background:#eceef1;color:#9aa0aa}
-.dopo .bottoni span{background:var(--blu);color:#fff}
-.dopo .bottoni span+span{background:#E8EBFB;color:var(--blu)}
-.rec{border-top:1px solid #e6e8ec;padding-top:9px;font-size:13px}
-.rec q{display:block;quotes:none;margin:4px 0}
-.risposta{margin-top:6px;padding:8px 10px;border-radius:10px;background:#EEF1FD;font-size:12px}
-.manca{color:#B4231F;font-family:var(--f-comanda);font-size:12px}
-.maniglia{position:absolute;top:0;bottom:0;left:calc(14px + (100% - 28px) * var(--pos-n,0.5));width:0;pointer-events:none}
-.maniglia::before{content:"";position:absolute;top:14px;bottom:14px;left:-1px;width:2px;background:var(--rosso)}
-.maniglia b{position:absolute;top:50%;left:0;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:var(--rosso);color:#fff;display:grid;place-items:center;font:700 13px/1 var(--f-comanda)}
-.confronto input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
-.lati{display:flex;justify-content:space-between;max-width:440px;margin:18px auto 0;font-family:var(--f-comanda);font-size:14px;color:#C9CCD3}
-
-
-/* L'APP DELLA SALA */
-.app{background:var(--carta);padding:120px 0;overflow:hidden}
-.app-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:64px;align-items:center}
-.app h2{font-size:clamp(48px,7.4vw,112px)}
-.app .intro{font-size:19px;max-width:42ch;margin:22px 0 30px}
-.app-punti{list-style:none;margin:0;padding:0;border-top:2px solid var(--inchiostro)}
-.app-punti li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px dashed var(--acciaio);align-items:baseline}
-.app-punti .num{font-size:22px;color:var(--blu)}
-.app-punti b{font-size:19px;font-variation-settings:"wdth" 75}
-.per-clienti{display:inline-block;margin-top:22px;font-family:var(--f-comanda);font-size:13px;font-weight:700;background:var(--inchiostro);color:#fff;border-radius:999px;padding:7px 12px}
-.app .telefono{max-width:380px;margin:0 auto}
-.app-schermo{background:#fff;border-radius:30px;overflow:hidden;font-size:13px}
-.app-testa{background:var(--blu);color:#fff;padding:18px 18px 14px}
-.app-testa small{font-family:var(--f-comanda);font-size:12px;opacity:.85}
-.app-testa .big{font-size:30px;margin-top:4px}
-.app-conti{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.app-conti div{background:rgba(255,255,255,.14);border-radius:10px;padding:8px}
-.app-conti .num{font-size:22px;display:block}
-.app-conti span{font-size:11px}
-.pren{list-style:none;margin:0;padding:6px 12px 14px}
-.pren li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 4px;border-bottom:1px solid #eceef1}
-.pren .ora{font-family:var(--f-numero);font-weight:900;font-size:15px}
-.pren b{display:block;font-size:14px}
-.pren .chi{color:#5f6470;font-size:12px}
-.stato{font:700 11px/1 var(--f-comanda);border-radius:999px;padding:6px 8px;white-space:nowrap}
-.stato.ok{background:#ECEEF1;color:var(--inchiostro)}
-.stato.nuova{background:#E6E9F6;color:var(--blu)}
-.stato.via{background:transparent;color:#8a8f99;text-decoration:line-through}
-.pren li.disdetta b{text-decoration:line-through;color:#8a8f99}
-@media (max-width:860px){.app-grid{grid-template-columns:1fr;gap:44px}.app-punti li{grid-template-columns:84px minmax(0,1fr)}}
-
-
-/* APP IN PREPARAZIONE */
-.future{background:var(--inchiostro);color:#fff;padding:110px 0}
-.future h2{font-size:clamp(40px,6vw,92px);max-width:16ch}
-.future .intro{font-size:19px;color:#C9CCD3;max-width:46ch;margin:20px 0 44px}
-.fut-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.fut-grid article{border:1px solid #343741;border-radius:14px;padding:22px 20px;display:flex;flex-direction:column;gap:10px;transition:border-color .25s,transform .25s}
-.fut-grid article:hover{border-color:#fff;transform:translateY(-4px)}
-.fut-grid .tag{align-self:flex-start;font:700 11px/1 var(--f-comanda);letter-spacing:.08em;color:#C9CCD3;border:1px solid #4A4E58;border-radius:999px;padding:6px 9px;margin-bottom:28px}
-.fut-grid h3{margin:0;font-size:26px;font-variation-settings:"wdth" 75}
-.fut-grid p{margin:0;color:#C9CCD3;font-size:15px}
-@media (max-width:980px){.fut-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:520px){.fut-grid{grid-template-columns:1fr}}
-
-/* 5. LE SEI DOMANDE */
-.domande{padding:120px 0;background:var(--carta)}
-.domande h2{font-size:clamp(44px,6.4vw,96px)}
-.domande .intro{font-size:19px;max-width:46ch;margin:18px 0 44px}
-.dom-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:36px;align-items:start}
-.foglio{background:#fff;border-radius:14px;padding:8px 22px}
-.dom{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;padding:16px 0;border-bottom:1px dashed var(--acciaio)}
-.dom:last-child{border-bottom:0}
-.dom .n{font-family:var(--f-numero);font-weight:900;font-size:24px;color:var(--blu);min-width:1.3em}
-.dom q{quotes:none;font-weight:700;font-size:17px;line-height:1.3}
-.dom .cat{display:block;font-family:var(--f-comanda);font-size:12px;color:var(--grigio);margin-top:3px}
-.sino{display:flex;gap:6px}
-.sino button{font:700 14px/1 var(--f-comanda);border:2px solid var(--inchiostro);background:transparent;color:var(--inchiostro);border-radius:999px;padding:9px 13px;cursor:pointer;min-width:48px;min-height:42px}
-.sino button:hover{background:#E8EBFB}
-.sino button[aria-pressed="true"]{background:var(--inchiostro);color:#fff}
-.sino button.no[aria-pressed="true"]{background:var(--rosso);border-color:var(--rosso)}
-.scontrino{position:sticky;top:96px;background:var(--blu);color:#fff;border-radius:14px;padding:26px}
-.scontrino h3{margin:0 0 16px;font-family:var(--f-comanda);font-size:14px;letter-spacing:.08em}
-.tot{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
-.tot div{border:2px solid rgba(255,255,255,.5);border-radius:10px;padding:14px}
-.tot .num{font-size:52px}
-.tot small{display:block;font-size:13px;margin-top:6px}
-.scontrino p{margin:0 0 18px;font-size:17px;line-height:1.35}
-.scontrino .piccolo{font-size:13px;opacity:.85;margin:16px 0 0}
-.campanello{display:inline-flex;align-items:center;gap:12px;background:var(--rosso);color:#fff;border:0;border-radius:999px;padding:14px 22px 14px 16px;font:700 16px/1.1 var(--f-titolo);cursor:pointer;text-decoration:none;box-shadow:0 5px 0 #8E1216;transition:transform .12s,box-shadow .12s}
-.campanello:active{transform:translateY(4px);box-shadow:0 1px 0 #8E1216}
-.campanello svg{width:30px;height:18px;flex:none}
-.campanello.suona svg{animation:ding .5s ease}
-@keyframes ding{20%{transform:rotate(-14deg)}45%{transform:rotate(12deg)}70%{transform:rotate(-6deg)}100%{transform:none}}
-@media (max-width:860px){.dom-grid{grid-template-columns:1fr}.scontrino{position:static}.dom{grid-template-columns:auto minmax(0,1fr)}.dom .sino{grid-column:2}}
-
-/* 6. LISTINO: le comande escono dalla stampante */
-.listino{padding:120px 0;background:#fff}
-.listino h2{font-size:clamp(48px,8vw,124px)}
-.listino .intro{font-size:19px;max-width:46ch;margin:18px 0 36px}
-.porta{border-top:3px solid var(--inchiostro);border-bottom:1px dashed var(--acciaio);padding:26px 0 30px;margin:0 0 44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:36px;align-items:start}
-.porta .occhiello{font-family:var(--f-comanda);font-size:13px;letter-spacing:.08em;color:var(--grigio);margin:0}
-.porta h3{font-size:clamp(28px,3.4vw,46px);font-variation-settings:"wdth" 75;font-weight:800;line-height:1.02;margin:10px 0 0;max-width:14ch}
-.porta p.dice{margin:0;font-size:clamp(18px,1.7vw,21px);line-height:1.45}
-.porta p.dice b{font-weight:700}
-.porta .poi{margin:14px 0 0;font-family:var(--f-comanda);font-size:14px;color:var(--grigio)}
-@media (max-width:860px){.porta{grid-template-columns:1fr;gap:16px;padding:22px 0 24px;margin-bottom:34px}.porta h3{max-width:none}}
-.stampante{height:20px;border-radius:10px 10px 0 0;background:var(--inchiostro);position:relative}
-.stampante::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:3px;border-radius:2px;background:#3A3D45}
-.fila{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:0 14px;overflow:hidden}
-.voce{background:var(--carta);font-family:var(--f-comanda);padding:22px 18px 30px;display:flex;flex-direction:column;position:relative;--strappo:var(--carta)}
-.voce::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:10px;background:
-  linear-gradient(135deg,var(--strappo) 33%,transparent 34%) 0 0/14px 10px,
-  linear-gradient(225deg,var(--strappo) 33%,transparent 34%) 0 0/14px 10px}
-.fila{padding-bottom:12px}
-.voce .testa{display:flex;justify-content:space-between;font-size:13px;color:var(--grigio);border-bottom:1px dashed var(--grigio);padding-bottom:10px;margin-bottom:14px}
-.voce h3{font-family:var(--f-titolo);font-variation-settings:"opsz" 48,"wdth" 75;font-weight:800;font-size:32px;line-height:1;margin:0 0 8px}
-.voce .per{font-size:14px;color:var(--grigio);margin:0 0 14px}
-.voce ul{list-style:none;margin:0 0 18px;padding:0;font-size:14px}
-.voce li{padding:4px 0 4px 18px;position:relative}
-.voce li::before{content:"+";position:absolute;left:0;font-weight:700;color:var(--rosso)}
-.voce .prezzo{margin-top:auto;border-top:2px solid var(--inchiostro);padding-top:12px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.voce .prezzo .num{font-size:46px}
-.voce .prezzo small{font-size:13px;color:var(--grigio)}
-.voce.fiducia{background:var(--blu);color:#fff;--strappo:var(--blu)}
-.voce.fiducia .testa,.voce.fiducia .per,.voce.fiducia .prezzo small{color:#DCE2FF}
-.voce.fiducia .testa{border-color:#DCE2FF}
-.voce.fiducia li::before{color:#fff}
-.voce.fiducia .prezzo{border-color:#fff}
-.sotto-listino{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:46px}
-.sotto-listino div{border-top:3px solid var(--inchiostro);padding-top:12px;font-size:15px}
-.sotto-listino b{display:block;font-size:21px;font-variation-settings:"wdth" 75;margin-bottom:4px}
-.sotto-listino .num{font-size:21px}
-@media (max-width:980px){.fila{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:600px){.fila{grid-template-columns:1fr;gap:26px}.sotto-listino{grid-template-columns:1fr}}
-
-/* 7. LO CHEF */
-.chef{background:var(--carta);padding:120px 0}
-.chef-grid{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:64px;align-items:center}
-.foto-chef{display:block;width:100%;max-width:320px;height:auto;border-radius:14px;background:#D9DDE3}
-.chef h2{font-size:clamp(52px,7.6vw,118px)}
-.chef h2 .w{display:inline-block;opacity:.15}
-.chef p{font-size:clamp(18px,1.6vw,21px);max-width:42ch;margin:28px 0 0;line-height:1.45}
-.chef p.oggi{margin-top:0}
-.firma{margin-top:22px;font-family:var(--f-comanda);font-size:14px;color:var(--grigio)}
-.lingue{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.lingue span{font:700 13px/1 var(--f-comanda);border:2px solid var(--inchiostro);padding:8px 10px;border-radius:999px}
-@media (max-width:860px){.chef-grid{grid-template-columns:1fr;gap:30px}.foto-chef{max-width:260px}}
-
-/* 8. REGOLE */
-.regole{background:var(--inchiostro);color:#fff;padding:110px 0}
-.regole h2{font-size:clamp(40px,5.6vw,84px);max-width:16ch}
-.reg-lista{margin:46px 0 0;padding:0;list-style:none;border-top:1px solid #343741}
-.reg-lista li{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1.3fr);gap:24px;padding:24px 0;border-bottom:1px solid #343741;align-items:baseline}
-.reg-lista .num{font-size:28px;color:#8A8F99}
-.reg-lista b{font-size:clamp(22px,2.2vw,30px);font-variation-settings:"wdth" 75;line-height:1.05}
-.reg-lista span{color:#C9CCD3;font-size:17px}
-@media (max-width:760px){.reg-lista li{display:block}.reg-lista .num{display:block;font-size:22px;margin-bottom:6px}.reg-lista b{display:block;margin-bottom:6px}}
-
-/* 9. CHIUSURA */
-.fine{background:var(--blu);color:#fff;padding:22vh 0 14vh;position:relative;overflow:hidden}
-.fine h2{font-size:clamp(64px,13vw,220px)}
-.fine p{font-size:clamp(19px,1.8vw,24px);max-width:36ch;margin:30px 0 36px;line-height:1.35}
-.fine .campanello{font-size:20px;padding:18px 28px 18px 20px}
-.fine .campanello svg{width:40px;height:24px}
-.contatti{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;margin-top:30px;font-family:var(--f-comanda);font-size:15px}
-.copia{border:2px solid #fff;background:transparent;border-radius:999px;padding:8px 12px;font:700 13px/1 var(--f-comanda);cursor:pointer;color:#fff}
-
-.modulo{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px;max-width:760px;margin-top:10px}
-.modulo label{display:flex;flex-direction:column;gap:6px;font-family:var(--f-comanda);font-size:14px}
-.modulo label i{font-style:normal;opacity:.75}
-.modulo .largo{grid-column:1/-1}
-.modulo input:not([type=checkbox]),.modulo textarea{font:500 17px/1.3 var(--f-titolo);color:var(--inchiostro);background:#fff;border:2px solid transparent;border-radius:10px;padding:13px 14px;width:100%}
-.modulo input:focus,.modulo textarea:focus{outline:none;border-color:var(--rosso)}
-.modulo [aria-invalid="true"]{border-color:#FFB4B4!important}
-.modulo .spunta{flex-direction:row;align-items:flex-start;gap:10px;font-size:13px}
-.modulo .obbligo{border-radius:10px;padding:10px 12px;margin:0 -12px;transition:background .2s}
-.modulo .obbligo.manca{background:var(--rosso);color:#fff;animation:scuoti .4s}
-.modulo .obbligo.manca a{color:#fff}
-@keyframes scuoti{25%{transform:translateX(-6px)}50%{transform:translateX(6px)}75%{transform:translateX(-3px)}}
-.modulo .spunta input{width:20px;height:20px;margin:0;flex:none;accent-color:var(--rosso)}
-.trappola{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.invio{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:6px}
-.esito{font-family:var(--f-comanda);font-size:14px}
-@media (max-width:640px){.modulo{grid-template-columns:1fr}}
-footer{background:var(--inchiostro);color:#C9CCD3;font-family:var(--f-comanda);font-size:13px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center;padding-block:22px}
-footer .logo{width:92px;color:#fff;display:block}
-
-/* cursore (solo mouse) */
-.cursore{position:fixed;left:0;top:0;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--rosso);pointer-events:none;z-index:100;display:none;transition:width .2s,height .2s,margin .2s,background .2s}
-.cursore{opacity:0}.cursore.vivo{opacity:1}
-.cursore.grande{width:46px;height:46px;margin:-23px 0 0 -23px;background:transparent;border:2px solid var(--rosso)}
-@media (hover:hover) and (pointer:fine){html.mosso .cursore{display:block}}
-
-/* vista marchio */
-#marchio-vista{padding-top:70px;background:var(--carta)}
-.mb{padding:90px 0;border-bottom:1px solid var(--acciaio)}
-.mb h2{font-size:clamp(40px,6vw,92px);max-width:18ch}
-.mb .intro{font-size:19px;max-width:56ch;margin:22px 0 36px}
-.tav-logo{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px;margin-bottom:18px}
-.tbox{border-radius:14px;padding:40px;display:grid;place-items:center;min-height:230px}
-.tbox svg{width:100%;max-width:560px;height:auto}
-.tbox.m svg{max-width:110px}
-.tbox.b{background:var(--blu);color:#fff}
-.tbox.c{background:#fff;color:var(--inchiostro)}
-.tbox.n{background:var(--inchiostro);color:#fff}
-.tbox.r{background:var(--rosso);color:#fff;--ticket:#fff}
-.colori{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
-.colore{border-radius:12px;overflow:hidden;background:#fff;font-family:var(--f-comanda);font-size:13px}
-.colore i{display:block;height:110px}
-.colore div{padding:12px}
-.colore b{display:block;font-family:var(--f-titolo);font-size:18px}
-.tipi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.tipo{background:#fff;border-radius:12px;padding:24px}
-.tipo .es{font-size:46px;line-height:1;margin:8px 0 12px}
-.tipo small{color:var(--grigio);font-size:14px}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.duo>div{background:#fff;border-radius:12px;padding:24px}
-.duo h3{margin:0 0 12px;font-size:22px;font-variation-settings:"wdth" 75}
-.duo ul{margin:0;padding-left:20px}
-.duo p{margin:0 0 10px;font-family:var(--f-comanda);font-size:15px}
-.prompt{background:var(--inchiostro);color:#E9EBF0;font-family:var(--f-comanda);font-size:14px;padding:18px;border-radius:12px;white-space:pre-wrap}
-.prompts{display:grid;gap:14px}
-.spot{display:grid;grid-template-columns:270px minmax(0,1fr);gap:28px;align-items:start}
-.spot video{width:270px;max-width:100%;border-radius:14px;background:#000}
-@media (max-width:760px){.spot{grid-template-columns:1fr}}
-.prompts h3{margin:12px 0 0;font-size:21px;font-variation-settings:"wdth" 75}
-@media (max-width:860px){.tav-logo,.tipi,.duo{grid-template-columns:1fr}.colori{grid-template-columns:repeat(2,minmax(0,1fr))}}
-
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style>
-
+<link rel="stylesheet" href="css/sito.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "@id": "https://www.alpass.it/#alpass", "name": "al pass!", "alternateName": "ALPASS", "url": "https://www.alpass.it/", "logo": "https://www.alpass.it/favicon.png", "image": "https://www.alpass.it/og.png", "description": "Ti rendiamo facile da trovare e da prenotare, da 190 € al mese. Se vuoi, lo chef guarda con te quanto ti lascia ogni piatto. Il primo controllo è gratis.", "email": "info@alpass.it", "telephone": "+39 350 066 3789", "priceRange": "da 190 a 790 € al mese", "areaServed": {"@type": "Country", "name": "Italia"}, "knowsLanguage": ["it", "fr", "es", "en", "ar"], "founder": {"@type": "Person", "name": "Ilias", "jobTitle": "Chef e fondatore"}, "makesOffer": [{"@type": "Offer", "name": "Farsi trovare", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 190, "priceCurrency": "EUR", "unitCode": "MON", "valueAddedTaxIncluded": false}}, {"@type": "Offer", "name": "Farsi scegliere", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 390, "priceCurrency": "EUR", "unitCode": "MON", "valueAddedTaxIncluded": false}}, {"@type": "Offer", "name": "Farsi prenotare", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 790, "priceCurrency": "EUR", "unitCode": "MON", "valueAddedTaxIncluded": false}}, {"@type": "Offer", "name": "Chef di fiducia", "priceSpecification": {"@type": "UnitPriceSpecification", "price": 290, "priceCurrency": "EUR", "unitCode": "MON", "valueAddedTaxIncluded": false}}]}</script>
 </head>
 <body>
-<div class="cursore" aria-hidden="true"></div>
+<a class="salta" href="#contenuto">Vai al contenuto</a>
+<header class="testata"><div class="corpo">
+<a class="logo" href="#contenuto" aria-label="al pass!, pagina iniziale"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="al pass!" class="logo-ss" viewBox="-20 -250 2780 987"><defs><mask id="sst" maskUnits="userSpaceOnUse" x="-100" y="-400" width="3180" height="1400"><rect x="-100" y="-400" width="3180" height="1400" fill="#fff"/><g class="ss-taglio"><path d="M2118.927734375 -13.7142333984375Q2058.070556640625 -13.7142333984375 2020.7101440429688 2.500091552734375Q1983.3497314453125 18.71441650390625 1965.8517456054688 45.78594970703125Q1948.353759765625 72.85748291015625 1947.9151000976562 105.71478271484375Q1947.4764404296875 138.57208251953125 1961.349609375 171.143798828125L2099.828857421875 182.28668212890625Q2094.5634765625 162.57208251953125 2094.9783935546875 142.64324951171875Q2095.393310546875 122.71441650390625 2105.7210693359375 109.0Q2116.048828125 95.28558349609375 2139.6201171875 95.28558349609375Q2163.04833984375 95.28558349609375 2175.9678955078125 107.85693359375Q2188.887451171875 120.42828369140625 2191.8291015625 138.99981689453125Q2195.200439453125 160.2857666015625 2185.3880615234375 175.00018310546875Q2175.57568359375 189.714599609375 2156.675048828125 200.71469116210938Q2137.7744140625 211.71478271484375 2113.561767578125 223.00054931640625Q2090.161376953125 234.00054931640625 2066.27001953125 248.21478271484375Q2042.378662109375 262.42901611328125 2022.8470458984375 282.0718078613281Q2003.3154296875 301.714599609375 1994.0996704101562 329.2145080566406Q1984.8839111328125 356.71441650390625 1990.8118896484375 394.14288330078125Q1997.667724609375 437.42864990234375 2022.95458984375 470.3572082519531Q2048.241455078125 503.2857666015625 2092.4989013671875 522.5Q2136.75634765625 541.7142333984375 2199.0419921875 541.7142333984375Q2266.184326171875 541.7142333984375 2305.485595703125 519.7143249511719Q2344.786865234375 497.71441650390625 2358.246337890625 460.9285583496094Q2371.705810546875 424.1427001953125 2360.149658203125 379.1419677734375L2227.284423828125 362.856201171875Q2230.991455078125 378.142333984375 2229.04052734375 393.785400390625Q2227.089599609375 409.428466796875 2216.7342529296875 420.7142333984375Q2206.37890625 432.0 2183.379150390625 432.0Q2160.6650390625 432.0 2149.6519775390625 420.64288330078125Q2138.638916015625 409.2857666015625 2136.37646484375 395.0Q2134.2041015625 381.28558349609375 2141.5595703125 369.99981689453125Q2148.9150390625 358.71405029296875 2165.9775390625 348.2854919433594Q2183.0400390625 337.85693359375 2208.88330078125 325.1427001953125Q2239.266845703125 310.428466796875 2266.0897216796875 294.428466796875Q2292.91259765625 278.428466796875 2312.064453125 258.6427001953125Q2331.21630859375 238.85693359375 2339.473876953125 212.0711669921875Q2347.7314453125 185.285400390625 2341.8486328125 148.14251708984375Q2335.218994140625 106.285400390625 2310.001708984375 69.28549194335938Q2284.784423828125 32.28558349609375 2238.213134765625 9.285675048828125Q2191.641845703125 -13.7142333984375 2118.927734375 -13.7142333984375Z" fill="#000" stroke="#000" stroke-width="34" stroke-linejoin="round"/></g></mask></defs><g transform="scale(1,-1) translate(0,-447)"><g fill="currentColor"><path d="M147.1419677734375 -12.85711669921875Q112.57061767578125 -12.85711669921875 83.35647583007812 3.0Q54.142333984375 18.85711669921875 36.285308837890625 49.428466796875Q18.42828369140625 79.99981689453125 18.42828369140625 124.14251708984375Q18.42828369140625 163.99981689453125 32.71405029296875 191.428466796875Q46.99981689453125 218.85711669921875 70.71414184570312 237.07144165039062Q94.428466796875 255.2857666015625 122.35702514648438 267.2143249511719Q150.28558349609375 279.14288330078125 177.42828369140625 288.85711669921875Q204.14251708984375 298.7142333984375 223.21377563476562 308.2856750488281Q242.2850341796875 317.85711669921875 252.85629272460938 332.2142333984375Q263.42755126953125 346.57135009765625 263.42755126953125 369.99981689453125Q263.42755126953125 392.0 253.71331787109375 408.57135009765625Q243.99908447265625 425.1427001953125 219.57080078125 425.1427001953125Q201.28521728515625 425.1427001953125 191.14242553710938 414.35693359375Q180.9996337890625 403.5711669921875 177.71395874023438 383.6424255371094Q174.42828369140625 363.71368408203125 176.71405029296875 335.856201171875L35.28521728515625 344.14215087890625Q31.4281005859375 386.85675048828125 40.285308837890625 423.1426086425781Q49.14251708984375 459.428466796875 72.64251708984375 486.1427917480469Q96.14251708984375 512.8571166992188 134.7138671875 527.2856750488281Q173.28521728515625 541.7142333984375 228.14215087890625 541.7142333984375Q297.28466796875 541.7142333984375 338.0703430175781 517.3571166992188Q378.85601806640625 493.0 396.7132263183594 444.9285583496094Q414.5704345703125 396.85711669921875 414.5704345703125 325.85693359375V179.14324951171875Q414.5704345703125 152.28594970703125 416.7132263183594 119.85739135742188Q418.85601806640625 87.4288330078125 422.28448486328125 55.857391357421875Q425.71295166015625 24.28594970703125 429.99853515625 0.0H297.7127685546875Q289.1416015625 33.14288330078125 285.2845764160156 59.78594970703125Q281.42755126953125 86.42901611328125 277.99908447265625 117.857666015625H258.8565673828125Q253.142333984375 74.14324951171875 238.8565673828125 45.000274658203125Q224.57080078125 15.8572998046875 201.999267578125 1.500091552734375Q179.427734375 -12.85711669921875 147.1419677734375 -12.85711669921875ZM209.42791748046875 112.0Q221.999267578125 112.0 230.78494262695312 116.2857666015625Q239.57061767578125 120.571533203125 245.85629272460938 128.14306640625Q252.1419677734375 135.714599609375 255.92764282226562 144.85757446289062Q259.71331787109375 154.00054931640625 262.28466796875 162.7149658203125V279.999267578125L295.2843017578125 272.0Q282.99871826171875 260.85711669921875 267.85601806640625 252.78567504882812Q252.71331787109375 244.7142333984375 237.49917602539062 237.78567504882812Q222.2850341796875 230.85711669921875 208.07089233398438 223.85711669921875Q193.85675048828125 216.85711669921875 182.99972534179688 208.42855834960938Q172.1427001953125 200.0 165.49990844726562 188.85711669921875Q158.85711669921875 177.7142333984375 158.85711669921875 162.428466796875Q158.85711669921875 138.85693359375 173.92837524414062 125.428466796875Q188.9996337890625 112.0 209.42791748046875 112.0Z M490.85638427734375 0.0V697.142333984375H643.7135009765625V0.0Z M820.8563842773438 -147.142333984375V253.85748291015625V528.0H934.5713500976562L937.9998168945312 380.71368408203125H959.57080078125Q965.57080078125 422.14306640625 978.1422424316406 458.57171630859375Q990.7136840820312 495.0003662109375 1014.3564758300781 518.2858581542969Q1037.999267578125 541.5713500976562 1075.427490234375 541.5713500976562Q1118.5703125 541.5713500976562 1155.7130126953125 508.571533203125Q1192.855712890625 475.57171630859375 1215.2841796875 412.2146911621094Q1237.712646484375 348.857666015625 1237.712646484375 258.28594970703125Q1237.712646484375 168.2857666015625 1215.8555908203125 107.64288330078125Q1193.99853515625 47.0 1158.42724609375 16.714324951171875Q1122.85595703125 -13.57135009765625 1081.71337890625 -13.57135009765625Q1051.71337890625 -13.57135009765625 1028.070556640625 3.3572998046875Q1004.427734375 20.28594970703125 987.4278259277344 52.64324951171875Q970.4279174804688 85.00054931640625 957.9994506835938 131.2864990234375H935.1427001953125Q943.7140502929688 102.2864990234375 952.9281921386719 66.71524047851562Q962.142333984375 31.14398193359375 968.4993591308594 -1.6416015625Q974.8563842773438 -34.42718505859375 974.8563842773438 -54.99871826171875V-147.142333984375ZM1026.71337890625 109.14324951171875Q1040.28466796875 109.14324951171875 1052.35595703125 124.64324951171875Q1064.42724609375 140.14324951171875 1072.141357421875 174.07180786132812Q1079.85546875 208.0003662109375 1079.85546875 261.0003662109375Q1079.85546875 314.42901611328125 1072.0698852539062 347.8575744628906Q1064.2843017578125 381.2861328125 1051.8558959960938 397.0718078613281Q1039.427490234375 412.85748291015625 1025.1419677734375 412.85748291015625Q1008.2850341796875 412.85748291015625 998.4993591308594 395.92901611328125Q988.7136840820312 379.00054931640625 983.57080078125 355.07208251953125Q978.4279174804688 331.14361572265625 976.6421508789062 307.3579406738281Q974.8563842773438 283.572265625 974.8563842773438 268.85784912109375V254.5718994140625Q974.8563842773438 247.428466796875 976.0707092285156 230.92828369140625Q977.2850341796875 214.4281005859375 979.9993591308594 193.35675048828125Q982.7136840820312 172.285400390625 988.2136840820312 153.28558349609375Q993.7136840820312 134.2857666015625 1003.2850341796875 121.71450805664062Q1012.8563842773438 109.14324951171875 1026.71337890625 109.14324951171875Z M1401.1419677734375 -12.85711669921875Q1366.570556640625 -12.85711669921875 1337.3564453125 3.0Q1308.142333984375 18.85711669921875 1290.2852783203125 49.428466796875Q1272.42822265625 79.99981689453125 1272.42822265625 124.14251708984375Q1272.42822265625 163.99981689453125 1286.7139892578125 191.428466796875Q1300.999755859375 218.85711669921875 1324.714111328125 237.07144165039062Q1348.428466796875 255.2857666015625 1376.3570556640625 267.2143249511719Q1404.28564453125 279.14288330078125 1431.42822265625 288.85711669921875Q1458.142578125 298.7142333984375 1477.2138061523438 308.2856750488281Q1496.2850341796875 317.85711669921875 1506.8562622070312 332.2142333984375Q1517.427490234375 346.57135009765625 1517.427490234375 369.99981689453125Q1517.427490234375 392.0 1507.7132568359375 408.57135009765625Q1497.9990234375 425.1427001953125 1473.57080078125 425.1427001953125Q1455.28515625 425.1427001953125 1445.1423950195312 414.35693359375Q1434.9996337890625 403.5711669921875 1431.7139282226562 383.6424255371094Q1428.42822265625 363.71368408203125 1430.714111328125 335.856201171875L1289.28515625 344.14215087890625Q1285.4281005859375 386.85675048828125 1294.2853393554688 423.1426086425781Q1303.142578125 459.428466796875 1326.642578125 486.1427917480469Q1350.142578125 512.8571166992188 1388.7138671875 527.2856750488281Q1427.28515625 541.7142333984375 1482.14208984375 541.7142333984375Q1551.28466796875 541.7142333984375 1592.0703125 517.3571166992188Q1632.85595703125 493.0 1650.7131958007812 444.9285583496094Q1668.5704345703125 396.85711669921875 1668.5704345703125 325.85693359375V179.14324951171875Q1668.5704345703125 152.28594970703125 1670.7131958007812 119.85739135742188Q1672.85595703125 87.4288330078125 1676.284423828125 55.857391357421875Q1679.712890625 24.28594970703125 1683.99853515625 0.0H1551.7127685546875Q1543.1416015625 33.14288330078125 1539.2845458984375 59.78594970703125Q1535.427490234375 86.42901611328125 1531.9990234375 117.857666015625H1512.8565673828125Q1507.142333984375 74.14324951171875 1492.8565673828125 45.000274658203125Q1478.57080078125 15.8572998046875 1455.999267578125 1.500091552734375Q1433.427734375 -12.85711669921875 1401.1419677734375 -12.85711669921875ZM1463.427978515625 112.0Q1475.999267578125 112.0 1484.784912109375 116.2857666015625Q1493.570556640625 120.571533203125 1499.8562622070312 128.14306640625Q1506.1419677734375 135.714599609375 1509.9276733398438 144.85757446289062Q1513.71337890625 154.00054931640625 1516.28466796875 162.7149658203125V279.999267578125L1549.2843017578125 272.0Q1536.998779296875 260.85711669921875 1521.8560791015625 252.78567504882812Q1506.71337890625 244.7142333984375 1491.4992065429688 237.78567504882812Q1476.2850341796875 230.85711669921875 1462.0708618164062 223.85711669921875Q1447.856689453125 216.85711669921875 1436.9996948242188 208.42855834960938Q1426.1427001953125 200.0 1419.4999389648438 188.85711669921875Q1412.857177734375 177.7142333984375 1412.857177734375 162.428466796875Q1412.857177734375 138.85693359375 1427.9284057617188 125.428466796875Q1442.9996337890625 112.0 1463.427978515625 112.0Z"/><path d="M1915.99951171875 -13.7142333984375Q1855.142333984375 -13.7142333984375 1815.2137451171875 2.500091552734375Q1775.28515625 18.71441650390625 1753.49951171875 45.78594970703125Q1731.7138671875 72.85748291015625 1726.071044921875 105.71478271484375Q1720.42822265625 138.57208251953125 1729.1427001953125 171.143798828125L1865.85693359375 182.28668212890625Q1863.714111328125 162.57208251953125 1867.285400390625 142.64324951171875Q1870.856689453125 122.71441650390625 1883.3566284179688 109.0Q1895.8565673828125 95.28558349609375 1919.427978515625 95.28558349609375Q1942.856201171875 95.28558349609375 1953.78466796875 107.85693359375Q1964.713134765625 120.42828369140625 1964.713134765625 138.99981689453125Q1964.713134765625 160.2857666015625 1952.5702514648438 175.00018310546875Q1940.4273681640625 189.714599609375 1919.7844848632812 200.71469116210938Q1899.1416015625 211.71478271484375 1873.1416015625 223.00054931640625Q1847.9989013671875 234.00054931640625 1821.856201171875 248.21478271484375Q1795.7135009765625 262.42901611328125 1773.07080078125 282.0718078613281Q1750.4281005859375 301.714599609375 1736.8567504882812 329.2145080566406Q1723.285400390625 356.71441650390625 1723.285400390625 394.14288330078125Q1723.285400390625 437.42864990234375 1743.3568115234375 470.3572082519531Q1763.42822265625 503.2857666015625 1804.6424560546875 522.5Q1845.856689453125 541.7142333984375 1908.142333984375 541.7142333984375Q1975.284912109375 541.7142333984375 2018.070556640625 519.7143249511719Q2060.856201171875 497.71441650390625 2080.1419677734375 460.9285583496094Q2099.427734375 424.1427001953125 2094.9990234375 379.1419677734375L1964.71337890625 362.856201171875Q1965.9990234375 378.142333984375 1961.5704956054688 393.785400390625Q1957.1419677734375 409.428466796875 1944.9992065429688 420.7142333984375Q1932.8564453125 432.0 1909.8565673828125 432.0Q1887.142578125 432.0 1877.9283447265625 420.64288330078125Q1868.714111328125 409.2857666015625 1868.714111328125 395.0Q1868.714111328125 381.28558349609375 1877.85693359375 369.99981689453125Q1886.999755859375 358.71405029296875 1905.7139892578125 348.2854919433594Q1924.42822265625 337.85693359375 1952.28515625 325.1427001953125Q1984.999267578125 310.428466796875 2014.3563232421875 294.428466796875Q2043.71337890625 278.428466796875 2065.9990234375 258.6427001953125Q2088.28466796875 238.85693359375 2100.78466796875 212.0711669921875Q2113.28466796875 185.285400390625 2113.28466796875 148.14251708984375Q2113.28466796875 106.285400390625 2093.927490234375 69.28549194335938Q2074.5703125 32.28558349609375 2031.6419067382812 9.285675048828125Q1988.7135009765625 -13.7142333984375 1915.99951171875 -13.7142333984375Z" mask="url(#sst)"/><g class="ss-davanti"><path d="M2118.927734375 -13.7142333984375Q2058.070556640625 -13.7142333984375 2020.7101440429688 2.500091552734375Q1983.3497314453125 18.71441650390625 1965.8517456054688 45.78594970703125Q1948.353759765625 72.85748291015625 1947.9151000976562 105.71478271484375Q1947.4764404296875 138.57208251953125 1961.349609375 171.143798828125L2099.828857421875 182.28668212890625Q2094.5634765625 162.57208251953125 2094.9783935546875 142.64324951171875Q2095.393310546875 122.71441650390625 2105.7210693359375 109.0Q2116.048828125 95.28558349609375 2139.6201171875 95.28558349609375Q2163.04833984375 95.28558349609375 2175.9678955078125 107.85693359375Q2188.887451171875 120.42828369140625 2191.8291015625 138.99981689453125Q2195.200439453125 160.2857666015625 2185.3880615234375 175.00018310546875Q2175.57568359375 189.714599609375 2156.675048828125 200.71469116210938Q2137.7744140625 211.71478271484375 2113.561767578125 223.00054931640625Q2090.161376953125 234.00054931640625 2066.27001953125 248.21478271484375Q2042.378662109375 262.42901611328125 2022.8470458984375 282.0718078613281Q2003.3154296875 301.714599609375 1994.0996704101562 329.2145080566406Q1984.8839111328125 356.71441650390625 1990.8118896484375 394.14288330078125Q1997.667724609375 437.42864990234375 2022.95458984375 470.3572082519531Q2048.241455078125 503.2857666015625 2092.4989013671875 522.5Q2136.75634765625 541.7142333984375 2199.0419921875 541.7142333984375Q2266.184326171875 541.7142333984375 2305.485595703125 519.7143249511719Q2344.786865234375 497.71441650390625 2358.246337890625 460.9285583496094Q2371.705810546875 424.1427001953125 2360.149658203125 379.1419677734375L2227.284423828125 362.856201171875Q2230.991455078125 378.142333984375 2229.04052734375 393.785400390625Q2227.089599609375 409.428466796875 2216.7342529296875 420.7142333984375Q2206.37890625 432.0 2183.379150390625 432.0Q2160.6650390625 432.0 2149.6519775390625 420.64288330078125Q2138.638916015625 409.2857666015625 2136.37646484375 395.0Q2134.2041015625 381.28558349609375 2141.5595703125 369.99981689453125Q2148.9150390625 358.71405029296875 2165.9775390625 348.2854919433594Q2183.0400390625 337.85693359375 2208.88330078125 325.1427001953125Q2239.266845703125 310.428466796875 2266.0897216796875 294.428466796875Q2292.91259765625 278.428466796875 2312.064453125 258.6427001953125Q2331.21630859375 238.85693359375 2339.473876953125 212.0711669921875Q2347.7314453125 185.285400390625 2341.8486328125 148.14251708984375Q2335.218994140625 106.285400390625 2310.001708984375 69.28549194335938Q2284.784423828125 32.28558349609375 2238.213134765625 9.285675048828125Q2191.641845703125 -13.7142333984375 2118.927734375 -13.7142333984375Z"/></g></g><g class="esclam"><g transform="translate(-170,0)"><path class="tk" style="fill:var(--ticket,#E4252B)" fill-rule="evenodd" d="M2613,697 L2819,697 L2819,260 L2793,218 L2768,260 L2742,218 L2716,260 L2690,218 L2664,260 L2639,218 L2613,260 Z M2692,633 a24,24 0 1,0 48,0 a24,24 0 1,0 -48,0 Z"/><path fill="currentColor" d="M2567,0 L2865,0 L2865,33 L2567,33 Z M2609,33 A107,107 0 0,0 2823,33 Z M2696,138 L2736,138 L2736,171 L2696,171 Z"/></g></g></g></svg></a>
+<nav id="nav" aria-label="Menù principale"><a href="#metodo">Che cosa facciamo</a><a href="app.html">L'app</a><a href="#prezzi">Prezzi</a><a href="#chef">Lo chef</a><a href="#guide">Guide</a></nav>
+<a class="btn" href="#contatto">Controllo gratuito</a>
+<button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menù</button>
+</div></header>
+<main id="contenuto">
+<section class="apertura storia su-blu" id="storia"><div class="palco">
+<div class="ora" aria-hidden="true"></div>
+<div class="corpo">
+<article class="scena prima-scena" data-ora="19:42"><div class="detto"><p class="quando">19:42</p><h1>Ti hanno cercato. Hanno cenato da un altro.</h1>
+<p class="intro">Siamo un'agenzia per ristoranti guidata da uno chef. Ti rendiamo facile da trovare e da prenotare. E se vuoi, lo chef guarda con te quanto ti lascia ogni piatto.</p><div class="azioni"><a class="btn" href="#contatto">Chiedi il controllo gratuito</a><a class="btn vuoto" href="https://wa.me/393500663789?text=Ciao%20Ilias%2C%20vorrei%20il%20controllo%20gratuito.%20Il%20mio%20locale%20%C3%A8%3A%20">Scrivici su WhatsApp</a></div></div>
+<div class="vista"><div class="telefono "><div class="schermo"><p class="cerca">trattoria aperta stasera</p><ul class="ris"><li class=""><b>Osteria Modello</b><span>4,3 <i class="s1"></i> (212)</span><span class="bene">Aperto, chiude alle 23:30</span><span class="chip"><em>Menù</em><em>Prenota</em></span></li><li class=""><b>Pizzeria Campione</b><span>4,2 <i class="s1"></i> (340)</span><span class="bene">Aperto, chiude alle 24</span><span class="chip"><em>Menù</em><em>Chiama</em></span></li><li class="mia"><b>Trattoria Esempio</b><span>4,1 <i class="s1"></i> (96)</span><span class="male">Orari da confermare</span><span class="chip"><em class="no">Nessun menù</em></span></li></ul></div></div></div></article>
+<article class="scena" data-ora="19:42"><div class="detto"><p class="quando">19:42</p><h2>Sabato sera, in quattro cercano dove cenare</h2>
+<p class="intro">Il tuo locale c'è. Ma è l'unico con gli orari da confermare, e il menù non c'è.</p><p class="piccolo nota-es">Il locale e la storia sono inventati.</p></div>
+<div class="vista"><div class="telefono "><div class="schermo"><p class="cerca">trattoria aperta stasera</p><ul class="ris"><li class=""><b>Osteria Modello</b><span>4,3 <i class="s1"></i> (212)</span><span class="bene">Aperto, chiude alle 23:30</span><span class="chip"><em>Menù</em><em>Prenota</em></span></li><li class=""><b>Pizzeria Campione</b><span>4,2 <i class="s1"></i> (340)</span><span class="bene">Aperto, chiude alle 24</span><span class="chip"><em>Menù</em><em>Chiama</em></span></li><li class="mia"><b>Trattoria Esempio</b><span>4,1 <i class="s1"></i> (96)</span><span class="male">Orari da confermare</span><span class="chip"><em class="no">Nessun menù</em></span></li></ul></div></div></div></article>
+<article class="scena" data-ora="19:43"><div class="detto"><p class="quando">19:43</p><h2>Aprono la tua scheda e leggono questa</h2>
+<p class="intro">La critica è giusta. Ma è lì da tre settimane e non ha risposto nessuno. Chi legge pensa che succeda ancora.</p></div>
+<div class="vista"><div class="telefono "><div class="schermo"><div class="tst"><b>Trattoria Esempio</b><span>4,1 <i class="s1"></i> 96 recensioni</span></div><div class="rec"><p class="chi"><b>Giulia R.</b><span>3 settimane fa</span></p><span class="st" role="img" aria-label="2 stelle su 5"><i></i><i></i><i class="v"></i><i class="v"></i><i class="v"></i></span><p>Pasta buonissima, ma l'abbiamo aspettata 50 minuti e nessuno è passato a dirci niente. Con due bambini è stata dura.</p></div><p class="vuota">Nessuna risposta del locale</p><div class="rec"><p class="chi"><b>Paolo M.</b><span>un mese fa</span></p><span class="st" role="img" aria-label="5 stelle su 5"><i></i><i></i><i></i><i></i><i></i></span><p>Gli agnolotti sono come quelli di mia nonna.</p></div><p class="vuota">Nessuna risposta del locale</p></div></div></div></article>
+<article class="scena" data-ora="19:44"><div class="detto"><p class="quando">19:44</p><h2>Provano a chiamare. Squilla a vuoto</h2>
+<p class="intro">Sei in pieno servizio. Dopo quattro squilli chiudono e prenotano all'Osteria Modello. La chiamata persa la vedi a mezzanotte, quando hanno già cenato.</p></div>
+<div class="vista"><div class="telefono scuro"><div class="schermo"><div class="chiama"><p>Trattoria Esempio</p><b>Nessuna risposta</b><span>4 squilli, chiamata chiusa</span><i class="giu"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 9c-2.6 0-5.100.4-7.400 1.200-.9.3-1.600 1.200-1.600 2.200v2.300c0 .8.8 1.400 1.600 1.200l2.900-.8c.6-.2 1-.7 1-1.300v-1.700a14 14 0 0 1 7 0v1.700c0 .6.4 1.100 1 1.300l2.900.8c.8.2 1.600-.4 1.600-1.200v-2.300c0-1-.7-1.900-1.600-2.200A22 22 0 0 0 12 9z"/></svg></i></div></div></div></div></article>
+<article class="scena dopo" data-ora="19:42"><div class="detto"><p class="quando">19:42</p><h2>Torniamo indietro. Stavolta ci siamo noi</h2>
+<p class="intro">Stesso sabato, ma lavoriamo insieme da due mesi. Orari confermati, menù da leggere, un pulsante per prenotare. Il voto è lo stesso: quello lo danno i clienti.</p></div>
+<div class="vista"><div class="telefono "><div class="schermo"><p class="cerca">trattoria aperta stasera</p><ul class="ris"><li class=""><b>Osteria Modello</b><span>4,3 <i class="s1"></i> (212)</span><span class="bene">Aperto, chiude alle 23:30</span><span class="chip"><em>Menù</em><em>Prenota</em></span></li><li class=""><b>Pizzeria Campione</b><span>4,2 <i class="s1"></i> (340)</span><span class="bene">Aperto, chiude alle 24</span><span class="chip"><em>Menù</em><em>Chiama</em></span></li><li class="mia su"><b>Trattoria Esempio</b><span>4,1 <i class="s1"></i> (96)</span><span class="bene">Aperto, chiude alle 23:30</span><span class="chip"><em>Menù</em><em>Prenota</em></span></li></ul></div></div></div></article>
+<article class="scena dopo" data-ora="19:43"><div class="detto"><p class="quando">19:43</p><h2>La stessa critica, con una risposta</h2>
+<p class="intro">Adesso chi legge sa che cosa è successo e che cosa è cambiato. Tu ce lo racconti, noi lo scriviamo entro 48 ore lavorative.</p></div>
+<div class="vista"><div class="telefono "><div class="schermo"><div class="tst"><b>Trattoria Esempio</b><span>4,1 <i class="s1"></i> 96 recensioni</span></div><div class="rec"><p class="chi"><b>Giulia R.</b><span>3 settimane fa</span></p><span class="st" role="img" aria-label="2 stelle su 5"><i></i><i></i><i class="v"></i><i class="v"></i><i class="v"></i></span><p>Pasta buonissima, ma l'abbiamo aspettata 50 minuti e nessuno è passato a dirci niente. Con due bambini è stata dura.</p></div><div class="risp"><p class="chi"><b>Risposta del proprietario</b><span>il giorno dopo</span></p><p>Buongiorno Giulia, ha ragione, dovevamo avvisarla. In cucina mancava una persona. Adesso, se un piatto tarda, passiamo subito al tavolo. Franco, il titolare</p></div><div class="rec"><p class="chi"><b>Paolo M.</b><span>un mese fa</span></p><span class="st" role="img" aria-label="5 stelle su 5"><i></i><i></i><i></i><i></i><i></i></span><p>Gli agnolotti sono come quelli di mia nonna.</p></div><div class="risp"><p class="chi"><b>Risposta del proprietario</b></p><p>Grazie Paolo! Li chiudiamo a mano ogni mattina.</p></div></div></div></div></article>
+<article class="scena dopo" data-ora="19:51"><div class="detto"><p class="quando">19:51</p><h2>Prenotano con un messaggio</h2>
+<p class="intro">Un telefono ti dà quattro squilli. Un messaggio ti dà qualche minuto: rispondi fra una comanda e l'altra e confermi il tavolo.</p></div>
+<div class="vista"><div class="telefono "><div class="schermo"><div class="tst"><b>Trattoria Esempio</b><span>Prenotazioni</span></div><div class="chat"><p class="lei">Buonasera, vorrei prenotare per stasera alle 20:45. Siamo in 4. Marta<time>19:44</time></p><p class="noi">Buonasera Marta, tavolo confermato: 4 persone alle 20:45. A dopo! Franco<time>19:51</time></p></div></div></div></div></article>
+<article class="scena dopo" data-ora="21:05"><div class="detto"><p class="quando">21:05</p><h2>Cenano da te. Con 40 grammi di troppo</h2>
+<p class="intro">Qui entra lo chef. La ricetta dice 220 grammi di carne cruda, sulla bilancia ce ne sono 260. In cucina nessuno se n'era accorto.</p></div>
+<div class="vista"><div class="banco"><div class="binario"></div><div class="comanda"><p><b>TAVOLO 7</b><b>4 COPERTI</b></p><p><span>MARTA</span><span>20:45</span></p><hr><p><span>2 TAGLIATA</span></p><p><span>1 AGNOLOTTI</span></p><p><span>1 RISOTTO</span></p></div>
+<div class="bilancia"><p>La bilancia dice</p><div class="cifra"><span class="punti" data-t="260" data-c="arancio">260</span><small>g</small></div><div class="dose" aria-hidden="true"><i></i><i></i></div><p class="sotto-dose"><span>la ricetta, 220 g</span><span>in più, 40 g</span></p></div></div></div></article>
+<article class="scena dopo" data-ora="23:40"><div class="detto"><p class="quando">23:40</p><h2>Il tavolo c'era. Il guadagno usciva dalla cucina</h2>
+<p class="intro">La dose torna a 220 grammi, poi si passa agli altri piatti. In cucina pesi tu, i conti li fa lo chef.</p><div class="azioni"><a class="btn" href="#contatto">Chiedi il controllo gratuito</a></div><p class="piccolo nota-es">Numeri d'esempio. Quanti tavoli arrivano davvero non te lo può promettere nessuno.</p></div>
+<div class="vista"><div class="banco stampa"><div class="feritoia"><div class="comanda conto"><p><b>TAGLIATA</b><b>MANZO CRUDO</b></p><hr><p><span>LA RICETTA</span><span>220 g</span></p><p><span>LA BILANCIA</span><span>260 g</span></p><p class="nero"><b>IN PIÙ</b><b>40 g</b></p><p><span>A 24 € AL CHILO</span><span>0,96 €</span></p><p><span>PORZIONI AL MESE</span><span>80</span></p><hr><p class="tot"><b>AL MESE</b><b>77 €</b></p></div></div><div class="bocca"></div>
+<div class="bilancia"><div class="cifra"><span class="punti" data-t="77">77</span><small>€ al mese,<br>su un piatto solo</small></div></div></div></div></article>
+</div></div></section>
 
-<header class="top" id="testata">
-  <div class="wrap">
-    <a class="logo" href="#apertura" aria-label="al pass!, torna all'inizio"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="al pass!" class="logo-ss" viewBox="-20 -250 2780 987"><defs><mask id="ssm1" maskUnits="userSpaceOnUse" x="-100" y="-400" width="3180" height="1400"><rect x="-100" y="-400" width="3180" height="1400" fill="#fff"/><g class="ss-taglio"><path d="M2118.927734375 -13.7142333984375Q2058.070556640625 -13.7142333984375 2020.7101440429688 2.500091552734375Q1983.3497314453125 18.71441650390625 1965.8517456054688 45.78594970703125Q1948.353759765625 72.85748291015625 1947.9151000976562 105.71478271484375Q1947.4764404296875 138.57208251953125 1961.349609375 171.143798828125L2099.828857421875 182.28668212890625Q2094.5634765625 162.57208251953125 2094.9783935546875 142.64324951171875Q2095.393310546875 122.71441650390625 2105.7210693359375 109.0Q2116.048828125 95.28558349609375 2139.6201171875 95.28558349609375Q2163.04833984375 95.28558349609375 2175.9678955078125 107.85693359375Q2188.887451171875 120.42828369140625 2191.8291015625 138.99981689453125Q2195.200439453125 160.2857666015625 2185.3880615234375 175.00018310546875Q2175.57568359375 189.714599609375 2156.675048828125 200.71469116210938Q2137.7744140625 211.71478271484375 2113.561767578125 223.00054931640625Q2090.161376953125 234.00054931640625 2066.27001953125 248.21478271484375Q2042.378662109375 262.42901611328125 2022.8470458984375 282.0718078613281Q2003.3154296875 301.714599609375 1994.0996704101562 329.2145080566406Q1984.8839111328125 356.71441650390625 1990.8118896484375 394.14288330078125Q1997.667724609375 437.42864990234375 2022.95458984375 470.3572082519531Q2048.241455078125 503.2857666015625 2092.4989013671875 522.5Q2136.75634765625 541.7142333984375 2199.0419921875 541.7142333984375Q2266.184326171875 541.7142333984375 2305.485595703125 519.7143249511719Q2344.786865234375 497.71441650390625 2358.246337890625 460.9285583496094Q2371.705810546875 424.1427001953125 2360.149658203125 379.1419677734375L2227.284423828125 362.856201171875Q2230.991455078125 378.142333984375 2229.04052734375 393.785400390625Q2227.089599609375 409.428466796875 2216.7342529296875 420.7142333984375Q2206.37890625 432.0 2183.379150390625 432.0Q2160.6650390625 432.0 2149.6519775390625 420.64288330078125Q2138.638916015625 409.2857666015625 2136.37646484375 395.0Q2134.2041015625 381.28558349609375 2141.5595703125 369.99981689453125Q2148.9150390625 358.71405029296875 2165.9775390625 348.2854919433594Q2183.0400390625 337.85693359375 2208.88330078125 325.1427001953125Q2239.266845703125 310.428466796875 2266.0897216796875 294.428466796875Q2292.91259765625 278.428466796875 2312.064453125 258.6427001953125Q2331.21630859375 238.85693359375 2339.473876953125 212.0711669921875Q2347.7314453125 185.285400390625 2341.8486328125 148.14251708984375Q2335.218994140625 106.285400390625 2310.001708984375 69.28549194335938Q2284.784423828125 32.28558349609375 2238.213134765625 9.285675048828125Q2191.641845703125 -13.7142333984375 2118.927734375 -13.7142333984375Z" fill="#000" stroke="#000" stroke-width="34" stroke-linejoin="round"/></g></mask></defs><g transform="scale(1,-1) translate(0,-447)"><g fill="currentColor"><path d="M147.1419677734375 -12.85711669921875Q112.57061767578125 -12.85711669921875 83.35647583007812 3.0Q54.142333984375 18.85711669921875 36.285308837890625 49.428466796875Q18.42828369140625 79.99981689453125 18.42828369140625 124.14251708984375Q18.42828369140625 163.99981689453125 32.71405029296875 191.428466796875Q46.99981689453125 218.85711669921875 70.71414184570312 237.07144165039062Q94.428466796875 255.2857666015625 122.35702514648438 267.2143249511719Q150.28558349609375 279.14288330078125 177.42828369140625 288.85711669921875Q204.14251708984375 298.7142333984375 223.21377563476562 308.2856750488281Q242.2850341796875 317.85711669921875 252.85629272460938 332.2142333984375Q263.42755126953125 346.57135009765625 263.42755126953125 369.99981689453125Q263.42755126953125 392.0 253.71331787109375 408.57135009765625Q243.99908447265625 425.1427001953125 219.57080078125 425.1427001953125Q201.28521728515625 425.1427001953125 191.14242553710938 414.35693359375Q180.9996337890625 403.5711669921875 177.71395874023438 383.6424255371094Q174.42828369140625 363.71368408203125 176.71405029296875 335.856201171875L35.28521728515625 344.14215087890625Q31.4281005859375 386.85675048828125 40.285308837890625 423.1426086425781Q49.14251708984375 459.428466796875 72.64251708984375 486.1427917480469Q96.14251708984375 512.8571166992188 134.7138671875 527.2856750488281Q173.28521728515625 541.7142333984375 228.14215087890625 541.7142333984375Q297.28466796875 541.7142333984375 338.0703430175781 517.3571166992188Q378.85601806640625 493.0 396.7132263183594 444.9285583496094Q414.5704345703125 396.85711669921875 414.5704345703125 325.85693359375V179.14324951171875Q414.5704345703125 152.28594970703125 416.7132263183594 119.85739135742188Q418.85601806640625 87.4288330078125 422.28448486328125 55.857391357421875Q425.71295166015625 24.28594970703125 429.99853515625 0.0H297.7127685546875Q289.1416015625 33.14288330078125 285.2845764160156 59.78594970703125Q281.42755126953125 86.42901611328125 277.99908447265625 117.857666015625H258.8565673828125Q253.142333984375 74.14324951171875 238.8565673828125 45.000274658203125Q224.57080078125 15.8572998046875 201.999267578125 1.500091552734375Q179.427734375 -12.85711669921875 147.1419677734375 -12.85711669921875ZM209.42791748046875 112.0Q221.999267578125 112.0 230.78494262695312 116.2857666015625Q239.57061767578125 120.571533203125 245.85629272460938 128.14306640625Q252.1419677734375 135.714599609375 255.92764282226562 144.85757446289062Q259.71331787109375 154.00054931640625 262.28466796875 162.7149658203125V279.999267578125L295.2843017578125 272.0Q282.99871826171875 260.85711669921875 267.85601806640625 252.78567504882812Q252.71331787109375 244.7142333984375 237.49917602539062 237.78567504882812Q222.2850341796875 230.85711669921875 208.07089233398438 223.85711669921875Q193.85675048828125 216.85711669921875 182.99972534179688 208.42855834960938Q172.1427001953125 200.0 165.49990844726562 188.85711669921875Q158.85711669921875 177.7142333984375 158.85711669921875 162.428466796875Q158.85711669921875 138.85693359375 173.92837524414062 125.428466796875Q188.9996337890625 112.0 209.42791748046875 112.0Z M490.85638427734375 0.0V697.142333984375H643.7135009765625V0.0Z M820.8563842773438 -147.142333984375V253.85748291015625V528.0H934.5713500976562L937.9998168945312 380.71368408203125H959.57080078125Q965.57080078125 422.14306640625 978.1422424316406 458.57171630859375Q990.7136840820312 495.0003662109375 1014.3564758300781 518.2858581542969Q1037.999267578125 541.5713500976562 1075.427490234375 541.5713500976562Q1118.5703125 541.5713500976562 1155.7130126953125 508.571533203125Q1192.855712890625 475.57171630859375 1215.2841796875 412.2146911621094Q1237.712646484375 348.857666015625 1237.712646484375 258.28594970703125Q1237.712646484375 168.2857666015625 1215.8555908203125 107.64288330078125Q1193.99853515625 47.0 1158.42724609375 16.714324951171875Q1122.85595703125 -13.57135009765625 1081.71337890625 -13.57135009765625Q1051.71337890625 -13.57135009765625 1028.070556640625 3.3572998046875Q1004.427734375 20.28594970703125 987.4278259277344 52.64324951171875Q970.4279174804688 85.00054931640625 957.9994506835938 131.2864990234375H935.1427001953125Q943.7140502929688 102.2864990234375 952.9281921386719 66.71524047851562Q962.142333984375 31.14398193359375 968.4993591308594 -1.6416015625Q974.8563842773438 -34.42718505859375 974.8563842773438 -54.99871826171875V-147.142333984375ZM1026.71337890625 109.14324951171875Q1040.28466796875 109.14324951171875 1052.35595703125 124.64324951171875Q1064.42724609375 140.14324951171875 1072.141357421875 174.07180786132812Q1079.85546875 208.0003662109375 1079.85546875 261.0003662109375Q1079.85546875 314.42901611328125 1072.0698852539062 347.8575744628906Q1064.2843017578125 381.2861328125 1051.8558959960938 397.0718078613281Q1039.427490234375 412.85748291015625 1025.1419677734375 412.85748291015625Q1008.2850341796875 412.85748291015625 998.4993591308594 395.92901611328125Q988.7136840820312 379.00054931640625 983.57080078125 355.07208251953125Q978.4279174804688 331.14361572265625 976.6421508789062 307.3579406738281Q974.8563842773438 283.572265625 974.8563842773438 268.85784912109375V254.5718994140625Q974.8563842773438 247.428466796875 976.0707092285156 230.92828369140625Q977.2850341796875 214.4281005859375 979.9993591308594 193.35675048828125Q982.7136840820312 172.285400390625 988.2136840820312 153.28558349609375Q993.7136840820312 134.2857666015625 1003.2850341796875 121.71450805664062Q1012.8563842773438 109.14324951171875 1026.71337890625 109.14324951171875Z M1401.1419677734375 -12.85711669921875Q1366.570556640625 -12.85711669921875 1337.3564453125 3.0Q1308.142333984375 18.85711669921875 1290.2852783203125 49.428466796875Q1272.42822265625 79.99981689453125 1272.42822265625 124.14251708984375Q1272.42822265625 163.99981689453125 1286.7139892578125 191.428466796875Q1300.999755859375 218.85711669921875 1324.714111328125 237.07144165039062Q1348.428466796875 255.2857666015625 1376.3570556640625 267.2143249511719Q1404.28564453125 279.14288330078125 1431.42822265625 288.85711669921875Q1458.142578125 298.7142333984375 1477.2138061523438 308.2856750488281Q1496.2850341796875 317.85711669921875 1506.8562622070312 332.2142333984375Q1517.427490234375 346.57135009765625 1517.427490234375 369.99981689453125Q1517.427490234375 392.0 1507.7132568359375 408.57135009765625Q1497.9990234375 425.1427001953125 1473.57080078125 425.1427001953125Q1455.28515625 425.1427001953125 1445.1423950195312 414.35693359375Q1434.9996337890625 403.5711669921875 1431.7139282226562 383.6424255371094Q1428.42822265625 363.71368408203125 1430.714111328125 335.856201171875L1289.28515625 344.14215087890625Q1285.4281005859375 386.85675048828125 1294.2853393554688 423.1426086425781Q1303.142578125 459.428466796875 1326.642578125 486.1427917480469Q1350.142578125 512.8571166992188 1388.7138671875 527.2856750488281Q1427.28515625 541.7142333984375 1482.14208984375 541.7142333984375Q1551.28466796875 541.7142333984375 1592.0703125 517.3571166992188Q1632.85595703125 493.0 1650.7131958007812 444.9285583496094Q1668.5704345703125 396.85711669921875 1668.5704345703125 325.85693359375V179.14324951171875Q1668.5704345703125 152.28594970703125 1670.7131958007812 119.85739135742188Q1672.85595703125 87.4288330078125 1676.284423828125 55.857391357421875Q1679.712890625 24.28594970703125 1683.99853515625 0.0H1551.7127685546875Q1543.1416015625 33.14288330078125 1539.2845458984375 59.78594970703125Q1535.427490234375 86.42901611328125 1531.9990234375 117.857666015625H1512.8565673828125Q1507.142333984375 74.14324951171875 1492.8565673828125 45.000274658203125Q1478.57080078125 15.8572998046875 1455.999267578125 1.500091552734375Q1433.427734375 -12.85711669921875 1401.1419677734375 -12.85711669921875ZM1463.427978515625 112.0Q1475.999267578125 112.0 1484.784912109375 116.2857666015625Q1493.570556640625 120.571533203125 1499.8562622070312 128.14306640625Q1506.1419677734375 135.714599609375 1509.9276733398438 144.85757446289062Q1513.71337890625 154.00054931640625 1516.28466796875 162.7149658203125V279.999267578125L1549.2843017578125 272.0Q1536.998779296875 260.85711669921875 1521.8560791015625 252.78567504882812Q1506.71337890625 244.7142333984375 1491.4992065429688 237.78567504882812Q1476.2850341796875 230.85711669921875 1462.0708618164062 223.85711669921875Q1447.856689453125 216.85711669921875 1436.9996948242188 208.42855834960938Q1426.1427001953125 200.0 1419.4999389648438 188.85711669921875Q1412.857177734375 177.7142333984375 1412.857177734375 162.428466796875Q1412.857177734375 138.85693359375 1427.9284057617188 125.428466796875Q1442.9996337890625 112.0 1463.427978515625 112.0Z"/><path d="M1915.99951171875 -13.7142333984375Q1855.142333984375 -13.7142333984375 1815.2137451171875 2.500091552734375Q1775.28515625 18.71441650390625 1753.49951171875 45.78594970703125Q1731.7138671875 72.85748291015625 1726.071044921875 105.71478271484375Q1720.42822265625 138.57208251953125 1729.1427001953125 171.143798828125L1865.85693359375 182.28668212890625Q1863.714111328125 162.57208251953125 1867.285400390625 142.64324951171875Q1870.856689453125 122.71441650390625 1883.3566284179688 109.0Q1895.8565673828125 95.28558349609375 1919.427978515625 95.28558349609375Q1942.856201171875 95.28558349609375 1953.78466796875 107.85693359375Q1964.713134765625 120.42828369140625 1964.713134765625 138.99981689453125Q1964.713134765625 160.2857666015625 1952.5702514648438 175.00018310546875Q1940.4273681640625 189.714599609375 1919.7844848632812 200.71469116210938Q1899.1416015625 211.71478271484375 1873.1416015625 223.00054931640625Q1847.9989013671875 234.00054931640625 1821.856201171875 248.21478271484375Q1795.7135009765625 262.42901611328125 1773.07080078125 282.0718078613281Q1750.4281005859375 301.714599609375 1736.8567504882812 329.2145080566406Q1723.285400390625 356.71441650390625 1723.285400390625 394.14288330078125Q1723.285400390625 437.42864990234375 1743.3568115234375 470.3572082519531Q1763.42822265625 503.2857666015625 1804.6424560546875 522.5Q1845.856689453125 541.7142333984375 1908.142333984375 541.7142333984375Q1975.284912109375 541.7142333984375 2018.070556640625 519.7143249511719Q2060.856201171875 497.71441650390625 2080.1419677734375 460.9285583496094Q2099.427734375 424.1427001953125 2094.9990234375 379.1419677734375L1964.71337890625 362.856201171875Q1965.9990234375 378.142333984375 1961.5704956054688 393.785400390625Q1957.1419677734375 409.428466796875 1944.9992065429688 420.7142333984375Q1932.8564453125 432.0 1909.8565673828125 432.0Q1887.142578125 432.0 1877.9283447265625 420.64288330078125Q1868.714111328125 409.2857666015625 1868.714111328125 395.0Q1868.714111328125 381.28558349609375 1877.85693359375 369.99981689453125Q1886.999755859375 358.71405029296875 1905.7139892578125 348.2854919433594Q1924.42822265625 337.85693359375 1952.28515625 325.1427001953125Q1984.999267578125 310.428466796875 2014.3563232421875 294.428466796875Q2043.71337890625 278.428466796875 2065.9990234375 258.6427001953125Q2088.28466796875 238.85693359375 2100.78466796875 212.0711669921875Q2113.28466796875 185.285400390625 2113.28466796875 148.14251708984375Q2113.28466796875 106.285400390625 2093.927490234375 69.28549194335938Q2074.5703125 32.28558349609375 2031.6419067382812 9.285675048828125Q1988.7135009765625 -13.7142333984375 1915.99951171875 -13.7142333984375Z" mask="url(#ssm1)"/><g class="ss-davanti"><path d="M2118.927734375 -13.7142333984375Q2058.070556640625 -13.7142333984375 2020.7101440429688 2.500091552734375Q1983.3497314453125 18.71441650390625 1965.8517456054688 45.78594970703125Q1948.353759765625 72.85748291015625 1947.9151000976562 105.71478271484375Q1947.4764404296875 138.57208251953125 1961.349609375 171.143798828125L2099.828857421875 182.28668212890625Q2094.5634765625 162.57208251953125 2094.9783935546875 142.64324951171875Q2095.393310546875 122.71441650390625 2105.7210693359375 109.0Q2116.048828125 95.28558349609375 2139.6201171875 95.28558349609375Q2163.04833984375 95.28558349609375 2175.9678955078125 107.85693359375Q2188.887451171875 120.42828369140625 2191.8291015625 138.99981689453125Q2195.200439453125 160.2857666015625 2185.3880615234375 175.00018310546875Q2175.57568359375 189.714599609375 2156.675048828125 200.71469116210938Q2137.7744140625 211.71478271484375 2113.561767578125 223.00054931640625Q2090.161376953125 234.00054931640625 2066.27001953125 248.21478271484375Q2042.378662109375 262.42901611328125 2022.8470458984375 282.0718078613281Q2003.3154296875 301.714599609375 1994.0996704101562 329.2145080566406Q1984.8839111328125 356.71441650390625 1990.8118896484375 394.14288330078125Q1997.667724609375 437.42864990234375 2022.95458984375 470.3572082519531Q2048.241455078125 503.2857666015625 2092.4989013671875 522.5Q2136.75634765625 541.7142333984375 2199.0419921875 541.7142333984375Q2266.184326171875 541.7142333984375 2305.485595703125 519.7143249511719Q2344.786865234375 497.71441650390625 2358.246337890625 460.9285583496094Q2371.705810546875 424.1427001953125 2360.149658203125 379.1419677734375L2227.284423828125 362.856201171875Q2230.991455078125 378.142333984375 2229.04052734375 393.785400390625Q2227.089599609375 409.428466796875 2216.7342529296875 420.7142333984375Q2206.37890625 432.0 2183.379150390625 432.0Q2160.6650390625 432.0 2149.6519775390625 420.64288330078125Q2138.638916015625 409.2857666015625 2136.37646484375 395.0Q2134.2041015625 381.28558349609375 2141.5595703125 369.99981689453125Q2148.9150390625 358.71405029296875 2165.9775390625 348.2854919433594Q2183.0400390625 337.85693359375 2208.88330078125 325.1427001953125Q2239.266845703125 310.428466796875 2266.0897216796875 294.428466796875Q2292.91259765625 278.428466796875 2312.064453125 258.6427001953125Q2331.21630859375 238.85693359375 2339.473876953125 212.0711669921875Q2347.7314453125 185.285400390625 2341.8486328125 148.14251708984375Q2335.218994140625 106.285400390625 2310.001708984375 69.28549194335938Q2284.784423828125 32.28558349609375 2238.213134765625 9.285675048828125Q2191.641845703125 -13.7142333984375 2118.927734375 -13.7142333984375Z"/></g></g><g class="esclam"><g transform="translate(-170,0)"><path class="tk" style="fill:var(--ticket,#E4252B)" fill-rule="evenodd" d="M2613,697 L2819,697 L2819,260 L2793,218 L2768,260 L2742,218 L2716,260 L2690,218 L2664,260 L2639,218 L2613,260 Z M2692,633 a24,24 0 1,0 48,0 a24,24 0 1,0 -48,0 Z"/><path fill="currentColor" d="M2567,0 L2865,0 L2865,33 L2567,33 Z M2609,33 A107,107 0 0,0 2823,33 Z M2696,138 L2736,138 L2736,171 L2696,171 Z"/></g></g></g></svg></a>
-    <nav aria-label="Sezioni">
-      <a class="sec" href="#prima-dopo">Prima e dopo</a>
-      <a class="sec" href="#listino">Prezzi</a>
-      <a class="sec" href="#chef">Lo chef</a>
-      <a class="chiama" href="#fine"><svg viewBox="2560 268 312 183" aria-hidden="true"><g transform="scale(1,-1) translate(0,-447)"><path fill="currentColor" d="M2567,0 L2865,0 L2865,33 L2567,33 Z M2609,33 A107,107 0 0,0 2823,33 Z M2696,138 L2736,138 L2736,171 L2696,171 Z"/></g></svg>Scrivici</a>
-    </nav>
-  </div>
-</header>
+<section class="fascia carta" id="metodo"><div class="corpo">
+<h2>Che cosa facciamo, e quando</h2>
+<ol class="passi">
+<li><span class="quando">Prima, gratis</span><div><h3>Il controllo del locale</h3><p>Guardiamo scheda Google, recensioni, sito e menù. In 15 minuti di videochiamata ti diciamo le tre cose da sistemare per prime. Se ci mandi i grammi del piatto che vendi di più, guardiamo anche quello. Poi decidi tu.</p></div></li>
+<li><span class="quando">15 giorni lavorativi</span><div><h3>L'avvio</h3><p>Google, profili, sito e menù pronti. Se sforiamo, il primo mese non lo paghi.</p></div></li>
+<li><span class="quando">Ogni settimana</span><div><h3>Il lavoro</h3><p>Recensioni negative con risposta entro 48 ore lavorative, le altre entro 3 giorni. Novità e foto vere, del tuo locale.</p></div></li>
+<li><span class="quando">Entro il 5 del mese</span><div><h3>Il resoconto</h3><p>Una pagina con i tuoi numeri e la prossima cosa da fare. Dopo tre mesi puoi smettere, con trenta giorni di preavviso.</p></div></li>
+</ol>
+<div class="fogli" id="esempi">
+<figure><div class="foglio"><p class="fg-capo"><b>Trattoria Esempio</b><span>Controllo gratuito</span></p>
+<h3>Le tre cose da sistemare per prime</h3>
+<ol><li><div><b>Gli orari</b><p>Su Google sono da confermare, feste comprese. Chi cerca stasera non sa se sei aperto.</p></div><span>5 minuti, puoi farlo da solo</span></li>
+<li><div><b>Le recensioni senza risposta</b><p>Sono 14. Si parte da quella di Giulia: parla di un'attesa, e tu sull'attesa hai già cambiato qualcosa.</p></div><span>Un'ora, la prima volta</span></li>
+<li><div><b>Il telefono in servizio</b><p>Fra le 19:30 e le 21 suona a vuoto. Serve un pulsante che apra un messaggio già scritto.</p></div><span>Mezza giornata</span></li></ol>
+<p class="fg-tieni"><b>Da non toccare:</b> la pasta fatta in casa. La nominano 31 recensioni su 96, anche quelle brutte. Va in cima al menù e nella prima foto.</p></div>
+<figcaption><b>Quello che ricevi prima di pagare</b>Una pagina, spiegata in 15 minuti di videochiamata.</figcaption></figure>
+<figure><div class="resoconto"><h3>Trattoria Esempio<br>Resoconto di gennaio</h3>
+<dl><div><dt>Chiamate da Google</dt><dd>41</dd></div><div><dt>Richieste di indicazioni</dt><dd>118</dd></div><div><dt>Visite al sito da Google</dt><dd>64</dd></div><div><dt>Recensioni con risposta</dt><dd>9 su 9</dd></div></dl>
+<p><b>Che cosa abbiamo visto.</b> Il martedì ti cercano, ma pochi chiamano: il menù del martedì non è scritto da nessuna parte.</p>
+<p><b>La prossima mossa.</b> Un piatto solo del martedì, su Google e nelle storie dal lunedì sera.</p></div><figcaption><b>Quello che ricevi ogni mese</b>I tuoi numeri, che cosa abbiamo capito e la prossima mossa.</figcaption></figure>
+</div>
+<p class="piccolo nota-sotto">Due esempi, con un locale e numeri inventati. I tuoi avranno i numeri veri.</p>
+</div></section>
 
-<main id="sito-vista">
-  <section class="hero" id="apertura" aria-label="al pass!">
-    <div class="riga-su"><span>CONSULENZA E MARKETING PER RISTORANTI</span><span><i class="spia"></i>SERVIZIO APERTO</span></div>
-    <div class="wm"><div class="scala"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="al pass!" class="logo-ss" viewBox="-20 -250 2780 987"><defs><mask id="ssm2" maskUnits="userSpaceOnUse" x="-100" y="-400" width="3180" height="1400"><rect x="-100" y="-400" width="3180" height="1400" fill="#fff"/><g class="ss-taglio"><path d="M2118.927734375 -13.7142333984375Q2058.070556640625 -13.7142333984375 2020.7101440429688 2.500091552734375Q1983.3497314453125 18.71441650390625 1965.8517456054688 45.78594970703125Q1948.353759765625 72.85748291015625 1947.9151000976562 105.71478271484375Q1947.4764404296875 138.57208251953125 1961.349609375 171.143798828125L2099.828857421875 182.28668212890625Q2094.5634765625 162.57208251953125 2094.9783935546875 142.64324951171875Q2095.393310546875 122.71441650390625 2105.7210693359375 109.0Q2116.048828125 95.28558349609375 2139.6201171875 95.28558349609375Q2163.04833984375 95.28558349609375 2175.9678955078125 107.85693359375Q2188.887451171875 120.42828369140625 2191.8291015625 138.99981689453125Q2195.200439453125 160.2857666015625 2185.3880615234375 175.00018310546875Q2175.57568359375 189.714599609375 2156.675048828125 200.71469116210938Q2137.7744140625 211.71478271484375 2113.561767578125 223.00054931640625Q2090.161376953125 234.00054931640625 2066.27001953125 248.21478271484375Q2042.378662109375 262.42901611328125 2022.8470458984375 282.0718078613281Q2003.3154296875 301.714599609375 1994.0996704101562 329.2145080566406Q1984.8839111328125 356.71441650390625 1990.8118896484375 394.14288330078125Q1997.667724609375 437.42864990234375 2022.95458984375 470.3572082519531Q2048.241455078125 503.2857666015625 2092.4989013671875 522.5Q2136.75634765625 541.7142333984375 2199.0419921875 541.7142333984375Q2266.184326171875 541.7142333984375 2305.485595703125 519.7143249511719Q2344.786865234375 497.71441650390625 2358.246337890625 460.9285583496094Q2371.705810546875 424.1427001953125 2360.149658203125 379.1419677734375L2227.284423828125 362.856201171875Q2230.991455078125 378.142333984375 2229.04052734375 393.785400390625Q2227.089599609375 409.428466796875 2216.7342529296875 420.7142333984375Q2206.37890625 432.0 2183.379150390625 432.0Q2160.6650390625 432.0 2149.6519775390625 420.64288330078125Q2138.638916015625 409.2857666015625 2136.37646484375 395.0Q2134.2041015625 381.28558349609375 2141.5595703125 369.99981689453125Q2148.9150390625 358.71405029296875 2165.9775390625 348.2854919433594Q2183.0400390625 337.85693359375 2208.88330078125 325.1427001953125Q2239.266845703125 310.428466796875 2266.0897216796875 294.428466796875Q2292.91259765625 278.428466796875 2312.064453125 258.6427001953125Q2331.21630859375 238.85693359375 2339.473876953125 212.0711669921875Q2347.7314453125 185.285400390625 2341.8486328125 148.14251708984375Q2335.218994140625 106.285400390625 2310.001708984375 69.28549194335938Q2284.784423828125 32.28558349609375 2238.213134765625 9.285675048828125Q2191.641845703125 -13.7142333984375 2118.927734375 -13.7142333984375Z" fill="#000" stroke="#000" stroke-width="34" stroke-linejoin="round"/></g></mask></defs><g transform="scale(1,-1) translate(0,-447)"><g fill="currentColor"><path d="M147.1419677734375 -12.85711669921875Q112.57061767578125 -12.85711669921875 83.35647583007812 3.0Q54.142333984375 18.85711669921875 36.285308837890625 49.428466796875Q18.42828369140625 79.99981689453125 18.42828369140625 124.14251708984375Q18.42828369140625 163.99981689453125 32.71405029296875 191.428466796875Q46.99981689453125 218.85711669921875 70.71414184570312 237.07144165039062Q94.428466796875 255.2857666015625 122.35702514648438 267.2143249511719Q150.28558349609375 279.14288330078125 177.42828369140625 288.85711669921875Q204.14251708984375 298.7142333984375 223.21377563476562 308.2856750488281Q242.2850341796875 317.85711669921875 252.85629272460938 332.2142333984375Q263.42755126953125 346.57135009765625 263.42755126953125 369.99981689453125Q263.42755126953125 392.0 253.71331787109375 408.57135009765625Q243.99908447265625 425.1427001953125 219.57080078125 425.1427001953125Q201.28521728515625 425.1427001953125 191.14242553710938 414.35693359375Q180.9996337890625 403.5711669921875 177.71395874023438 383.6424255371094Q174.42828369140625 363.71368408203125 176.71405029296875 335.856201171875L35.28521728515625 344.14215087890625Q31.4281005859375 386.85675048828125 40.285308837890625 423.1426086425781Q49.14251708984375 459.428466796875 72.64251708984375 486.1427917480469Q96.14251708984375 512.8571166992188 134.7138671875 527.2856750488281Q173.28521728515625 541.7142333984375 228.14215087890625 541.7142333984375Q297.28466796875 541.7142333984375 338.0703430175781 517.3571166992188Q378.85601806640625 493.0 396.7132263183594 444.9285583496094Q414.5704345703125 396.85711669921875 414.5704345703125 325.85693359375V179.14324951171875Q414.5704345703125 152.28594970703125 416.7132263183594 119.85739135742188Q418.85601806640625 87.4288330078125 422.28448486328125 55.857391357421875Q425.71295166015625 24.28594970703125 429.99853515625 0.0H297.7127685546875Q289.1416015625 33.14288330078125 285.2845764160156 59.78594970703125Q281.42755126953125 86.42901611328125 277.99908447265625 117.857666015625H258.8565673828125Q253.142333984375 74.14324951171875 238.8565673828125 45.000274658203125Q224.57080078125 15.8572998046875 201.999267578125 1.500091552734375Q179.427734375 -12.85711669921875 147.1419677734375 -12.85711669921875ZM209.42791748046875 112.0Q221.999267578125 112.0 230.78494262695312 116.2857666015625Q239.57061767578125 120.571533203125 245.85629272460938 128.14306640625Q252.1419677734375 135.714599609375 255.92764282226562 144.85757446289062Q259.71331787109375 154.00054931640625 262.28466796875 162.7149658203125V279.999267578125L295.2843017578125 272.0Q282.99871826171875 260.85711669921875 267.85601806640625 252.78567504882812Q252.71331787109375 244.7142333984375 237.49917602539062 237.78567504882812Q222.2850341796875 230.85711669921875 208.07089233398438 223.85711669921875Q193.85675048828125 216.85711669921875 182.99972534179688 208.42855834960938Q172.1427001953125 200.0 165.49990844726562 188.85711669921875Q158.85711669921875 177.7142333984375 158.85711669921875 162.428466796875Q158.85711669921875 138.85693359375 173.92837524414062 125.428466796875Q188.9996337890625 112.0 209.42791748046875 112.0Z M490.85638427734375 0.0V697.142333984375H643.7135009765625V0.0Z M820.8563842773438 -147.142333984375V253.85748291015625V528.0H934.5713500976562L937.9998168945312 380.71368408203125H959.57080078125Q965.57080078125 422.14306640625 978.1422424316406 458.57171630859375Q990.7136840820312 495.0003662109375 1014.3564758300781 518.2858581542969Q1037.999267578125 541.5713500976562 1075.427490234375 541.5713500976562Q1118.5703125 541.5713500976562 1155.7130126953125 508.571533203125Q1192.855712890625 475.57171630859375 1215.2841796875 412.2146911621094Q1237.712646484375 348.857666015625 1237.712646484375 258.28594970703125Q1237.712646484375 168.2857666015625 1215.8555908203125 107.64288330078125Q1193.99853515625 47.0 1158.42724609375 16.714324951171875Q1122.85595703125 -13.57135009765625 1081.71337890625 -13.57135009765625Q1051.71337890625 -13.57135009765625 1028.070556640625 3.3572998046875Q1004.427734375 20.28594970703125 987.4278259277344 52.64324951171875Q970.4279174804688 85.00054931640625 957.9994506835938 131.2864990234375H935.1427001953125Q943.7140502929688 102.2864990234375 952.9281921386719 66.71524047851562Q962.142333984375 31.14398193359375 968.4993591308594 -1.6416015625Q974.8563842773438 -34.42718505859375 974.8563842773438 -54.99871826171875V-147.142333984375ZM1026.71337890625 109.14324951171875Q1040.28466796875 109.14324951171875 1052.35595703125 124.64324951171875Q1064.42724609375 140.14324951171875 1072.141357421875 174.07180786132812Q1079.85546875 208.0003662109375 1079.85546875 261.0003662109375Q1079.85546875 314.42901611328125 1072.0698852539062 347.8575744628906Q1064.2843017578125 381.2861328125 1051.8558959960938 397.0718078613281Q1039.427490234375 412.85748291015625 1025.1419677734375 412.85748291015625Q1008.2850341796875 412.85748291015625 998.4993591308594 395.92901611328125Q988.7136840820312 379.00054931640625 983.57080078125 355.07208251953125Q978.4279174804688 331.14361572265625 976.6421508789062 307.3579406738281Q974.8563842773438 283.572265625 974.8563842773438 268.85784912109375V254.5718994140625Q974.8563842773438 247.428466796875 976.0707092285156 230.92828369140625Q977.2850341796875 214.4281005859375 979.9993591308594 193.35675048828125Q982.7136840820312 172.285400390625 988.2136840820312 153.28558349609375Q993.7136840820312 134.2857666015625 1003.2850341796875 121.71450805664062Q1012.8563842773438 109.14324951171875 1026.71337890625 109.14324951171875Z M1401.1419677734375 -12.85711669921875Q1366.570556640625 -12.85711669921875 1337.3564453125 3.0Q1308.142333984375 18.85711669921875 1290.2852783203125 49.428466796875Q1272.42822265625 79.99981689453125 1272.42822265625 124.14251708984375Q1272.42822265625 163.99981689453125 1286.7139892578125 191.428466796875Q1300.999755859375 218.85711669921875 1324.714111328125 237.07144165039062Q1348.428466796875 255.2857666015625 1376.3570556640625 267.2143249511719Q1404.28564453125 279.14288330078125 1431.42822265625 288.85711669921875Q1458.142578125 298.7142333984375 1477.2138061523438 308.2856750488281Q1496.2850341796875 317.85711669921875 1506.8562622070312 332.2142333984375Q1517.427490234375 346.57135009765625 1517.427490234375 369.99981689453125Q1517.427490234375 392.0 1507.7132568359375 408.57135009765625Q1497.9990234375 425.1427001953125 1473.57080078125 425.1427001953125Q1455.28515625 425.1427001953125 1445.1423950195312 414.35693359375Q1434.9996337890625 403.5711669921875 1431.7139282226562 383.6424255371094Q1428.42822265625 363.71368408203125 1430.714111328125 335.856201171875L1289.28515625 344.14215087890625Q1285.4281005859375 386.85675048828125 1294.2853393554688 423.1426086425781Q1303.142578125 459.428466796875 1326.642578125 486.1427917480469Q1350.142578125 512.8571166992188 1388.7138671875 527.2856750488281Q1427.28515625 541.7142333984375 1482.14208984375 541.7142333984375Q1551.28466796875 541.7142333984375 1592.0703125 517.3571166992188Q1632.85595703125 493.0 1650.7131958007812 444.9285583496094Q1668.5704345703125 396.85711669921875 1668.5704345703125 325.85693359375V179.14324951171875Q1668.5704345703125 152.28594970703125 1670.7131958007812 119.85739135742188Q1672.85595703125 87.4288330078125 1676.284423828125 55.857391357421875Q1679.712890625 24.28594970703125 1683.99853515625 0.0H1551.7127685546875Q1543.1416015625 33.14288330078125 1539.2845458984375 59.78594970703125Q1535.427490234375 86.42901611328125 1531.9990234375 117.857666015625H1512.8565673828125Q1507.142333984375 74.14324951171875 1492.8565673828125 45.000274658203125Q1478.57080078125 15.8572998046875 1455.999267578125 1.500091552734375Q1433.427734375 -12.85711669921875 1401.1419677734375 -12.85711669921875ZM1463.427978515625 112.0Q1475.999267578125 112.0 1484.784912109375 116.2857666015625Q1493.570556640625 120.571533203125 1499.8562622070312 128.14306640625Q1506.1419677734375 135.714599609375 1509.9276733398438 144.85757446289062Q1513.71337890625 154.00054931640625 1516.28466796875 162.7149658203125V279.999267578125L1549.2843017578125 272.0Q1536.998779296875 260.85711669921875 1521.8560791015625 252.78567504882812Q1506.71337890625 244.7142333984375 1491.4992065429688 237.78567504882812Q1476.2850341796875 230.85711669921875 1462.0708618164062 223.85711669921875Q1447.856689453125 216.85711669921875 1436.9996948242188 208.42855834960938Q1426.1427001953125 200.0 1419.4999389648438 188.85711669921875Q1412.857177734375 177.7142333984375 1412.857177734375 162.428466796875Q1412.857177734375 138.85693359375 1427.9284057617188 125.428466796875Q1442.9996337890625 112.0 1463.427978515625 112.0Z"/><path d="M1915.99951171875 -13.7142333984375Q1855.142333984375 -13.7142333984375 1815.2137451171875 2.500091552734375Q1775.28515625 18.71441650390625 1753.49951171875 45.78594970703125Q1731.7138671875 72.85748291015625 1726.071044921875 105.71478271484375Q1720.42822265625 138.57208251953125 1729.1427001953125 171.143798828125L1865.85693359375 182.28668212890625Q1863.714111328125 162.57208251953125 1867.285400390625 142.64324951171875Q1870.856689453125 122.71441650390625 1883.3566284179688 109.0Q1895.8565673828125 95.28558349609375 1919.427978515625 95.28558349609375Q1942.856201171875 95.28558349609375 1953.78466796875 107.85693359375Q1964.713134765625 120.42828369140625 1964.713134765625 138.99981689453125Q1964.713134765625 160.2857666015625 1952.5702514648438 175.00018310546875Q1940.4273681640625 189.714599609375 1919.7844848632812 200.71469116210938Q1899.1416015625 211.71478271484375 1873.1416015625 223.00054931640625Q1847.9989013671875 234.00054931640625 1821.856201171875 248.21478271484375Q1795.7135009765625 262.42901611328125 1773.07080078125 282.0718078613281Q1750.4281005859375 301.714599609375 1736.8567504882812 329.2145080566406Q1723.285400390625 356.71441650390625 1723.285400390625 394.14288330078125Q1723.285400390625 437.42864990234375 1743.3568115234375 470.3572082519531Q1763.42822265625 503.2857666015625 1804.6424560546875 522.5Q1845.856689453125 541.7142333984375 1908.142333984375 541.7142333984375Q1975.284912109375 541.7142333984375 2018.070556640625 519.7143249511719Q2060.856201171875 497.71441650390625 2080.1419677734375 460.9285583496094Q2099.427734375 424.1427001953125 2094.9990234375 379.1419677734375L1964.71337890625 362.856201171875Q1965.9990234375 378.142333984375 1961.5704956054688 393.785400390625Q1957.1419677734375 409.428466796875 1944.9992065429688 420.7142333984375Q1932.8564453125 432.0 1909.8565673828125 432.0Q1887.142578125 432.0 1877.9283447265625 420.64288330078125Q1868.714111328125 409.2857666015625 1868.714111328125 395.0Q1868.714111328125 381.28558349609375 1877.85693359375 369.99981689453125Q1886.999755859375 358.71405029296875 1905.7139892578125 348.2854919433594Q1924.42822265625 337.85693359375 1952.28515625 325.1427001953125Q1984.999267578125 310.428466796875 2014.3563232421875 294.428466796875Q2043.71337890625 278.428466796875 2065.9990234375 258.6427001953125Q2088.28466796875 238.85693359375 2100.78466796875 212.0711669921875Q2113.28466796875 185.285400390625 2113.28466796875 148.14251708984375Q2113.28466796875 106.285400390625 2093.927490234375 69.28549194335938Q2074.5703125 32.28558349609375 2031.6419067382812 9.285675048828125Q1988.7135009765625 -13.7142333984375 1915.99951171875 -13.7142333984375Z" mask="url(#ssm2)"/><g class="ss-davanti"><path d="M2118.927734375 -13.7142333984375Q2058.070556640625 -13.7142333984375 2020.7101440429688 2.500091552734375Q1983.3497314453125 18.71441650390625 1965.8517456054688 45.78594970703125Q1948.353759765625 72.85748291015625 1947.9151000976562 105.71478271484375Q1947.4764404296875 138.57208251953125 1961.349609375 171.143798828125L2099.828857421875 182.28668212890625Q2094.5634765625 162.57208251953125 2094.9783935546875 142.64324951171875Q2095.393310546875 122.71441650390625 2105.7210693359375 109.0Q2116.048828125 95.28558349609375 2139.6201171875 95.28558349609375Q2163.04833984375 95.28558349609375 2175.9678955078125 107.85693359375Q2188.887451171875 120.42828369140625 2191.8291015625 138.99981689453125Q2195.200439453125 160.2857666015625 2185.3880615234375 175.00018310546875Q2175.57568359375 189.714599609375 2156.675048828125 200.71469116210938Q2137.7744140625 211.71478271484375 2113.561767578125 223.00054931640625Q2090.161376953125 234.00054931640625 2066.27001953125 248.21478271484375Q2042.378662109375 262.42901611328125 2022.8470458984375 282.0718078613281Q2003.3154296875 301.714599609375 1994.0996704101562 329.2145080566406Q1984.8839111328125 356.71441650390625 1990.8118896484375 394.14288330078125Q1997.667724609375 437.42864990234375 2022.95458984375 470.3572082519531Q2048.241455078125 503.2857666015625 2092.4989013671875 522.5Q2136.75634765625 541.7142333984375 2199.0419921875 541.7142333984375Q2266.184326171875 541.7142333984375 2305.485595703125 519.7143249511719Q2344.786865234375 497.71441650390625 2358.246337890625 460.9285583496094Q2371.705810546875 424.1427001953125 2360.149658203125 379.1419677734375L2227.284423828125 362.856201171875Q2230.991455078125 378.142333984375 2229.04052734375 393.785400390625Q2227.089599609375 409.428466796875 2216.7342529296875 420.7142333984375Q2206.37890625 432.0 2183.379150390625 432.0Q2160.6650390625 432.0 2149.6519775390625 420.64288330078125Q2138.638916015625 409.2857666015625 2136.37646484375 395.0Q2134.2041015625 381.28558349609375 2141.5595703125 369.99981689453125Q2148.9150390625 358.71405029296875 2165.9775390625 348.2854919433594Q2183.0400390625 337.85693359375 2208.88330078125 325.1427001953125Q2239.266845703125 310.428466796875 2266.0897216796875 294.428466796875Q2292.91259765625 278.428466796875 2312.064453125 258.6427001953125Q2331.21630859375 238.85693359375 2339.473876953125 212.0711669921875Q2347.7314453125 185.285400390625 2341.8486328125 148.14251708984375Q2335.218994140625 106.285400390625 2310.001708984375 69.28549194335938Q2284.784423828125 32.28558349609375 2238.213134765625 9.285675048828125Q2191.641845703125 -13.7142333984375 2118.927734375 -13.7142333984375Z"/></g></g><g class="esclam"><g transform="translate(-170,0)"><path class="tk" style="fill:var(--ticket,#E4252B)" fill-rule="evenodd" d="M2613,697 L2819,697 L2819,260 L2793,218 L2768,260 L2742,218 L2716,260 L2690,218 L2664,260 L2639,218 L2613,260 Z M2692,633 a24,24 0 1,0 48,0 a24,24 0 1,0 -48,0 Z"/><path fill="currentColor" d="M2567,0 L2865,0 L2865,33 L2567,33 Z M2609,33 A107,107 0 0,0 2823,33 Z M2696,138 L2736,138 L2736,171 L2696,171 Z"/></g></g></g></svg></div></div>
-    <div class="riga-giu">
-      <p>Più tavoli pieni. Conti che tornano.</p>
-      <span class="scendi"><i></i>Scorri: si entra in cucina</span>
-    </div>
-    <div class="allaga"></div>
-  </section>
+<section class="fascia" id="cucina"><div class="corpo">
+<h2>In cucina ti lasciamo uno strumento</h2>
+<p class="intro">Un consiglio si dimentica al primo servizio pieno. Per questo abbiamo costruito un'app: i grammi, le quantità e i tavoli restano scritti, anche quando lo chef non c'è.</p>
+<div class="due-es">
+<article class="esempio"><div class="dice"><h3>«Ogni cuoco lo fa diverso»</h3>
+<p>La ricetta con i grammi si scrive una volta sola. Poi l'app conta quanto preparare, partendo dalle prenotazioni di stasera.</p>
+<p><b>La prova:</b> un cuoco che non l'ha mai fatto lo prepara leggendo solo la scheda.</p></div>
+<img class="tel" src="img/app-postazione.webp" width="390" height="844" style="--h:560" alt="Schermata dell’app: la mise en place di stasera per 42 coperti, con le quantità di ogni ingrediente" loading="lazy"></article>
+<article class="esempio"><div class="dice"><h3>«Sabato sera dove li metto?»</h3>
+<p>Incolli la lista delle prenotazioni. L'app sceglie i tavoli, dice quali unire, chi li serve e quando si liberano.</p>
+<p><b>La prova:</b> si fa con le tue prenotazioni di stasera, prima di aprire.</p></div>
+<img class="tel" src="img/app-serata.webp" width="390" height="844" style="--h:560" alt="Schermata dell’app: la sala alle 20, con i tavoli occupati, quelli in arrivo e quelli uniti" loading="lazy"></article>
+</div>
+<p class="piccolo nota-sotto">Le schermate sono vere, il locale è inventato. Il primo mese è gratis: il prezzo lo leggi prima di cominciare, e alla fine decidi tu. <a href="app.html">Guarda tutta l'app, dalla mattina alla chiusura</a>.</p>
+</div></section>
 
-  <section class="promessa" aria-labelledby="t-promessa">
-    <div class="wrap">
-      <h1 class="big parole" id="t-promessa">Ti riempiamo la sala. Poi facciamo tornare i conti.</h1>
-      <p>Fuori ti trovano, ti scelgono e prenotano. Dentro sai quanto ti rende ogni piatto. <b>Ci pensa uno chef</b> che per diciassette anni ha passato i sabati sera al pass.</p>
-    </div>
-  </section>
+<section class="fascia su-blu" id="conto"><div class="corpo conto-tuo">
+<div><h2>Vale la pena pagarci? Fai il conto con un tuo piatto</h2>
+<p class="intro">Metti il prezzo e quanto ti costano gli ingredienti. Vedi quanto ti resta, e quanti piatti in più al mese servono per ripagarci.</p>
+<ul class="ripagati"><li><span>Farsi trovare, 190&nbsp;€</span><b data-piatti="190"></b></li><li><span>Farsi scegliere, 390&nbsp;€</span><b data-piatti="390"></b></li><li><span>Farsi prenotare, 790&nbsp;€</span><b data-piatti="790"></b></li></ul>
+<p class="piccolo nota-es">Al mese, senza contare l'avvio e la pubblicità. Se il conto non ti torna, non farlo: te lo diciamo anche noi, nel controllo gratuito.</p></div>
+<div class="piatto" id="piatto"><div class="comanda conto2"><p><b>IL TUO PIATTO</b></p><hr><p><span>SUL MENÙ</span><span id="c-menu"></span></p><p><span>IVA</span><span id="c-iva"></span></p><p><span>INGREDIENTI</span><span id="c-ing"></span></p><hr><p class="tot"><b>TI RESTANO</b><b id="c-resta"></b></p></div><div class="bocca"></div>
+<div class="bilancia"><div class="leve">
+<label class="leva" for="p-prezzo">Prezzo sul menù<output id="o-prezzo" for="p-prezzo"></output><input type="range" id="p-prezzo" min="5" max="40" step="0.5" value="14"></label>
+<label class="leva" for="p-costo">Ingredienti<output id="o-costo" for="p-costo"></output><input type="range" id="p-costo" min="0.5" max="20" step="0.1" value="4.2"></label>
+</div>
+<p class="verdetto" id="verdetto" aria-live="polite"></p></div></div>
+</div></section>
 
-  <div class="nastro" aria-hidden="true"><div class="scorre"></div></div>
+<section class="fascia" id="prezzi"><div class="corpo">
+<h2>Prezzi scritti, prima di parlare</h2>
+<p class="intro">Al mese, senza IVA. Si parte con tre mesi, poi puoi smettere quando vuoi con trenta giorni di preavviso.</p>
+<article class="fiducia su-blu"><div><h3>Chef di fiducia</h3><p class="prezzo num">290&nbsp;€ <small>al mese</small></p><p class="per" style="margin-top:12px">Insieme a un pacchetto: 190&nbsp;€ al mese in più. Se vendi tanto e a fine mese non resta niente, si parte da qui.</p></div>
+<ul class="lista"><li>Ogni mese una videochiamata con lo chef, sui tuoi piatti e sui tuoi conti</li><li>Il costo vero di ogni piatto e il prezzo giusto</li><li>Quanto ti costano luce e gas per ogni coperto</li><li>Lo chef al telefono entro un giorno lavorativo</li><li>Su richiesta, una giornata intera nel tuo locale</li></ul><p class="onesto">La tagliata della storia, da sola, vale 77&nbsp;€ al mese e non paga lo chef. Servono più piatti così. Nel controllo gratuito guardiamo se nel tuo locale ci sono: se non ci sono, te lo diciamo.</p></article>
+<h3 class="titoletto">E per farti trovare, scegliere e prenotare</h3>
+<div class="pacchetti">
+<article class="pacchetto"><h3>Farsi trovare</h3><p class="prezzo num">190&nbsp;€ <small>al mese</small></p><p class="per">Il locale è buono, ma su Google quasi non esiste.</p>
+<ul class="lista"><li>Scheda Google rifatta, con 4 novità al mese</li><li>Risposta a ogni recensione</li><li>Sito con il pulsante per prenotare</li><li>Menù dal telefono, fino a 3 lingue</li><li>Resoconto ogni mese, entro il 5</li></ul>
+<p class="conto">I primi tre mesi, avvio compreso: 860&nbsp;€.</p></article>
+<article class="pacchetto"><h3>Farsi scegliere</h3><p class="prezzo num">390&nbsp;€ <small>al mese</small></p><p class="per">Ti trovano. Adesso devono avere voglia di venire.</p>
+<ul class="lista"><li>Tutto quello che c'è in Farsi trovare</li><li>Instagram e Facebook: 8 post e 4 video al mese</li><li>Due storie a settimana</li><li>Risposta a messaggi e commenti entro un giorno lavorativo. Le prenotazioni per la sera le confermi tu</li><li>Un messaggio al mese ai clienti che hanno detto sì</li></ul>
+<p class="conto">I primi tre mesi, avvio compreso: 1.460&nbsp;€.</p></article>
+<article class="pacchetto"><h3>Farsi prenotare</h3><p class="prezzo num">790&nbsp;€ <small>al mese</small></p><p class="per">Vuoi più prenotazioni, e vuoi poterle contare.</p>
+<ul class="lista"><li>Tutto quello che c'è in Farsi scegliere, con 8 video</li><li>Pubblicità sempre attiva su Google, oppure su Instagram e Facebook</li><li>Chiamate e prenotazioni contate</li><li>Foto e video dal vivo ogni 3 mesi</li><li>Il budget della pubblicità è a parte</li></ul>
+<p class="conto">I primi tre mesi, avvio compreso: 2.660&nbsp;€, più il budget della pubblicità.</p></article>
+</div>
+<div class="patti"><div><h3>Avvio, 290&nbsp;€</h3><p>Si paga una volta sola, all'inizio.</p></div><div><h3>Il sito resta tuo</h3><p>Anche se un giorno smettiamo di lavorare insieme.</p></div><div><h3>Nessun coperto promesso</h3><p>I conti qui sopra dicono quanti piatti servono. Nel resoconto leggi chiamate e indicazioni; con Farsi prenotare, anche le prenotazioni.</p></div></div>
+</div></section>
 
-  <section class="sera" id="sera" aria-labelledby="t-sera">
-    <div class="wrap scena">
-      <div>
-        <h2 class="big" id="t-sera">Venerdì. Come lo vorresti.</h2>
-        <div class="orologio"><span class="num" id="ora">18:40</span><small id="ora-nota">prima del servizio</small></div>
-        <div class="racconto" aria-live="polite">
-          <p data-i="0" class="on">Una coppia cerca dove mangiare stasera. Trova te: foto nuove, orari giusti, ogni recensione con una risposta.</p>
-          <p data-i="1">Prenotano su WhatsApp mentre tu impiatti. Rispondiamo noi, con le tue parole.</p>
-          <p data-i="2">Il tavolo 7 chiede il piatto del giorno. L'ha visto ieri sera in una storia.</p>
-          <p data-i="3">Sala piena. Il campanello non smette di suonare.</p>
-          <p data-i="4">Chiudi la cassa. Adesso il piatto che vendi di più ti fa guadagnare: il prezzo l'abbiamo rifatto insieme.</p>
-        </div>
-        <div class="passi" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
-      </div>
-      <div class="sala" aria-hidden="true">
-        <div class="guida"></div>
-        <div class="comande">
-          <div class="comanda-mini"><b>18:40</b>ti trovano</div>
-          <div class="comanda-mini"><b>19:15</b>prenotano</div>
-          <div class="comanda-mini"><b>20:30</b>tav. 7</div>
-          <div class="comanda-mini"><b>21:20</b>sala piena</div>
-          <div class="comanda-mini"><b>23:40</b>cassa</div>
-        </div>
-        <div class="pianta" id="pianta"></div>
-        <div class="conta"><span>tavoli occupati</span><span><span class="num" id="occ">0</span> / 15</span></div>
-      </div>
-    </div>
-  </section>
+<section class="fascia su-blu notte" id="chef"><div class="corpo chef">
+<div class="testo"><h2>A cinquecento coperti la memoria non basta</h2>
+<p>Ilias sta in cucina da quando aveva quattordici anni. In uno dei locali dove ha lavorato uscivano cinquecento coperti a servizio, e tutto passava da un tablet: temperature, merce, etichette, turni.</p>
+<p>Un locale da quaranta posti ha gli stessi problemi, con meno mani. Per questo lo chef guarda i tuoi conti, e per questo abbiamo costruito l'app.</p>
+<p class="lingue">Puoi parlarci in italiano, francese, inglese, arabo o spagnolo.</p></div>
+<ul class="fatti">
+<li><b>In Italia</b><span>Executive chef per i locali di un gruppo: menù, schede tecniche e food cost. È lo stesso lavoro che fa per te.</span></li>
+<li><b>A Parigi</b><span>Chef con una brigata di 20 persone, e apprendisti da formare. Sa che una ricetta vale solo se la rifà anche chi è arrivato ieri.</span></li>
+<li><b>In Marocco</b><span>Chef di una squadra di 35 persone. Sa che cosa succede in cucina quando entrano tutti insieme.</span></li></ul>
+</div></section>
 
-  <section class="pd" id="prima-dopo" aria-labelledby="t-pd">
-    <div class="wrap">
-      <h2 class="big" id="t-pd">Prima e dopo.</h2>
-      <div class="sotto">
-        <p>Stesso locale, stessa cucina. Trascina la linea rossa e guarda cosa vede chi ti cerca dal telefono.</p>
-        <span class="etichetta">Esempio dimostrativo</span>
-      </div>
-      <div class="confronto" id="confronto">
-        <div class="telefono">
-          <div class="schermi">
-            <div class="schermo prima" aria-hidden="true">
-              <div class="foto"></div>
-              <div class="dati">
-                <h4>Il tuo locale</h4>
-                <span class="tipo">Ristorante</span>
-                <span class="riga"><i class="pallino" style="background:#c7cad1"></i>Orari non disponibili</span>
-                <div class="bottoni"><span>Chiama</span><span>Menù non presente</span></div>
-                <div class="rec"><b>Recensione</b><q>"Abbiamo aspettato un'ora il secondo. Peccato."</q><span class="manca">nessuna risposta da 7 mesi</span></div>
-              </div>
-            </div>
-            <div class="schermo dopo" aria-hidden="true">
-              <div class="foto"></div>
-              <div class="dati">
-                <h4>Il tuo locale</h4>
-                <span class="tipo">Ristorante · cucina di stagione</span>
-                <span class="riga"><i class="pallino" style="background:#1E9E5A"></i>Aperto · chiude alle 23:30</span>
-                <div class="bottoni"><span>Prenota su WhatsApp</span><span>Menù e allergeni</span></div>
-                <div class="rec"><b>Recensione</b><q>"Abbiamo aspettato un'ora il secondo. Peccato."</q>
-                  <div class="risposta"><b>Risposta dello chef</b> · Ha ragione, sabato in sala eravamo in pochi. Abbiamo aggiunto una persona. Torni a trovarci: il dolce lo offriamo noi.</div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="maniglia"><b>&lsaquo;&nbsp;&rsaquo;</b></div>
-        <input type="range" min="0" max="100" value="50" id="cursoreConfronto" aria-label="Sposta per confrontare prima e dopo">
-      </div>
-      <div class="lati"><span>&larr; prima</span><span>dopo &rarr;</span></div>
-    </div>
-  </section>
+<section class="fascia carta" id="guide"><div class="corpo">
+<h2>Comincia da solo, gratis</h2>
+<p class="intro">Strumenti e guide che puoi usare stasera, senza registrarti e senza lasciare l'e-mail.</p>
+<div class="guide">
+<a href="calcolo-food-cost.html"><h3>Calcolo food cost</h3><p>Scrivi ingredienti e grammi: vedi quanto ti costa il piatto, quanto ti resta e a che prezzo venderlo.</p></a>
+<a href="voto-del-locale.html"><h3>Che voto ha il tuo locale?</h3><p>Otto domande, un minuto. Alla fine hai le tre cose da sistemare per prime.</p></a>
+<a href="scheda-google-ristorante.html"><h3>La scheda Google del ristorante</h3><p>Che cosa sistemare, in quale ordine e ogni quanto tornarci.</p></a>
+<a href="rispondere-recensioni-ristorante.html"><h3>Rispondere alle recensioni</h3><p>Quattro risposte da copiare, e che cosa dice la legge del 2026.</p></a>
+</div></div></section>
 
-  <section class="app" id="app" aria-labelledby="t-app">
-    <div class="wrap app-grid">
-      <div>
-        <h2 class="big" id="t-app">La sala, nel telefono.</h2>
-        <p class="intro">Se entri nel giro dei nostri clienti, ti mettiamo in piedi il sistema di prenotazioni e sala, scelto e configurato da noi sul tuo locale. Non devi più impazzire con i tavoli.</p>
-        <ul class="app-punti">
-          <li><span class="num">4 PERS</span><b>Per quante persone</b></li>
-          <li><span class="num">21:00</span><b>A che ora arrivano</b></li>
-          <li><span class="num">TAV 7</span><b>A quale tavolo li metti</b></li>
-          <li><span class="num">✕</span><b>Chi ha disdetto, appena lo fa</b></li>
-        </ul>
-        <span class="per-clienti">Per i clienti al pass!</span>
-      </div>
-      <div class="telefono" aria-hidden="true">
-        <div class="app-schermo">
-          <div class="app-testa"><small>VENERDÌ · SERVIZIO DELLA SERA</small><div class="big">Prenotazioni</div>
-            <div class="app-conti"><div><span class="num">14</span><span>tavoli</span></div><div><span class="num">41</span><span>coperti</span></div><div><span class="num">1</span><span>disdetta</span></div></div></div>
-          <ul class="pren">
-            <li><span class="ora">20:00</span><div><b>Rossi</b><span class="chi">4 persone · tav. 7</span></div><span class="stato ok">confermata</span></li>
-            <li class="disdetta"><span class="ora">20:15</span><div><b>Bianchi</b><span class="chi">2 persone · tav. 3</span></div><span class="stato via">disdetta</span></li>
-            <li><span class="ora">20:30</span><div><b>Colombo</b><span class="chi">6 persone · tav. 11</span></div><span class="stato ok">confermata</span></li>
-            <li><span class="ora">21:00</span><div><b>Ferri</b><span class="chi">3 persone · tav. 3</span></div><span class="stato nuova">nuova</span></li>
-            <li><span class="ora">21:30</span><div><b>Gallo</b><span class="chi">2 persone · da assegnare</span></div><span class="stato nuova">nuova</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
+<section class="fascia" id="domande"><div class="corpo domande">
+<h2>Le domande che ci faresti al telefono</h2>
+<div>
+<details><summary>Mi promettete più clienti?</summary><p>No, e diffida di chi lo fa. Promettiamo il lavoro scritto nel pacchetto, i tempi e un resoconto con i numeri veri. Se un lavoro non funziona, lo leggi lì e lo cambiamo.</p></details>
+<details><summary>Che cosa non fate?</summary><p>Non compriamo recensioni e non facciamo sparire quelle negative. Non usiamo foto di cibo inventato. Non promettiamo video virali. Scriviamo ai tuoi clienti solo se hanno detto sì. Su igiene e allergeni ti segnaliamo che cosa sistemare: i certificati li fanno gli enti abilitati.</p></details>
+<details><summary>Devo usare la vostra app?</summary><p>No, puoi lavorare con noi anche senza. L'app serve se vuoi vedere i conti e i registri ogni giorno, e non solo una volta al mese.</p></details>
+<details><summary>Quanto tempo devo metterci io?</summary><p>I 15 minuti del controllo, poi le informazioni che solo tu hai: orari, piatti, prezzi, allergeni. Ogni tanto ci mandi qualche foto dal telefono: ti diciamo noi quali. Prima di pubblicare un prezzo o un allergene te lo chiediamo sempre.</p></details>
+<details><summary>Posso smettere?</summary><p>Sì. Si parte con tre mesi, poi bastano trenta giorni di preavviso. Il sito resta tuo.</p></details>
+<details><summary>Il budget della pubblicità è compreso?</summary><p>No, è a parte. Quanto spendere lo decidi tu, insieme a noi, prima di partire.</p></details>
+<details><summary>Lavorate anche lontano da voi?</summary><p>Sì, in tutta Italia. Quasi tutto si fa a distanza. Per una giornata dello chef nel tuo locale ci mettiamo d'accordo prima.</p></details>
+<details><summary>Non so da quale pacchetto partire.</summary><p>Chiedi il controllo gratuito. Se ti basta sistemare due cose da solo, te lo diciamo.</p></details>
+</div></div></section>
 
-  <section class="future" aria-labelledby="t-fut">
-    <div class="wrap">
-      <h2 class="big" id="t-fut">E in cucina stiamo preparando altro.</h2>
-      <p class="intro">Le prossime app nascono dai problemi che uno chef vede ogni giorno al pass.</p>
-      <div class="fut-grid">
-        <article><span class="tag">IN PREPARAZIONE</span><h3>Food cost</h3><p>Il costo di ogni piatto, aggiornato quando cambiano i prezzi dei fornitori.</p></article>
-        <article><span class="tag">IN PREPARAZIONE</span><h3>Recensioni</h3><p>Tutte in un posto, con la risposta già pronta da approvare.</p></article>
-        <article><span class="tag">IN PREPARAZIONE</span><h3>Riordini</h3><p>Cosa manca prima del servizio e cosa stai buttando.</p></article>
-        <article><span class="tag">IN PREPARAZIONE</span><h3>Allergeni</h3><p>Il menù sempre in ordine, piatto per piatto.</p></article>
-      </div>
-    </div>
-  </section>
+<section class="fascia su-blu" id="contatto"><div class="corpo contatto">
+<div><h2>Chiedi il controllo gratuito</h2><p class="intro">Scrivici il nome del locale. Lo guardiamo come lo vede un cliente e ti risponde lo chef, entro un giorno lavorativo.</p>
+<div class="recapiti"><a href="https://wa.me/393500663789?text=Ciao%20Ilias%2C%20vorrei%20il%20controllo%20gratuito.%20Il%20mio%20locale%20%C3%A8%3A%20">Scrivici su WhatsApp</a><a href="tel:+393500663789">+39 350 066 3789</a><a href="mailto:info@alpass.it">info@alpass.it</a></div></div>
+<form class="modulo" id="modulo" novalidate>
+<label class="campo">Il tuo nome<input name="nome" autocomplete="name" required></label>
+<label class="campo">Il tuo locale<input name="locale" autocomplete="organization" required></label>
+<label class="campo">E-mail<input name="email" type="email" autocomplete="email" required></label>
+<label class="campo"><span>Telefono <i>(facoltativo)</i></span><input name="telefono" type="tel" autocomplete="tel"></label>
+<label class="campo largo"><span>La serata che vuoi piena, o quello che ti serve <i>(facoltativo)</i></span><textarea name="messaggio" rows="3"></textarea></label>
+<label class="spunta largo"><input type="checkbox" name="privacy" required><span>Ho letto l'<a href="privacy.html">informativa privacy</a>.</span></label>
+<label class="spunta largo"><input type="checkbox" name="novita" value="si"><span>Facoltativo: mandatemi ogni tanto consigli per il locale via e-mail. Posso dire basta quando voglio.</span></label>
+<input class="trappola" name="sito_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+<button class="btn largo" type="submit">Chiedi il controllo gratuito</button><p class="esito largo" id="esito" role="status"></p>
+</form></div></section>
+<script>window.MODULO_URL='https://script.google.com/macros/s/AKfycbxHCJi9nITuDPakIq87oSEY6QaGwWpuCFiyE_zl2KGn8_jyOT8dt4N1RdDzA0hrE1w8Ig/exec';</script>
 
-  <div class="nastro" aria-hidden="true"><div class="scorre"></div></div>
-
-  <section class="domande" id="domande" aria-labelledby="t-dom">
-    <div class="wrap">
-      <h2 class="big" id="t-dom">Sei domande. Il conto lo fai tu.</h2>
-      <p class="intro">Rispondi sì o no. Lo scontrino ti dice da dove partire. Le risposte restano sul tuo telefono.</p>
-      <div class="dom-grid">
-        <div class="foglio" id="righe"></div>
-        <aside class="scontrino" aria-live="polite">
-          <h3>SCONTRINO N° 06</h3>
-          <div class="tot">
-            <div><span class="num" id="tFuori">0/3</span><small>cose da sistemare fuori</small></div>
-            <div><span class="num" id="tDentro">0/3</span><small>cose da sistemare dentro</small></div>
-          </div>
-          <p id="lettura">Rispondi alle sei domande.</p>
-          <a class="campanello" id="waRisultato" href="#fine"><svg viewBox="2560 268 312 183" aria-hidden="true"><g transform="scale(1,-1) translate(0,-447)"><path fill="currentColor" d="M2567,0 L2865,0 L2865,33 L2567,33 Z M2609,33 A107,107 0 0,0 2823,33 Z M2696,138 L2736,138 L2736,171 L2696,171 Z"/></g></svg><span>Manda lo scontrino allo chef</span></a>
-          <p class="piccolo">Le risposte le vediamo solo se ce le mandi tu.</p>
-        </aside>
-      </div>
-    </div>
-  </section>
-
-  <section class="listino" id="listino" aria-labelledby="t-list">
-    <div class="wrap">
-      <h2 class="big" id="t-list">Il listino.</h2>
-      <p class="intro">Prezzi al mese, senza IVA. Si parte con almeno tre mesi; poi puoi smettere quando vuoi, con trenta giorni di preavviso.</p>
-      <div class="porta">
-        <div>
-          <p class="occhiello">PRIMA DI RIEMPIRE</p>
-          <h3>Si parte dai conti, non dai post.</h3>
-        </div>
-        <div>
-          <p class="dice">Sono uno chef. Prima di dirti come riempire il locale, ti dico <b>quanto ti costa ogni piatto</b>: se quello che vendi di più non ti rende, riempire la sala peggiora le cose.</p>
-          <p class="poi">Questo è il mio mestiere, ed è la parte che un'agenzia non ti può fare. Il resto, qui sotto, è come ti riempio la sala.</p>
-        </div>
-      </div>
-      <div class="stampante" aria-hidden="true"></div>
-      <div class="fila">
-        <article class="voce"><div class="testa"><span>COMANDA 1</span><span>fuori</span></div><h3>Farsi trovare</h3><p class="per">Il locale è buono, ma su Google quasi non esiste.</p><ul><li>Scheda Google rifatta e aggiornata con 4 novità al mese</li><li>Risposta a ogni recensione</li><li>Sito con il pulsante per prenotare</li><li>Menù dal telefono, fino a 3 lingue</li><li>Ogni mese, entro il giorno 5, il resoconto con i tuoi numeri</li></ul><div class="prezzo"><span class="num">190<span class="eur">€</span></span><small>al mese</small></div></article>
-        <article class="voce"><div class="testa"><span>COMANDA 2</span><span>fuori</span></div><h3>Farsi scegliere</h3><p class="per">Ti trovano. Adesso devono avere voglia di venire.</p><ul><li>Tutto per farsi trovare</li><li>Instagram e Facebook: 8 post e 4 video al mese</li><li>Due storie a settimana</li><li>Messaggi: risposta entro un giorno lavorativo</li><li>Un messaggio al mese a chi ha detto sì</li></ul><div class="prezzo"><span class="num">390<span class="eur">€</span></span><small>al mese</small></div></article>
-        <article class="voce"><div class="testa"><span>COMANDA 3</span><span>fuori</span></div><h3>Farsi prenotare</h3><p class="per">Il telefono che squilla, le prenotazioni contate.</p><ul><li>Tutto per farsi scegliere, con 8 video</li><li>Pubblicità sempre attiva su Google o su Instagram e Facebook</li><li>Chiamate e prenotazioni contate</li><li>Foto e video dal vivo ogni 3 mesi</li><li>Budget pubblicitario a parte</li></ul><div class="prezzo"><span class="num">790<span class="eur">€</span></span><small>al mese</small></div></article>
-        <article class="voce fiducia"><div class="testa"><span>+ CHEF</span><span>dentro</span></div><h3>Chef di fiducia</h3><p class="per">Lavori tanto e a fine mese non resta niente.</p><ul><li>Mezza giornata al mese nel tuo locale</li><li>Il costo vero di ogni piatto e il prezzo giusto</li><li>Quanto ti costano luce e gas per ogni coperto</li><li>Lo chef al telefono entro un giorno lavorativo</li></ul><div class="prezzo"><span class="num">290<span class="eur">€</span></span><small>al mese da solo · +190&nbsp;€ al mese se lo aggiungi a una comanda</small></div></article>
-      </div>
-      <div class="sotto-listino">
-        <div><b>Avvio <span class="num">290<span class="eur">€</span></span>, una volta.</b>Google, profili, sito e menù pronti in 15 giorni lavorativi. Se sforiamo, il primo mese non lo paghi.</div>
-        <div><b>Comanda 2 con lo chef: <span class="num">580<span class="eur">€</span></span> al mese.</b>Quello che i clienti scrivono online lo sistemiamo in cucina e in sala.</div>
-        <div><b>Il sito resta tuo.</b>Anche se un giorno smettiamo di lavorare insieme.</div>
-      </div>
-    </div>
-  </section>
-
-  <section class="chef" id="chef" aria-labelledby="t-chef">
-    <div class="wrap chef-grid">
-      <img class="foto-chef" src="ilias.jpg" alt="Ilias in giacca da chef, in cucina" width="720" height="1080" loading="lazy">
-      <div>
-        <h2 class="big parole" id="t-chef">Diciassette anni al pass.</h2>
-        <p>Ho cominciato a quattordici anni dietro un bancone. Sono diventato chef in ristoranti e hotel importanti, in Italia e in Francia.</p>
-        <p class="oggi">Oggi controllo quello che esce dal tuo locale: nel piatto e sul telefono dei tuoi clienti.</p>
-        <div class="firma">Ilias · chef e fondatore</div>
-        <div class="lingue" aria-label="Lingue"><span>Italiano</span><span>Français</span><span>Español</span><span>English</span><span>العربية</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="regole" aria-labelledby="t-reg">
-    <div class="wrap">
-      <h2 class="big" id="t-reg">Le regole della nostra cucina.</h2>
-      <ul class="reg-lista">
-        <li><span class="num">01</span><b>Foto vere.</b><span>Del tuo locale e dei tuoi piatti. Mai cibo inventato.</span></li>
-        <li><span class="num">02</span><b>Tempi scritti.</b><span>Recensioni negative entro 48 ore lavorative, le altre entro 3 giorni, i messaggi entro un giorno lavorativo.</span></li>
-        <li><span class="num">03</span><b>Nessun video virale promesso.</b><span>Nessuno può prometterlo. Noi promettiamo costanza e prenotazioni facili.</span></li>
-        <li><span class="num">04</span><b>Solo con il consenso.</b><span>I tuoi clienti ricevono messaggi solo se hanno detto sì.</span></li>
-        <li><span class="num">05</span><b>Segnaliamo, non certifichiamo.</b><span>Igiene e allergeni: ti diciamo cosa sistemare. I certificati li fanno gli enti abilitati.</span></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="fine" id="fine" aria-labelledby="t-fine">
-    <div class="wrap">
-      <h2 class="big" id="t-fine">Chiama al pass!</h2>
-      <p>Lasciaci il nome del tuo locale e la serata che vuoi piena. Ti risponde lo chef, per e-mail, entro un giorno lavorativo.</p>
-      <form class="modulo" id="modulo" novalidate>
-        <label><span>Il tuo nome</span><input name="nome" autocomplete="name" required></label>
-        <label><span>Il tuo locale</span><input name="locale" autocomplete="organization" required></label>
-        <label><span>E-mail</span><input name="email" type="email" autocomplete="email" required></label>
-        <label><span>Telefono <i>(facoltativo)</i></span><input name="telefono" type="tel" autocomplete="tel"></label>
-        <label class="largo"><span>La serata che vuoi piena, o quello che ti serve</span><textarea name="messaggio" rows="3"></textarea></label>
-        <label class="spunta largo obbligo"><input type="checkbox" name="privacy" required><span>Ho letto l'<a href="privacy.html">informativa privacy</a>: ricontattatemi per questa richiesta.</span></label>
-        <label class="spunta largo"><input type="checkbox" name="novita" value="si"><span>Facoltativo: mandatemi ogni tanto consigli e novità da al pass! per e-mail. Posso disiscrivermi quando voglio.</span></label>
-        <input class="trappola" name="sito_web" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="largo invio"><button class="campanello" type="submit"><svg viewBox="2560 268 312 183" aria-hidden="true"><g transform="scale(1,-1) translate(0,-447)"><path fill="currentColor" d="M2567,0 L2865,0 L2865,33 L2567,33 Z M2609,33 A107,107 0 0,0 2823,33 Z M2696,138 L2736,138 L2736,171 L2696,171 Z"/></g></svg><span>Manda la richiesta</span></button><span class="esito" id="esito" role="status"></span></div>
-      </form>
-      <div class="contatti"><span>Preferisci WhatsApp o una telefonata? <a href="tel:+393500663789"><b id="tel">+39 350 066 3789</b></a></span><button class="copia" type="button" data-copia="+39 350 066 3789">Copia numero</button><a href="mailto:info@alpass.it">info@alpass.it</a></div>
-    </div>
-  </section>
 </main>
-
-
-
-<footer>
-  <div class="wrap">
-    <span class="logo"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="al pass!" class="logo-ss" viewBox="-20 -250 2780 987"><defs><mask id="ssm5" maskUnits="userSpaceOnUse" x="-100" y="-400" width="3180" height="1400"><rect x="-100" y="-400" width="3180" height="1400" fill="#fff"/><g class="ss-taglio"><path d="M2118.927734375 -13.7142333984375Q2058.070556640625 -13.7142333984375 2020.7101440429688 2.500091552734375Q1983.3497314453125 18.71441650390625 1965.8517456054688 45.78594970703125Q1948.353759765625 72.85748291015625 1947.9151000976562 105.71478271484375Q1947.4764404296875 138.57208251953125 1961.349609375 171.143798828125L2099.828857421875 182.28668212890625Q2094.5634765625 162.57208251953125 2094.9783935546875 142.64324951171875Q2095.393310546875 122.71441650390625 2105.7210693359375 109.0Q2116.048828125 95.28558349609375 2139.6201171875 95.28558349609375Q2163.04833984375 95.28558349609375 2175.9678955078125 107.85693359375Q2188.887451171875 120.42828369140625 2191.8291015625 138.99981689453125Q2195.200439453125 160.2857666015625 2185.3880615234375 175.00018310546875Q2175.57568359375 189.714599609375 2156.675048828125 200.71469116210938Q2137.7744140625 211.71478271484375 2113.561767578125 223.00054931640625Q2090.161376953125 234.00054931640625 2066.27001953125 248.21478271484375Q2042.378662109375 262.42901611328125 2022.8470458984375 282.0718078613281Q2003.3154296875 301.714599609375 1994.0996704101562 329.2145080566406Q1984.8839111328125 356.71441650390625 1990.8118896484375 394.14288330078125Q1997.667724609375 437.42864990234375 2022.95458984375 470.3572082519531Q2048.241455078125 503.2857666015625 2092.4989013671875 522.5Q2136.75634765625 541.7142333984375 2199.0419921875 541.7142333984375Q2266.184326171875 541.7142333984375 2305.485595703125 519.7143249511719Q2344.786865234375 497.71441650390625 2358.246337890625 460.9285583496094Q2371.705810546875 424.1427001953125 2360.149658203125 379.1419677734375L2227.284423828125 362.856201171875Q2230.991455078125 378.142333984375 2229.04052734375 393.785400390625Q2227.089599609375 409.428466796875 2216.7342529296875 420.7142333984375Q2206.37890625 432.0 2183.379150390625 432.0Q2160.6650390625 432.0 2149.6519775390625 420.64288330078125Q2138.638916015625 409.2857666015625 2136.37646484375 395.0Q2134.2041015625 381.28558349609375 2141.5595703125 369.99981689453125Q2148.9150390625 358.71405029296875 2165.9775390625 348.2854919433594Q2183.0400390625 337.85693359375 2208.88330078125 325.1427001953125Q2239.266845703125 310.428466796875 2266.0897216796875 294.428466796875Q2292.91259765625 278.428466796875 2312.064453125 258.6427001953125Q2331.21630859375 238.85693359375 2339.473876953125 212.0711669921875Q2347.7314453125 185.285400390625 2341.8486328125 148.14251708984375Q2335.218994140625 106.285400390625 2310.001708984375 69.28549194335938Q2284.784423828125 32.28558349609375 2238.213134765625 9.285675048828125Q2191.641845703125 -13.7142333984375 2118.927734375 -13.7142333984375Z" fill="#000" stroke="#000" stroke-width="34" stroke-linejoin="round"/></g></mask></defs><g transform="scale(1,-1) translate(0,-447)"><g fill="currentColor"><path d="M147.1419677734375 -12.85711669921875Q112.57061767578125 -12.85711669921875 83.35647583007812 3.0Q54.142333984375 18.85711669921875 36.285308837890625 49.428466796875Q18.42828369140625 79.99981689453125 18.42828369140625 124.14251708984375Q18.42828369140625 163.99981689453125 32.71405029296875 191.428466796875Q46.99981689453125 218.85711669921875 70.71414184570312 237.07144165039062Q94.428466796875 255.2857666015625 122.35702514648438 267.2143249511719Q150.28558349609375 279.14288330078125 177.42828369140625 288.85711669921875Q204.14251708984375 298.7142333984375 223.21377563476562 308.2856750488281Q242.2850341796875 317.85711669921875 252.85629272460938 332.2142333984375Q263.42755126953125 346.57135009765625 263.42755126953125 369.99981689453125Q263.42755126953125 392.0 253.71331787109375 408.57135009765625Q243.99908447265625 425.1427001953125 219.57080078125 425.1427001953125Q201.28521728515625 425.1427001953125 191.14242553710938 414.35693359375Q180.9996337890625 403.5711669921875 177.71395874023438 383.6424255371094Q174.42828369140625 363.71368408203125 176.71405029296875 335.856201171875L35.28521728515625 344.14215087890625Q31.4281005859375 386.85675048828125 40.285308837890625 423.1426086425781Q49.14251708984375 459.428466796875 72.64251708984375 486.1427917480469Q96.14251708984375 512.8571166992188 134.7138671875 527.2856750488281Q173.28521728515625 541.7142333984375 228.14215087890625 541.7142333984375Q297.28466796875 541.7142333984375 338.0703430175781 517.3571166992188Q378.85601806640625 493.0 396.7132263183594 444.9285583496094Q414.5704345703125 396.85711669921875 414.5704345703125 325.85693359375V179.14324951171875Q414.5704345703125 152.28594970703125 416.7132263183594 119.85739135742188Q418.85601806640625 87.4288330078125 422.28448486328125 55.857391357421875Q425.71295166015625 24.28594970703125 429.99853515625 0.0H297.7127685546875Q289.1416015625 33.14288330078125 285.2845764160156 59.78594970703125Q281.42755126953125 86.42901611328125 277.99908447265625 117.857666015625H258.8565673828125Q253.142333984375 74.14324951171875 238.8565673828125 45.000274658203125Q224.57080078125 15.8572998046875 201.999267578125 1.500091552734375Q179.427734375 -12.85711669921875 147.1419677734375 -12.85711669921875ZM209.42791748046875 112.0Q221.999267578125 112.0 230.78494262695312 116.2857666015625Q239.57061767578125 120.571533203125 245.85629272460938 128.14306640625Q252.1419677734375 135.714599609375 255.92764282226562 144.85757446289062Q259.71331787109375 154.00054931640625 262.28466796875 162.7149658203125V279.999267578125L295.2843017578125 272.0Q282.99871826171875 260.85711669921875 267.85601806640625 252.78567504882812Q252.71331787109375 244.7142333984375 237.49917602539062 237.78567504882812Q222.2850341796875 230.85711669921875 208.07089233398438 223.85711669921875Q193.85675048828125 216.85711669921875 182.99972534179688 208.42855834960938Q172.1427001953125 200.0 165.49990844726562 188.85711669921875Q158.85711669921875 177.7142333984375 158.85711669921875 162.428466796875Q158.85711669921875 138.85693359375 173.92837524414062 125.428466796875Q188.9996337890625 112.0 209.42791748046875 112.0Z M490.85638427734375 0.0V697.142333984375H643.7135009765625V0.0Z M820.8563842773438 -147.142333984375V253.85748291015625V528.0H934.5713500976562L937.9998168945312 380.71368408203125H959.57080078125Q965.57080078125 422.14306640625 978.1422424316406 458.57171630859375Q990.7136840820312 495.0003662109375 1014.3564758300781 518.2858581542969Q1037.999267578125 541.5713500976562 1075.427490234375 541.5713500976562Q1118.5703125 541.5713500976562 1155.7130126953125 508.571533203125Q1192.855712890625 475.57171630859375 1215.2841796875 412.2146911621094Q1237.712646484375 348.857666015625 1237.712646484375 258.28594970703125Q1237.712646484375 168.2857666015625 1215.8555908203125 107.64288330078125Q1193.99853515625 47.0 1158.42724609375 16.714324951171875Q1122.85595703125 -13.57135009765625 1081.71337890625 -13.57135009765625Q1051.71337890625 -13.57135009765625 1028.070556640625 3.3572998046875Q1004.427734375 20.28594970703125 987.4278259277344 52.64324951171875Q970.4279174804688 85.00054931640625 957.9994506835938 131.2864990234375H935.1427001953125Q943.7140502929688 102.2864990234375 952.9281921386719 66.71524047851562Q962.142333984375 31.14398193359375 968.4993591308594 -1.6416015625Q974.8563842773438 -34.42718505859375 974.8563842773438 -54.99871826171875V-147.142333984375ZM1026.71337890625 109.14324951171875Q1040.28466796875 109.14324951171875 1052.35595703125 124.64324951171875Q1064.42724609375 140.14324951171875 1072.141357421875 174.07180786132812Q1079.85546875 208.0003662109375 1079.85546875 261.0003662109375Q1079.85546875 314.42901611328125 1072.0698852539062 347.8575744628906Q1064.2843017578125 381.2861328125 1051.8558959960938 397.0718078613281Q1039.427490234375 412.85748291015625 1025.1419677734375 412.85748291015625Q1008.2850341796875 412.85748291015625 998.4993591308594 395.92901611328125Q988.7136840820312 379.00054931640625 983.57080078125 355.07208251953125Q978.4279174804688 331.14361572265625 976.6421508789062 307.3579406738281Q974.8563842773438 283.572265625 974.8563842773438 268.85784912109375V254.5718994140625Q974.8563842773438 247.428466796875 976.0707092285156 230.92828369140625Q977.2850341796875 214.4281005859375 979.9993591308594 193.35675048828125Q982.7136840820312 172.285400390625 988.2136840820312 153.28558349609375Q993.7136840820312 134.2857666015625 1003.2850341796875 121.71450805664062Q1012.8563842773438 109.14324951171875 1026.71337890625 109.14324951171875Z M1401.1419677734375 -12.85711669921875Q1366.570556640625 -12.85711669921875 1337.3564453125 3.0Q1308.142333984375 18.85711669921875 1290.2852783203125 49.428466796875Q1272.42822265625 79.99981689453125 1272.42822265625 124.14251708984375Q1272.42822265625 163.99981689453125 1286.7139892578125 191.428466796875Q1300.999755859375 218.85711669921875 1324.714111328125 237.07144165039062Q1348.428466796875 255.2857666015625 1376.3570556640625 267.2143249511719Q1404.28564453125 279.14288330078125 1431.42822265625 288.85711669921875Q1458.142578125 298.7142333984375 1477.2138061523438 308.2856750488281Q1496.2850341796875 317.85711669921875 1506.8562622070312 332.2142333984375Q1517.427490234375 346.57135009765625 1517.427490234375 369.99981689453125Q1517.427490234375 392.0 1507.7132568359375 408.57135009765625Q1497.9990234375 425.1427001953125 1473.57080078125 425.1427001953125Q1455.28515625 425.1427001953125 1445.1423950195312 414.35693359375Q1434.9996337890625 403.5711669921875 1431.7139282226562 383.6424255371094Q1428.42822265625 363.71368408203125 1430.714111328125 335.856201171875L1289.28515625 344.14215087890625Q1285.4281005859375 386.85675048828125 1294.2853393554688 423.1426086425781Q1303.142578125 459.428466796875 1326.642578125 486.1427917480469Q1350.142578125 512.8571166992188 1388.7138671875 527.2856750488281Q1427.28515625 541.7142333984375 1482.14208984375 541.7142333984375Q1551.28466796875 541.7142333984375 1592.0703125 517.3571166992188Q1632.85595703125 493.0 1650.7131958007812 444.9285583496094Q1668.5704345703125 396.85711669921875 1668.5704345703125 325.85693359375V179.14324951171875Q1668.5704345703125 152.28594970703125 1670.7131958007812 119.85739135742188Q1672.85595703125 87.4288330078125 1676.284423828125 55.857391357421875Q1679.712890625 24.28594970703125 1683.99853515625 0.0H1551.7127685546875Q1543.1416015625 33.14288330078125 1539.2845458984375 59.78594970703125Q1535.427490234375 86.42901611328125 1531.9990234375 117.857666015625H1512.8565673828125Q1507.142333984375 74.14324951171875 1492.8565673828125 45.000274658203125Q1478.57080078125 15.8572998046875 1455.999267578125 1.500091552734375Q1433.427734375 -12.85711669921875 1401.1419677734375 -12.85711669921875ZM1463.427978515625 112.0Q1475.999267578125 112.0 1484.784912109375 116.2857666015625Q1493.570556640625 120.571533203125 1499.8562622070312 128.14306640625Q1506.1419677734375 135.714599609375 1509.9276733398438 144.85757446289062Q1513.71337890625 154.00054931640625 1516.28466796875 162.7149658203125V279.999267578125L1549.2843017578125 272.0Q1536.998779296875 260.85711669921875 1521.8560791015625 252.78567504882812Q1506.71337890625 244.7142333984375 1491.4992065429688 237.78567504882812Q1476.2850341796875 230.85711669921875 1462.0708618164062 223.85711669921875Q1447.856689453125 216.85711669921875 1436.9996948242188 208.42855834960938Q1426.1427001953125 200.0 1419.4999389648438 188.85711669921875Q1412.857177734375 177.7142333984375 1412.857177734375 162.428466796875Q1412.857177734375 138.85693359375 1427.9284057617188 125.428466796875Q1442.9996337890625 112.0 1463.427978515625 112.0Z"/><path d="M1915.99951171875 -13.7142333984375Q1855.142333984375 -13.7142333984375 1815.2137451171875 2.500091552734375Q1775.28515625 18.71441650390625 1753.49951171875 45.78594970703125Q1731.7138671875 72.85748291015625 1726.071044921875 105.71478271484375Q1720.42822265625 138.57208251953125 1729.1427001953125 171.143798828125L1865.85693359375 182.28668212890625Q1863.714111328125 162.57208251953125 1867.285400390625 142.64324951171875Q1870.856689453125 122.71441650390625 1883.3566284179688 109.0Q1895.8565673828125 95.28558349609375 1919.427978515625 95.28558349609375Q1942.856201171875 95.28558349609375 1953.78466796875 107.85693359375Q1964.713134765625 120.42828369140625 1964.713134765625 138.99981689453125Q1964.713134765625 160.2857666015625 1952.5702514648438 175.00018310546875Q1940.4273681640625 189.714599609375 1919.7844848632812 200.71469116210938Q1899.1416015625 211.71478271484375 1873.1416015625 223.00054931640625Q1847.9989013671875 234.00054931640625 1821.856201171875 248.21478271484375Q1795.7135009765625 262.42901611328125 1773.07080078125 282.0718078613281Q1750.4281005859375 301.714599609375 1736.8567504882812 329.2145080566406Q1723.285400390625 356.71441650390625 1723.285400390625 394.14288330078125Q1723.285400390625 437.42864990234375 1743.3568115234375 470.3572082519531Q1763.42822265625 503.2857666015625 1804.6424560546875 522.5Q1845.856689453125 541.7142333984375 1908.142333984375 541.7142333984375Q1975.284912109375 541.7142333984375 2018.070556640625 519.7143249511719Q2060.856201171875 497.71441650390625 2080.1419677734375 460.9285583496094Q2099.427734375 424.1427001953125 2094.9990234375 379.1419677734375L1964.71337890625 362.856201171875Q1965.9990234375 378.142333984375 1961.5704956054688 393.785400390625Q1957.1419677734375 409.428466796875 1944.9992065429688 420.7142333984375Q1932.8564453125 432.0 1909.8565673828125 432.0Q1887.142578125 432.0 1877.9283447265625 420.64288330078125Q1868.714111328125 409.2857666015625 1868.714111328125 395.0Q1868.714111328125 381.28558349609375 1877.85693359375 369.99981689453125Q1886.999755859375 358.71405029296875 1905.7139892578125 348.2854919433594Q1924.42822265625 337.85693359375 1952.28515625 325.1427001953125Q1984.999267578125 310.428466796875 2014.3563232421875 294.428466796875Q2043.71337890625 278.428466796875 2065.9990234375 258.6427001953125Q2088.28466796875 238.85693359375 2100.78466796875 212.0711669921875Q2113.28466796875 185.285400390625 2113.28466796875 148.14251708984375Q2113.28466796875 106.285400390625 2093.927490234375 69.28549194335938Q2074.5703125 32.28558349609375 2031.6419067382812 9.285675048828125Q1988.7135009765625 -13.7142333984375 1915.99951171875 -13.7142333984375Z" mask="url(#ssm5)"/><g class="ss-davanti"><path d="M2118.927734375 -13.7142333984375Q2058.070556640625 -13.7142333984375 2020.7101440429688 2.500091552734375Q1983.3497314453125 18.71441650390625 1965.8517456054688 45.78594970703125Q1948.353759765625 72.85748291015625 1947.9151000976562 105.71478271484375Q1947.4764404296875 138.57208251953125 1961.349609375 171.143798828125L2099.828857421875 182.28668212890625Q2094.5634765625 162.57208251953125 2094.9783935546875 142.64324951171875Q2095.393310546875 122.71441650390625 2105.7210693359375 109.0Q2116.048828125 95.28558349609375 2139.6201171875 95.28558349609375Q2163.04833984375 95.28558349609375 2175.9678955078125 107.85693359375Q2188.887451171875 120.42828369140625 2191.8291015625 138.99981689453125Q2195.200439453125 160.2857666015625 2185.3880615234375 175.00018310546875Q2175.57568359375 189.714599609375 2156.675048828125 200.71469116210938Q2137.7744140625 211.71478271484375 2113.561767578125 223.00054931640625Q2090.161376953125 234.00054931640625 2066.27001953125 248.21478271484375Q2042.378662109375 262.42901611328125 2022.8470458984375 282.0718078613281Q2003.3154296875 301.714599609375 1994.0996704101562 329.2145080566406Q1984.8839111328125 356.71441650390625 1990.8118896484375 394.14288330078125Q1997.667724609375 437.42864990234375 2022.95458984375 470.3572082519531Q2048.241455078125 503.2857666015625 2092.4989013671875 522.5Q2136.75634765625 541.7142333984375 2199.0419921875 541.7142333984375Q2266.184326171875 541.7142333984375 2305.485595703125 519.7143249511719Q2344.786865234375 497.71441650390625 2358.246337890625 460.9285583496094Q2371.705810546875 424.1427001953125 2360.149658203125 379.1419677734375L2227.284423828125 362.856201171875Q2230.991455078125 378.142333984375 2229.04052734375 393.785400390625Q2227.089599609375 409.428466796875 2216.7342529296875 420.7142333984375Q2206.37890625 432.0 2183.379150390625 432.0Q2160.6650390625 432.0 2149.6519775390625 420.64288330078125Q2138.638916015625 409.2857666015625 2136.37646484375 395.0Q2134.2041015625 381.28558349609375 2141.5595703125 369.99981689453125Q2148.9150390625 358.71405029296875 2165.9775390625 348.2854919433594Q2183.0400390625 337.85693359375 2208.88330078125 325.1427001953125Q2239.266845703125 310.428466796875 2266.0897216796875 294.428466796875Q2292.91259765625 278.428466796875 2312.064453125 258.6427001953125Q2331.21630859375 238.85693359375 2339.473876953125 212.0711669921875Q2347.7314453125 185.285400390625 2341.8486328125 148.14251708984375Q2335.218994140625 106.285400390625 2310.001708984375 69.28549194335938Q2284.784423828125 32.28558349609375 2238.213134765625 9.285675048828125Q2191.641845703125 -13.7142333984375 2118.927734375 -13.7142333984375Z"/></g></g><g class="esclam"><g transform="translate(-170,0)"><path class="tk" style="fill:var(--ticket,#E4252B)" fill-rule="evenodd" d="M2613,697 L2819,697 L2819,260 L2793,218 L2768,260 L2742,218 L2716,260 L2690,218 L2664,260 L2639,218 L2613,260 Z M2692,633 a24,24 0 1,0 48,0 a24,24 0 1,0 -48,0 Z"/><path fill="currentColor" d="M2567,0 L2865,0 L2865,33 L2567,33 Z M2609,33 A107,107 0 0,0 2823,33 Z M2696,138 L2736,138 L2736,171 L2696,171 Z"/></g></g></g></svg></span>
-    <span>+39 350 066 3789 · info@alpass.it</span>
-    <span><a href="privacy.html">Privacy</a> · <a href="cookie.html">Cookie</a> · <a href="tech.html">ALPASS Tech</a></span>
-  </div>
-</footer>
-
-<script src="js/gsap.min.js"></script>
-<script src="js/ScrollTrigger.min.js"></script>
-<script src="js/lenis.min.js"></script>
-<script>
-(function(){
-  const ridotto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const G = window.gsap, ST = window.ScrollTrigger;
-  const mosso = !!(G && ST) && !ridotto;
-  document.documentElement.classList.add(mosso ? 'mosso' : 'fermo');
-
-  /* orari a punti: un solo segno più al posto dei due punti */
-  const SEP='<span class="sep" aria-hidden="true"></span><span class="sr">:</span>';
-  const orario=t=>t.replace(/(\d{1,2}):(\d{2})/g,'$1'+SEP+'$2');
-  document.querySelectorAll('.num,.pren .ora,.comanda-mini b').forEach(e=>{if(/\d:\d/.test(e.textContent)&&!e.children.length)e.innerHTML=orario(e.textContent);});
-
-  /* nastri */
-  const parole = ['SALA PIENA','TELEFONO CHE SQUILLA','RECENSIONI CON RISPOSTA','PIATTI CHE RENDONO','PRENOTAZIONI CONTATE','CONTI CHE TORNANO'];
-  document.querySelectorAll('.nastro .scorre').forEach(el=>{
-    let h=''; for(let k=0;k<3;k++) parole.forEach(p=>h+=`<span>${p}</span><span class="x">✕</span>`);
-    el.innerHTML=h+h;
-  });
-
-  /* titoli che si accendono parola per parola */
-  document.querySelectorAll('.parole').forEach(h=>{
-    h.innerHTML=h.textContent.trim().split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' ');
-  });
-
-  /* sala: 15 tavoli */
-  const pianta=document.getElementById('pianta');
-  for(let i=1;i<=15;i++){const t=document.createElement('div');t.className='tavolo'+([2,5,9,13].includes(i)?' q':'');t.textContent=i;pianta.appendChild(t);}
-  const tavoli=[...pianta.children];
-  const ordineTavoli=[7,3,11,1,14,5,9,2,12,6,15,4,10,8,13];
-  const ore=[['18:40','prima del servizio'],['19:15','si apre'],['20:30','primo giro'],['21:20','secondo giro'],['23:40','chiusura']];
-  const storie=[...document.querySelectorAll('.racconto p')], passi=[...document.querySelectorAll('.passi i')], comande=[...document.querySelectorAll('.comanda-mini')];
-  const ora=document.getElementById('ora'), oraNota=document.getElementById('ora-nota'), occ=document.getElementById('occ');
-  let ultimo=-1;
-  function sera(p){
-    const i=Math.min(4,Math.floor(p*5));
-    if(i!==ultimo){ultimo=i;ora.innerHTML=orario(ore[i][0]);oraNota.textContent=ore[i][1];
-      storie.forEach((s,k)=>s.classList.toggle('on',k===i));passi.forEach((s,k)=>s.classList.toggle('on',k<=i));comande.forEach((s,k)=>s.classList.toggle('on',k<=i));}
-    const n=Math.round(Math.min(1,p/0.78)*15);
-    tavoli.forEach(t=>t.classList.remove('on'));ordineTavoli.slice(0,n).forEach(k=>tavoli[k-1].classList.add('on'));
-    occ.textContent=n;
-  }
-  if(!mosso){sera(1);}else{sera(0);}
-
-  /* prima e dopo */
-  const conf=document.getElementById('confronto'), rng=document.getElementById('cursoreConfronto');
-  function pos(v){conf.style.setProperty('--pos',v+'%');conf.style.setProperty('--pos-n',v/100);}
-  rng.addEventListener('input',()=>pos(rng.value));pos(50);
-
-  /* sei domande */
-  const D=[["f","Le recensioni degli ultimi tre mesi hanno tutte una risposta?"],["f","Le foto del locale su Google sono di quest'anno?"],["f","Si può prenotare con un messaggio, anche in pieno servizio?"],["d","Sai quanto ti rendono i cinque piatti che vendi di più?"],["d","Gli allergeni di ogni piatto sono nel menù, firmati da te?"],["d","Il sabato un piatto arriva al tavolo in meno di venti minuti?"]];
-  const risp={}; let scontrinoTesto=''; const righe=document.getElementById('righe');
-  D.forEach((d,i)=>{const r=document.createElement('div');r.className='dom';
-    r.innerHTML=`<span class="n">${i+1}</span><div><q>${d[1]}</q><span class="cat">${d[0]==='f'?'FUORI':'DENTRO'}</span></div><div class="sino" role="group" aria-label="Risposta alla domanda ${i+1}"><button type="button" class="si" id="q${i}s" aria-pressed="false">SÌ</button><button type="button" class="no" id="q${i}n" aria-pressed="false">NO</button></div>`;
-    righe.appendChild(r);
-    r.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{r.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');risp[i]=b.classList.contains('no')?0:1;conta();}));
-  });
-  function conta(){let f=0,d=0,n=0;D.forEach((q,i)=>{if(i in risp){n++;if(!risp[i])q[0]==='f'?f++:d++;}});
-    document.getElementById('tFuori').textContent=f+'/3';document.getElementById('tDentro').textContent=d+'/3';
-    const l=document.getElementById('lettura');
-    if(n<6)l.textContent=`${n} risposte su 6.`;
-    else if(!f&&!d)l.textContent='Il locale è in ordine. Adesso si sceglie la serata da riempire.';
-    else if(f>=d)l.textContent='Si parte da fuori: Google, recensioni, prenotazioni. È lì che oggi perdi tavoli.';
-    else l.textContent='Si parte da dentro: costo dei piatti, allergeni, tempi. Poi lo si racconta fuori.';
-    let t='Ciao Ilias, ho fatto le 6 domande. ';const r=D.map((q,i)=>i in risp?`${i+1}:${risp[i]?'sì':'no'}`:null).filter(Boolean).join(' ');
-    if(r)t+=`Risposte: ${r}. `;t+='Il mio locale è ';
-    scontrinoTesto=t.replace(' Il mio locale è ','');}
-
-
-  /* modulo: se c'è l'indirizzo del foglio Google lo salva lì, altrimenti apre l'email già scritta */
-  const MODULO_URL='';
-  const mod=document.getElementById('modulo'), esito=document.getElementById('esito');
-  document.getElementById('waRisultato').addEventListener('click',()=>{
-    if(scontrinoTesto){const m=mod.elements.messaggio; if(!m.value.includes('6 domande')) m.value=(m.value?m.value+'\n':'')+scontrinoTesto.replace('Ciao Ilias, ','');}
-  });
-  mod.elements.privacy.addEventListener('change',e=>{if(e.target.checked)mod.querySelector('.obbligo').classList.remove('manca');});
-  mod.addEventListener('submit',e=>{
-    e.preventDefault(); let ok=true;
-    [...mod.elements].forEach(el=>{if(!el.name)return; const v=el.checkValidity(); el.setAttribute('aria-invalid',v?'false':'true'); if(!v)ok=false;});
-    const priv=mod.elements.privacy, box=mod.querySelector('.obbligo');
-    box.classList.remove('manca'); void box.offsetWidth;
-    if(!priv.checked) box.classList.add('manca');
-    if(!ok){esito.textContent=!priv.checked&&[...mod.querySelectorAll('[aria-invalid="true"]')].length===1?'Manca solo la spunta su «Ho letto l\'informativa privacy».':'Manca qualcosa: controlla i campi segnati.';const f=mod.querySelector('[aria-invalid="true"]');f&&f.focus();return;}
-    const d=Object.fromEntries(new FormData(mod));
-    if(d.sito_web)return;
-    const corpo=`Nome: ${d.nome}\nLocale: ${d.locale}\nEmail: ${d.email}\nTelefono: ${d.telefono||'-'}\nNovità per email: ${d.novita?'sì':'no'}\n\n${d.messaggio||''}`;
-    const viaEmail=()=>{location.href='mailto:info@alpass.it?subject='+encodeURIComponent('Richiesta dal sito: '+d.locale)+'&body='+encodeURIComponent(corpo);
-      esito.textContent='Si è aperta la tua e-mail con la richiesta già scritta: premi Invia.';};
-    if(!MODULO_URL){viaEmail();return;}
-    const btn=mod.querySelector('button[type=submit]');btn.disabled=true;esito.textContent='Invio in corso…';
-    const dati=new URLSearchParams({nome:d.nome,locale:d.locale,email:d.email,telefono:d.telefono||'',messaggio:d.messaggio||'',novita:d.novita?'si':'no',pagina:location.href});
-    fetch(MODULO_URL,{method:'POST',mode:'no-cors',body:dati}).then(()=>{mod.reset();esito.textContent='Ricevuto. Ti risponde lo chef entro un giorno lavorativo.';})
-      .catch(()=>{viaEmail();}).finally(()=>{btn.disabled=false;});
-  });
-
-  /* campanello: ding solo dopo un tocco */
-  let ctx;
-  document.querySelectorAll('.campanello,.chiama').forEach(b=>b.addEventListener('click',()=>{
-    b.classList.remove('suona');void b.offsetWidth;b.classList.add('suona');
-    try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();const t=ctx.currentTime;
-      [1320,2640].forEach((f,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=f;g.gain.setValueAtTime(i?.05:.12,t);g.gain.exponentialRampToValueAtTime(.0001,t+1.1);o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+1.2);});}catch(e){}
-  }));
-
-  /* copia numero */
-  document.querySelectorAll('[data-copia]').forEach(b=>b.addEventListener('click',()=>{
-    const ok=()=>b.textContent='Copiato';
-    if(navigator.clipboard)navigator.clipboard.writeText(b.dataset.copia).then(ok,()=>{});
-  }));
-
-  /* testata scura dopo l'apertura */
-  const testata=document.getElementById('testata');
-  function testa(){testata.classList.toggle('solid',scrollY>innerHeight*0.9||location.hash==='#marchio');}
-  addEventListener('scroll',testa,{passive:true});
-
-  /* viste */
-  const sito=document.getElementById('sito-vista'), marchio={hidden:true};
-  function vista(){const m=false;sito.hidden=m;marchio.hidden=!m;
-    if(m)scrollTo(0,0);testa();if(mosso)requestAnimationFrame(()=>ST.refresh());}
-  addEventListener('hashchange',vista);vista();
-
-  if(!mosso){document.querySelectorAll('.parole .w,.promessa .w').forEach(w=>w.style.opacity=1);return;}
-
-  /* ---------- movimento ---------- */
-  G.registerPlugin(ST);
-  let lenis=null;
-  if(window.Lenis){
-    lenis=new Lenis({lerp:.14,smoothWheel:true});
-    lenis.on('scroll',ST.update);
-    G.ticker.add(t=>lenis.raf(t*1000));G.ticker.lagSmoothing(0);
-    document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
-      const id=a.getAttribute('href');if(id==='#marchio')return;
-      if(location.hash==='#marchio'){return;}
-      const el=document.querySelector(id);if(!el)return;e.preventDefault();lenis.scrollTo(el,{offset:0,duration:1.4});}));
-  }
-
-  /* 1. si vola dentro la comanda rossa: il punto di zoom è il centro della comanda */
-  const scala=document.querySelector('.hero .scala'), tk=scala.querySelector('.tk');
-  if(tk){const a=scala.getBoundingClientRect(),b=tk.getBoundingClientRect();
-    scala.style.transformOrigin=((b.left+b.width/2-a.left)/a.width*100)+'% '+((b.top+b.height*0.62-a.top)/a.height*100)+'%';
-    scala.dataset.ox=b.left+b.width/2; scala.dataset.oy=b.top+b.height*0.62;}
-  /* le due s: la seconda arriva di corsa e passa davanti alla prima; il punto esclamativo la segue */
-  const SSD=170, pezzi=s=>document.querySelectorAll(s+' .ss-davanti,'+s+' .ss-taglio,'+s+' .esclam');
-  G.from(pezzi('.hero'),{x:SSD,duration:.9,ease:'power3.out',delay:.2});
-  const lt=document.querySelector('.top .logo');
-  if(lt) lt.addEventListener('pointerenter',()=>G.fromTo(pezzi('.top .logo'),{x:SSD},{x:0,duration:.8,ease:'power3.out',overwrite:true}));
-  G.timeline({scrollTrigger:{trigger:'.hero',start:'top top',end:'+=70%',scrub:.3,pin:true,anticipatePin:1}})
-    .to('.hero .riga-su,.hero .riga-giu',{opacity:0,y:-30,duration:.15},0)
-    .to('.hero .scala',{scale:9,x:()=>innerWidth/2-(+scala.dataset.ox||innerWidth/2),y:()=>innerHeight/2-(+scala.dataset.oy||innerHeight/2),ease:'power3.in',duration:1},0)
-    .to('.hero .wm',{opacity:0,duration:.35,ease:'power1.in'},.65);
-
-  /* 2. parole che si accendono */
-  document.querySelectorAll('.parole').forEach(h=>{
-    G.to(h.querySelectorAll('.w'),{opacity:1,stagger:.08,ease:'none',scrollTrigger:{trigger:h,start:'top 80%',end:'bottom 40%',scrub:true}});
-  });
-
-
-  /* 3. una sera: scena fissata */
-  ST.create({trigger:'.sera',start:'top top',end:'+=260%',pin:true,scrub:true,anticipatePin:1,onUpdate:s=>sera(s.progress)});
-
-  /* 4. prima/dopo: la linea si sposta da sola quando arriva */
-  const o={v:8};
-  G.to(o,{v:50,duration:1.6,ease:'power3.inOut',onUpdate:()=>{pos(o.v);rng.value=o.v;},scrollTrigger:{trigger:'#confronto',start:'top 70%',once:true}});
-  G.from('.telefono',{y:120,rotate:-4,ease:'none',scrollTrigger:{trigger:'.pd',start:'top bottom',end:'center center',scrub:true}});
-
-  /* l'app: le prenotazioni arrivano una alla volta */
-  G.from('.pren li',{x:60,opacity:0,stagger:.15,duration:.6,ease:'power2.out',scrollTrigger:{trigger:'.app .telefono',start:'top 70%'}});
-  G.from('.app .telefono',{y:100,rotate:3,ease:'none',scrollTrigger:{trigger:'.app',start:'top bottom',end:'center center',scrub:true}});
-
-  G.from('.fut-grid article',{y:50,opacity:0,stagger:.12,duration:.7,ease:'power2.out',scrollTrigger:{trigger:'.fut-grid',start:'top 80%'}});
-
-  /* 6. le comande escono dalla stampante */
-  G.from('.voce',{yPercent:-104,duration:1.1,ease:'power2.out',stagger:.18,scrollTrigger:{trigger:'.stampante',start:'top 75%'}});
-
-  /* 7. foto chef in parallasse, regole che entrano */
-  G.fromTo('.foto-chef',{y:40},{y:-40,ease:'none',scrollTrigger:{trigger:'.chef',start:'top bottom',end:'bottom top',scrub:true}});
-  G.from('.reg-lista li',{x:-40,opacity:0,stagger:.12,duration:.7,ease:'power2.out',scrollTrigger:{trigger:'.reg-lista',start:'top 80%'}});
-
-  /* 9. chiusura: il titolo sale grande */
-  G.from('.fine h2',{yPercent:60,scale:.92,opacity:0,ease:'none',scrollTrigger:{trigger:'.fine',start:'top bottom',end:'top 30%',scrub:true}});
-
-  /* cursore */
-  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
-    const c=document.querySelector('.cursore');const qx=G.quickTo(c,'x',{duration:.25,ease:'power3'}),qy=G.quickTo(c,'y',{duration:.25,ease:'power3'});
-    addEventListener('pointermove',e=>{c.classList.add('vivo');qx(e.clientX);qy(e.clientY);});
-    document.querySelectorAll('a,button,input').forEach(el=>{el.addEventListener('pointerenter',()=>c.classList.add('grande'));el.addEventListener('pointerleave',()=>c.classList.remove('grande'));});
-  }
-  addEventListener('load',()=>ST.refresh());
-})();
-</script>
+<footer class="piede"><div class="corpo">
+<div><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" role="img" aria-label="al pass!" class="logo-ss" viewBox="-20 -250 2780 987"><defs><mask id="ssp" maskUnits="userSpaceOnUse" x="-100" y="-400" width="3180" height="1400"><rect x="-100" y="-400" width="3180" height="1400" fill="#fff"/><g class="ss-taglio"><path d="M2118.927734375 -13.7142333984375Q2058.070556640625 -13.7142333984375 2020.7101440429688 2.500091552734375Q1983.3497314453125 18.71441650390625 1965.8517456054688 45.78594970703125Q1948.353759765625 72.85748291015625 1947.9151000976562 105.71478271484375Q1947.4764404296875 138.57208251953125 1961.349609375 171.143798828125L2099.828857421875 182.28668212890625Q2094.5634765625 162.57208251953125 2094.9783935546875 142.64324951171875Q2095.393310546875 122.71441650390625 2105.7210693359375 109.0Q2116.048828125 95.28558349609375 2139.6201171875 95.28558349609375Q2163.04833984375 95.28558349609375 2175.9678955078125 107.85693359375Q2188.887451171875 120.42828369140625 2191.8291015625 138.99981689453125Q2195.200439453125 160.2857666015625 2185.3880615234375 175.00018310546875Q2175.57568359375 189.714599609375 2156.675048828125 200.71469116210938Q2137.7744140625 211.71478271484375 2113.561767578125 223.00054931640625Q2090.161376953125 234.00054931640625 2066.27001953125 248.21478271484375Q2042.378662109375 262.42901611328125 2022.8470458984375 282.0718078613281Q2003.3154296875 301.714599609375 1994.0996704101562 329.2145080566406Q1984.8839111328125 356.71441650390625 1990.8118896484375 394.14288330078125Q1997.667724609375 437.42864990234375 2022.95458984375 470.3572082519531Q2048.241455078125 503.2857666015625 2092.4989013671875 522.5Q2136.75634765625 541.7142333984375 2199.0419921875 541.7142333984375Q2266.184326171875 541.7142333984375 2305.485595703125 519.7143249511719Q2344.786865234375 497.71441650390625 2358.246337890625 460.9285583496094Q2371.705810546875 424.1427001953125 2360.149658203125 379.1419677734375L2227.284423828125 362.856201171875Q2230.991455078125 378.142333984375 2229.04052734375 393.785400390625Q2227.089599609375 409.428466796875 2216.7342529296875 420.7142333984375Q2206.37890625 432.0 2183.379150390625 432.0Q2160.6650390625 432.0 2149.6519775390625 420.64288330078125Q2138.638916015625 409.2857666015625 2136.37646484375 395.0Q2134.2041015625 381.28558349609375 2141.5595703125 369.99981689453125Q2148.9150390625 358.71405029296875 2165.9775390625 348.2854919433594Q2183.0400390625 337.85693359375 2208.88330078125 325.1427001953125Q2239.266845703125 310.428466796875 2266.0897216796875 294.428466796875Q2292.91259765625 278.428466796875 2312.064453125 258.6427001953125Q2331.21630859375 238.85693359375 2339.473876953125 212.0711669921875Q2347.7314453125 185.285400390625 2341.8486328125 148.14251708984375Q2335.218994140625 106.285400390625 2310.001708984375 69.28549194335938Q2284.784423828125 32.28558349609375 2238.213134765625 9.285675048828125Q2191.641845703125 -13.7142333984375 2118.927734375 -13.7142333984375Z" fill="#000" stroke="#000" stroke-width="34" stroke-linejoin="round"/></g></mask></defs><g transform="scale(1,-1) translate(0,-447)"><g fill="currentColor"><path d="M147.1419677734375 -12.85711669921875Q112.57061767578125 -12.85711669921875 83.35647583007812 3.0Q54.142333984375 18.85711669921875 36.285308837890625 49.428466796875Q18.42828369140625 79.99981689453125 18.42828369140625 124.14251708984375Q18.42828369140625 163.99981689453125 32.71405029296875 191.428466796875Q46.99981689453125 218.85711669921875 70.71414184570312 237.07144165039062Q94.428466796875 255.2857666015625 122.35702514648438 267.2143249511719Q150.28558349609375 279.14288330078125 177.42828369140625 288.85711669921875Q204.14251708984375 298.7142333984375 223.21377563476562 308.2856750488281Q242.2850341796875 317.85711669921875 252.85629272460938 332.2142333984375Q263.42755126953125 346.57135009765625 263.42755126953125 369.99981689453125Q263.42755126953125 392.0 253.71331787109375 408.57135009765625Q243.99908447265625 425.1427001953125 219.57080078125 425.1427001953125Q201.28521728515625 425.1427001953125 191.14242553710938 414.35693359375Q180.9996337890625 403.5711669921875 177.71395874023438 383.6424255371094Q174.42828369140625 363.71368408203125 176.71405029296875 335.856201171875L35.28521728515625 344.14215087890625Q31.4281005859375 386.85675048828125 40.285308837890625 423.1426086425781Q49.14251708984375 459.428466796875 72.64251708984375 486.1427917480469Q96.14251708984375 512.8571166992188 134.7138671875 527.2856750488281Q173.28521728515625 541.7142333984375 228.14215087890625 541.7142333984375Q297.28466796875 541.7142333984375 338.0703430175781 517.3571166992188Q378.85601806640625 493.0 396.7132263183594 444.9285583496094Q414.5704345703125 396.85711669921875 414.5704345703125 325.85693359375V179.14324951171875Q414.5704345703125 152.28594970703125 416.7132263183594 119.85739135742188Q418.85601806640625 87.4288330078125 422.28448486328125 55.857391357421875Q425.71295166015625 24.28594970703125 429.99853515625 0.0H297.7127685546875Q289.1416015625 33.14288330078125 285.2845764160156 59.78594970703125Q281.42755126953125 86.42901611328125 277.99908447265625 117.857666015625H258.8565673828125Q253.142333984375 74.14324951171875 238.8565673828125 45.000274658203125Q224.57080078125 15.8572998046875 201.999267578125 1.500091552734375Q179.427734375 -12.85711669921875 147.1419677734375 -12.85711669921875ZM209.42791748046875 112.0Q221.999267578125 112.0 230.78494262695312 116.2857666015625Q239.57061767578125 120.571533203125 245.85629272460938 128.14306640625Q252.1419677734375 135.714599609375 255.92764282226562 144.85757446289062Q259.71331787109375 154.00054931640625 262.28466796875 162.7149658203125V279.999267578125L295.2843017578125 272.0Q282.99871826171875 260.85711669921875 267.85601806640625 252.78567504882812Q252.71331787109375 244.7142333984375 237.49917602539062 237.78567504882812Q222.2850341796875 230.85711669921875 208.07089233398438 223.85711669921875Q193.85675048828125 216.85711669921875 182.99972534179688 208.42855834960938Q172.1427001953125 200.0 165.49990844726562 188.85711669921875Q158.85711669921875 177.7142333984375 158.85711669921875 162.428466796875Q158.85711669921875 138.85693359375 173.92837524414062 125.428466796875Q188.9996337890625 112.0 209.42791748046875 112.0Z M490.85638427734375 0.0V697.142333984375H643.7135009765625V0.0Z M820.8563842773438 -147.142333984375V253.85748291015625V528.0H934.5713500976562L937.9998168945312 380.71368408203125H959.57080078125Q965.57080078125 422.14306640625 978.1422424316406 458.57171630859375Q990.7136840820312 495.0003662109375 1014.3564758300781 518.2858581542969Q1037.999267578125 541.5713500976562 1075.427490234375 541.5713500976562Q1118.5703125 541.5713500976562 1155.7130126953125 508.571533203125Q1192.855712890625 475.57171630859375 1215.2841796875 412.2146911621094Q1237.712646484375 348.857666015625 1237.712646484375 258.28594970703125Q1237.712646484375 168.2857666015625 1215.8555908203125 107.64288330078125Q1193.99853515625 47.0 1158.42724609375 16.714324951171875Q1122.85595703125 -13.57135009765625 1081.71337890625 -13.57135009765625Q1051.71337890625 -13.57135009765625 1028.070556640625 3.3572998046875Q1004.427734375 20.28594970703125 987.4278259277344 52.64324951171875Q970.4279174804688 85.00054931640625 957.9994506835938 131.2864990234375H935.1427001953125Q943.7140502929688 102.2864990234375 952.9281921386719 66.71524047851562Q962.142333984375 31.14398193359375 968.4993591308594 -1.6416015625Q974.8563842773438 -34.42718505859375 974.8563842773438 -54.99871826171875V-147.142333984375ZM1026.71337890625 109.14324951171875Q1040.28466796875 109.14324951171875 1052.35595703125 124.64324951171875Q1064.42724609375 140.14324951171875 1072.141357421875 174.07180786132812Q1079.85546875 208.0003662109375 1079.85546875 261.0003662109375Q1079.85546875 314.42901611328125 1072.0698852539062 347.8575744628906Q1064.2843017578125 381.2861328125 1051.8558959960938 397.0718078613281Q1039.427490234375 412.85748291015625 1025.1419677734375 412.85748291015625Q1008.2850341796875 412.85748291015625 998.4993591308594 395.92901611328125Q988.7136840820312 379.00054931640625 983.57080078125 355.07208251953125Q978.4279174804688 331.14361572265625 976.6421508789062 307.3579406738281Q974.8563842773438 283.572265625 974.8563842773438 268.85784912109375V254.5718994140625Q974.8563842773438 247.428466796875 976.0707092285156 230.92828369140625Q977.2850341796875 214.4281005859375 979.9993591308594 193.35675048828125Q982.7136840820312 172.285400390625 988.2136840820312 153.28558349609375Q993.7136840820312 134.2857666015625 1003.2850341796875 121.71450805664062Q1012.8563842773438 109.14324951171875 1026.71337890625 109.14324951171875Z M1401.1419677734375 -12.85711669921875Q1366.570556640625 -12.85711669921875 1337.3564453125 3.0Q1308.142333984375 18.85711669921875 1290.2852783203125 49.428466796875Q1272.42822265625 79.99981689453125 1272.42822265625 124.14251708984375Q1272.42822265625 163.99981689453125 1286.7139892578125 191.428466796875Q1300.999755859375 218.85711669921875 1324.714111328125 237.07144165039062Q1348.428466796875 255.2857666015625 1376.3570556640625 267.2143249511719Q1404.28564453125 279.14288330078125 1431.42822265625 288.85711669921875Q1458.142578125 298.7142333984375 1477.2138061523438 308.2856750488281Q1496.2850341796875 317.85711669921875 1506.8562622070312 332.2142333984375Q1517.427490234375 346.57135009765625 1517.427490234375 369.99981689453125Q1517.427490234375 392.0 1507.7132568359375 408.57135009765625Q1497.9990234375 425.1427001953125 1473.57080078125 425.1427001953125Q1455.28515625 425.1427001953125 1445.1423950195312 414.35693359375Q1434.9996337890625 403.5711669921875 1431.7139282226562 383.6424255371094Q1428.42822265625 363.71368408203125 1430.714111328125 335.856201171875L1289.28515625 344.14215087890625Q1285.4281005859375 386.85675048828125 1294.2853393554688 423.1426086425781Q1303.142578125 459.428466796875 1326.642578125 486.1427917480469Q1350.142578125 512.8571166992188 1388.7138671875 527.2856750488281Q1427.28515625 541.7142333984375 1482.14208984375 541.7142333984375Q1551.28466796875 541.7142333984375 1592.0703125 517.3571166992188Q1632.85595703125 493.0 1650.7131958007812 444.9285583496094Q1668.5704345703125 396.85711669921875 1668.5704345703125 325.85693359375V179.14324951171875Q1668.5704345703125 152.28594970703125 1670.7131958007812 119.85739135742188Q1672.85595703125 87.4288330078125 1676.284423828125 55.857391357421875Q1679.712890625 24.28594970703125 1683.99853515625 0.0H1551.7127685546875Q1543.1416015625 33.14288330078125 1539.2845458984375 59.78594970703125Q1535.427490234375 86.42901611328125 1531.9990234375 117.857666015625H1512.8565673828125Q1507.142333984375 74.14324951171875 1492.8565673828125 45.000274658203125Q1478.57080078125 15.8572998046875 1455.999267578125 1.500091552734375Q1433.427734375 -12.85711669921875 1401.1419677734375 -12.85711669921875ZM1463.427978515625 112.0Q1475.999267578125 112.0 1484.784912109375 116.2857666015625Q1493.570556640625 120.571533203125 1499.8562622070312 128.14306640625Q1506.1419677734375 135.714599609375 1509.9276733398438 144.85757446289062Q1513.71337890625 154.00054931640625 1516.28466796875 162.7149658203125V279.999267578125L1549.2843017578125 272.0Q1536.998779296875 260.85711669921875 1521.8560791015625 252.78567504882812Q1506.71337890625 244.7142333984375 1491.4992065429688 237.78567504882812Q1476.2850341796875 230.85711669921875 1462.0708618164062 223.85711669921875Q1447.856689453125 216.85711669921875 1436.9996948242188 208.42855834960938Q1426.1427001953125 200.0 1419.4999389648438 188.85711669921875Q1412.857177734375 177.7142333984375 1412.857177734375 162.428466796875Q1412.857177734375 138.85693359375 1427.9284057617188 125.428466796875Q1442.9996337890625 112.0 1463.427978515625 112.0Z"/><path d="M1915.99951171875 -13.7142333984375Q1855.142333984375 -13.7142333984375 1815.2137451171875 2.500091552734375Q1775.28515625 18.71441650390625 1753.49951171875 45.78594970703125Q1731.7138671875 72.85748291015625 1726.071044921875 105.71478271484375Q1720.42822265625 138.57208251953125 1729.1427001953125 171.143798828125L1865.85693359375 182.28668212890625Q1863.714111328125 162.57208251953125 1867.285400390625 142.64324951171875Q1870.856689453125 122.71441650390625 1883.3566284179688 109.0Q1895.8565673828125 95.28558349609375 1919.427978515625 95.28558349609375Q1942.856201171875 95.28558349609375 1953.78466796875 107.85693359375Q1964.713134765625 120.42828369140625 1964.713134765625 138.99981689453125Q1964.713134765625 160.2857666015625 1952.5702514648438 175.00018310546875Q1940.4273681640625 189.714599609375 1919.7844848632812 200.71469116210938Q1899.1416015625 211.71478271484375 1873.1416015625 223.00054931640625Q1847.9989013671875 234.00054931640625 1821.856201171875 248.21478271484375Q1795.7135009765625 262.42901611328125 1773.07080078125 282.0718078613281Q1750.4281005859375 301.714599609375 1736.8567504882812 329.2145080566406Q1723.285400390625 356.71441650390625 1723.285400390625 394.14288330078125Q1723.285400390625 437.42864990234375 1743.3568115234375 470.3572082519531Q1763.42822265625 503.2857666015625 1804.6424560546875 522.5Q1845.856689453125 541.7142333984375 1908.142333984375 541.7142333984375Q1975.284912109375 541.7142333984375 2018.070556640625 519.7143249511719Q2060.856201171875 497.71441650390625 2080.1419677734375 460.9285583496094Q2099.427734375 424.1427001953125 2094.9990234375 379.1419677734375L1964.71337890625 362.856201171875Q1965.9990234375 378.142333984375 1961.5704956054688 393.785400390625Q1957.1419677734375 409.428466796875 1944.9992065429688 420.7142333984375Q1932.8564453125 432.0 1909.8565673828125 432.0Q1887.142578125 432.0 1877.9283447265625 420.64288330078125Q1868.714111328125 409.2857666015625 1868.714111328125 395.0Q1868.714111328125 381.28558349609375 1877.85693359375 369.99981689453125Q1886.999755859375 358.71405029296875 1905.7139892578125 348.2854919433594Q1924.42822265625 337.85693359375 1952.28515625 325.1427001953125Q1984.999267578125 310.428466796875 2014.3563232421875 294.428466796875Q2043.71337890625 278.428466796875 2065.9990234375 258.6427001953125Q2088.28466796875 238.85693359375 2100.78466796875 212.0711669921875Q2113.28466796875 185.285400390625 2113.28466796875 148.14251708984375Q2113.28466796875 106.285400390625 2093.927490234375 69.28549194335938Q2074.5703125 32.28558349609375 2031.6419067382812 9.285675048828125Q1988.7135009765625 -13.7142333984375 1915.99951171875 -13.7142333984375Z" mask="url(#ssp)"/><g class="ss-davanti"><path d="M2118.927734375 -13.7142333984375Q2058.070556640625 -13.7142333984375 2020.7101440429688 2.500091552734375Q1983.3497314453125 18.71441650390625 1965.8517456054688 45.78594970703125Q1948.353759765625 72.85748291015625 1947.9151000976562 105.71478271484375Q1947.4764404296875 138.57208251953125 1961.349609375 171.143798828125L2099.828857421875 182.28668212890625Q2094.5634765625 162.57208251953125 2094.9783935546875 142.64324951171875Q2095.393310546875 122.71441650390625 2105.7210693359375 109.0Q2116.048828125 95.28558349609375 2139.6201171875 95.28558349609375Q2163.04833984375 95.28558349609375 2175.9678955078125 107.85693359375Q2188.887451171875 120.42828369140625 2191.8291015625 138.99981689453125Q2195.200439453125 160.2857666015625 2185.3880615234375 175.00018310546875Q2175.57568359375 189.714599609375 2156.675048828125 200.71469116210938Q2137.7744140625 211.71478271484375 2113.561767578125 223.00054931640625Q2090.161376953125 234.00054931640625 2066.27001953125 248.21478271484375Q2042.378662109375 262.42901611328125 2022.8470458984375 282.0718078613281Q2003.3154296875 301.714599609375 1994.0996704101562 329.2145080566406Q1984.8839111328125 356.71441650390625 1990.8118896484375 394.14288330078125Q1997.667724609375 437.42864990234375 2022.95458984375 470.3572082519531Q2048.241455078125 503.2857666015625 2092.4989013671875 522.5Q2136.75634765625 541.7142333984375 2199.0419921875 541.7142333984375Q2266.184326171875 541.7142333984375 2305.485595703125 519.7143249511719Q2344.786865234375 497.71441650390625 2358.246337890625 460.9285583496094Q2371.705810546875 424.1427001953125 2360.149658203125 379.1419677734375L2227.284423828125 362.856201171875Q2230.991455078125 378.142333984375 2229.04052734375 393.785400390625Q2227.089599609375 409.428466796875 2216.7342529296875 420.7142333984375Q2206.37890625 432.0 2183.379150390625 432.0Q2160.6650390625 432.0 2149.6519775390625 420.64288330078125Q2138.638916015625 409.2857666015625 2136.37646484375 395.0Q2134.2041015625 381.28558349609375 2141.5595703125 369.99981689453125Q2148.9150390625 358.71405029296875 2165.9775390625 348.2854919433594Q2183.0400390625 337.85693359375 2208.88330078125 325.1427001953125Q2239.266845703125 310.428466796875 2266.0897216796875 294.428466796875Q2292.91259765625 278.428466796875 2312.064453125 258.6427001953125Q2331.21630859375 238.85693359375 2339.473876953125 212.0711669921875Q2347.7314453125 185.285400390625 2341.8486328125 148.14251708984375Q2335.218994140625 106.285400390625 2310.001708984375 69.28549194335938Q2284.784423828125 32.28558349609375 2238.213134765625 9.285675048828125Q2191.641845703125 -13.7142333984375 2118.927734375 -13.7142333984375Z"/></g></g><g class="esclam"><g transform="translate(-170,0)"><path class="tk" style="fill:var(--ticket,#E4252B)" fill-rule="evenodd" d="M2613,697 L2819,697 L2819,260 L2793,218 L2768,260 L2742,218 L2716,260 L2690,218 L2664,260 L2639,218 L2613,260 Z M2692,633 a24,24 0 1,0 48,0 a24,24 0 1,0 -48,0 Z"/><path fill="currentColor" d="M2567,0 L2865,0 L2865,33 L2567,33 Z M2609,33 A107,107 0 0,0 2823,33 Z M2696,138 L2736,138 L2736,171 L2696,171 Z"/></g></g></g></svg></div><p>Marketing e consulenza per ristoranti, trattorie, pizzerie e bar, in tutta Italia. Guidati da uno chef.</p></div>
+<ul><li><a href="app.html">L'app «Il locale»</a></li><li><a href="calcolo-food-cost.html">Calcolo food cost</a></li><li><a href="voto-del-locale.html">Voto del locale</a></li><li><a href="scheda-google-ristorante.html">Scheda Google del ristorante</a></li><li><a href="rispondere-recensioni-ristorante.html">Rispondere alle recensioni</a></li></ul>
+<ul><li><a href="tel:+393500663789">+39 350 066 3789</a></li><li><a href="mailto:info@alpass.it">info@alpass.it</a></li><li><a href="tech.html">ALPASS Tech</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="cookie.html">Cookie</a></li></ul>
+</div></footer>
+<div class="barra"><a class="btn" href="#contatto">Controllo gratuito</a><a class="btn scuro" href="https://wa.me/393500663789?text=Ciao%20Ilias%2C%20vorrei%20il%20controllo%20gratuito.%20Il%20mio%20locale%20%C3%A8%3A%20">WhatsApp</a></div>
+<script src="js/sito.js"></script><script src="js/storia.js"></script>
 
 </body>
 </html>

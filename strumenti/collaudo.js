@@ -21,6 +21,7 @@ const path = require('path');
 const BASE = process.env.BASE || 'http://localhost:8099';
 const RADICE = process.cwd();
 const LARGHEZZE = [[390, 844], [1280, 900]];
+const SOLO = Number(process.env.LARGO) || 0; // LARGO=390 prova una sola larghezza: così se ne lanciano due insieme
 
 /* Parole che non devono MAI comparire in una pagina pubblica.
    Fonte: claude/commerciale/listino-maestro.md §1 e le regole di novembre.
@@ -51,6 +52,7 @@ function pagineDaControllare() {
 
   for (const pagina of pagine) {
     for (const [w, h] of LARGHEZZE) {
+      if (SOLO && w !== SOLO) continue;
       const nome = `${pagina} @${w}`;
       const esterne = [], falliteRete = [], erroriJs = [];
       const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
@@ -76,7 +78,7 @@ function pagineDaControllare() {
           let prima = '';
           for (let i = 0; i < 20; i++) {
             await attesa();
-            const ora = getComputedStyle(el).backgroundColor + '|' + getComputedStyle(el).color;
+            const ora = getComputedStyle(el).backgroundColor + '|' + getComputedStyle(el).color + '|' + getComputedStyle(el).transform;
             if (ora === prima) return;
             prima = ora;
           }
@@ -147,10 +149,13 @@ function pagineDaControllare() {
         if (top) {
           const inchiostro = rgb(getComputedStyle(top.querySelector('a, span, svg') || top).color) || [255, 255, 255];
           const max = document.body.scrollHeight - innerHeight;
-          for (let y = 0; y <= max; y += 40) {
+          // dentro la storia la testata ha un fondo fisso: bastano pochi punti
+          const storia = document.querySelector('.storia.vivo') ? document.getElementById('storia').offsetHeight - innerHeight : 0;
+          for (let y = 0; y <= max; y += y < storia ? 480 : 40) {
             window.scrollTo(0, y);
             await ferma(top);
             const r = top.getBoundingClientRect();
+            if (r.bottom <= 0) continue; // testata uscita dallo schermo: non c'è niente da leggere
             const punti = [r.left + r.width * 0.12, r.left + r.width * 0.5, r.left + r.width * 0.88];
             for (const x of punti) {
               const c = contrasto(inchiostro, fondoDietro(x, r.top + r.height / 2, top));
