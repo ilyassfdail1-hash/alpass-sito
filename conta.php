@@ -8,7 +8,7 @@ header('Cache-Control: no-store');
 
 const EVENTI = ['visita', 'storia-meta', 'storia-fine', 'visto-metodo', 'visto-cucina', 'visto-conto', 'visto-prezzi', 'visto-chef', 'visto-guide', 'visto-domande', 'visto-contatto',
   'piatto', 'voto-iniziato', 'voto-finito', 'modulo-iniziato', 'modulo-inviato', 'telefono', 'whatsapp', 'email',
-  'pagina-app', 'pagina-voto', 'guida-food-cost', 'guida-scheda', 'guida-recensioni', 'calcolo'];
+  'pagina-app', 'pagina-voto', 'guida-food-cost', 'guida-scheda', 'guida-recensioni', 'guida-chatgpt', 'calcolo'];
 const FONTI = ['diretto', 'instagram', 'facebook', 'google', 'whatsapp', 'volantino', 'biglietto', 'partner', 'email', 'altro', 'interno'];
 const TETTO = 20000; // per evento e per giorno: oltre, qualcuno sta giocando con il contatore
 
