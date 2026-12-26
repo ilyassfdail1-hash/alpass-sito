@@ -77,7 +77,7 @@ foreach ($fonti as $da => $x) echo '<tr><td>' . ($nomi[$da] ?? 'Altro') . '</td>
 <h2>Fin dove leggono</h2>
 <ul><?php foreach (['storia-meta' => 'Metà della storia', 'storia-fine' => 'Fine della storia', 'visto-metodo' => 'Che cosa facciamo', 'visto-cucina' => 'L’app, sulla pagina principale', 'visto-conto' => 'Il conto con un tuo piatto', 'piatto' => 'Ha provato il conto', 'visto-prezzi' => 'I prezzi', 'visto-chef' => 'Lo chef', 'visto-guide' => 'Le guide', 'visto-domande' => 'Le domande', 'visto-contatto' => 'Il modulo'] as $e => $n) riga($n, $v($e), $visite, $su100($v($e))); ?></ul>
 <h2>Le altre pagine</h2>
-<ul><?php $g = ['pagina-app' => 'Pagina dell’app', 'pagina-voto' => 'Voto del locale', 'guida-food-cost' => 'Calcolo del food cost', 'guida-scheda' => 'Scheda Google', 'guida-recensioni' => 'Rispondere alle recensioni']; $alto = max(1, ...array_map($v, array_keys($g)));
+<ul><?php $g = ['pagina-app' => 'Pagina dell’app', 'pagina-voto' => 'Voto del locale', 'guida-food-cost' => 'Calcolo del food cost', 'guida-scheda' => 'Scheda Google', 'guida-recensioni' => 'Rispondere alle recensioni', 'guida-chatgpt' => 'Il ristorante su ChatGPT']; $alto = max(1, ...array_map($v, array_keys($g)));
 foreach ($g as $e => $n) riga($n, $v($e), $alto, $e === 'guida-food-cost' ? $num($v('calcolo')) . ($v('calcolo') === 1 ? ' ha' : ' hanno') . ' provato il calcolo' : ($v($e) === 1 ? 'apertura' : 'aperture')); ?></ul>
 <h2>Altri contatti</h2>
 <ul><?php riga('Ha toccato il numero di telefono', $v('telefono'), $visite, $su100($v('telefono'))); riga('Ha toccato WhatsApp', $v('whatsapp'), $visite, $su100($v('whatsapp'))); riga('Ha toccato l’e-mail', $v('email'), $visite, $su100($v('email'))); ?></ul>

@@ -16,7 +16,7 @@
   const attivo=/(^|\.)alpass\.it$/.test(location.hostname)&&!navigator.globalPrivacyControl&&navigator.doNotTrack!=='1'&&navigator.sendBeacon, fatti=window.contati=new Set();
   const conta=window.conta=e=>{if(fatti.has(e))return;fatti.add(e);if(!attivo)return;const d=new FormData();d.append('e',e);d.append('da',da);navigator.sendBeacon('conta.php',d);};
   const pagina=(location.pathname.split('/').pop()||'index').replace('.html','');
-  conta({index:'visita',app:'pagina-app','voto-del-locale':'pagina-voto','calcolo-food-cost':'guida-food-cost','scheda-google-ristorante':'guida-scheda','rispondere-recensioni-ristorante':'guida-recensioni'}[pagina]||'visita');
+  conta({index:'visita',app:'pagina-app','voto-del-locale':'pagina-voto','calcolo-food-cost':'guida-food-cost','scheda-google-ristorante':'guida-scheda','rispondere-recensioni-ristorante':'guida-recensioni','ristorante-su-chatgpt':'guida-chatgpt'}[pagina]||'visita');
   /* la provenienza passa alla pagina dopo dentro il link, senza salvare niente */
   if(FONTI.includes(da))$$('a[href*=".html"]').forEach(a=>{const v=a.getAttribute('href');if(/^https?:/.test(v))return;const [p,f]=v.split('#');a.setAttribute('href',p+'?da='+da+(f?'#'+f:''));});
   document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a)return;const v=a.getAttribute('href');if(v.startsWith('tel:'))conta('telefono');else if(v.includes('wa.me'))conta('whatsapp');else if(v.startsWith('mailto:'))conta('email');});

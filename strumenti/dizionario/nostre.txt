@@ -62,3 +62,10 @@ ranking
 PMI
 Executive
 Store
+ChatGPT
+OpenAI
+Microsoft
+Bing
+Places
+OAI
+SearchBot
