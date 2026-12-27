@@ -14,11 +14,23 @@ $registro = __DIR__ . '/numeri-dati/errori.php';
 // la cartella serve già alla prima parola sbagliata: senza, gli errori non si contano e i tentativi non finiscono mai
 if (!is_dir(dirname($registro))) @mkdir(dirname($registro), 0755);
 if (is_dir(dirname($registro)) && !is_file(dirname($registro) . '/.htaccess')) @file_put_contents(dirname($registro) . '/.htaccess', "Require all denied\n");
-$errori = is_file($registro) ? array_filter(array_map('intval', array_slice(file($registro), 1)), fn($t) => $t > time() - 900) : [];
-$bloccato = count($errori) >= 10;
-if (!$bloccato && is_string($parola) && $parola !== '' && is_string($impronta) && $impronta !== '') {
-  if (password_verify($parola, $impronta)) { session_regenerate_id(true); $_SESSION['aperto'] = $impronta; }
-  elseif (is_dir(dirname($registro))) { $errori[] = time(); file_put_contents($registro, "<?php exit; ?>\n" . implode("\n", $errori) . "\n", LOCK_EX); }
+// il registro resta chiuso a chiave dalla lettura alla scrittura: così anche tanti tentativi insieme contano uno per uno
+$bloccato = false;
+if (is_string($parola) && $parola !== '' && is_string($impronta) && $impronta !== '') {
+  $f = @fopen($registro, 'c+');
+  if (!$f || !flock($f, LOCK_EX)) $bloccato = true;
+  else {
+    $righe = explode("\n", (string) stream_get_contents($f));
+    $errori = array_filter(array_map('intval', array_slice($righe, 1)), fn($t) => $t > time() - 900);
+    $bloccato = count($errori) >= 10;
+    if (!$bloccato && password_verify($parola, $impronta)) { session_regenerate_id(true); $_SESSION['aperto'] = $impronta; }
+    elseif (!$bloccato) {
+      $errori[] = time();
+      rewind($f); ftruncate($f, 0); fwrite($f, "<?php exit; ?>\n" . implode("\n", $errori) . "\n"); fflush($f);
+    }
+    flock($f, LOCK_UN);
+  }
+  if ($f) fclose($f);
 }
 $aperto = $impronta !== '' && ($_SESSION['aperto'] ?? null) === $impronta;
 $giorni = (int) ($_POST['giorni'] ?? 30); if (!in_array($giorni, [7, 30, 90], true)) $giorni = 30;
