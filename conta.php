@@ -4,7 +4,7 @@
    Si legge da numeri.php. Spiegazione in strumenti/MISURA.md. */
 declare(strict_types=1);
 http_response_code(204);
-header('Cache-Control: no-store');
+header('Cache-Control: no-store'); header_remove('X-Powered-By');
 
 const EVENTI = ['visita', 'storia-meta', 'storia-fine', 'visto-metodo', 'visto-cucina', 'visto-conto', 'visto-prezzi', 'visto-chef', 'visto-guide', 'visto-domande', 'visto-contatto',
   'piatto', 'voto-iniziato', 'voto-finito', 'modulo-iniziato', 'modulo-inviato', 'telefono', 'whatsapp', 'email',

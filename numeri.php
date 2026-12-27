@@ -3,6 +3,7 @@
    Il file numeri-chiave.php contiene solo la sua impronta: <?php return 'impronta di password_hash'; */
 declare(strict_types=1);
 header('X-Robots-Tag: noindex, nofollow'); header('Cache-Control: no-store'); header('Referrer-Policy: no-referrer');
+header("Content-Security-Policy: default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"); header('X-Content-Type-Options: nosniff'); header_remove('X-Powered-By');
 $impronta = is_file(__DIR__ . '/numeri-chiave.php') ? include __DIR__ . '/numeri-chiave.php' : '';
 $parola = $_POST['parola'] ?? '';
 session_set_cookie_params(['path' => '/numeri.php', 'httponly' => true, 'samesite' => 'Strict', 'secure' => PHP_SAPI !== 'cli-server']);
@@ -10,6 +11,9 @@ session_name('numeri'); session_start();
 
 // dopo dieci parole sbagliate la porta resta chiusa per un quarto d'ora
 $registro = __DIR__ . '/numeri-dati/errori.php';
+// la cartella serve già alla prima parola sbagliata: senza, gli errori non si contano e i tentativi non finiscono mai
+if (!is_dir(dirname($registro))) @mkdir(dirname($registro), 0755);
+if (is_dir(dirname($registro)) && !is_file(dirname($registro) . '/.htaccess')) @file_put_contents(dirname($registro) . '/.htaccess', "Require all denied\n");
 $errori = is_file($registro) ? array_filter(array_map('intval', array_slice(file($registro), 1)), fn($t) => $t > time() - 900) : [];
 $bloccato = count($errori) >= 10;
 if (!$bloccato && is_string($parola) && $parola !== '' && is_string($impronta) && $impronta !== '') {
